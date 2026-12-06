@@ -30,7 +30,7 @@ Skill instructions (SKILL.md and PROJECT_INSTRUCTIONS.txt)
 - Keep the original wording of odd or garbled lines and flag them.
 - Run the build command exactly as written.
 - Counts in the reply are copied from "At a glance"; collaborators' first names become a
-  step when missing; assumptions are stated as "I assumed ...; please confirm".
+  step when missing (3 of 4 replies in the confirmation run); assumptions are stated as "I assumed ...; please confirm".
 - Without Python (Gemini Gem), the CV comes back as text in the reply, with the template
   link and [MISSING: ...] markers.
 
@@ -38,6 +38,7 @@ Docs
 - New visual user guide (docs/user-guide.html) for people new to chat apps.
 - README rewritten in plain language; Gemini setup skips the .py files.
 - Examples updated (co-PIs stated as none only where the CV says so).
+- CI now tests Python 3.10 and 3.14 (3.8 is no longer available on GitHub's runners).
 
 ## 1.1.0 (2026-12-06)
 

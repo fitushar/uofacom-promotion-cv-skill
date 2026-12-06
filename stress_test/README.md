@@ -77,7 +77,8 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 4 | 1.2.0 final, 4 fresh users rerun | 4 of 4 | none; checks the reply fixes from the round 3 review |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
-code, recall was 97% or higher and nothing was silently dropped except as noted.
+code, recall was 97% or higher and nothing was silently dropped except as noted. See
+Limits: in a few Haiku runs a stronger reviewer model helped the assistant.
 
 ### Issues found and what changed
 
@@ -137,9 +138,18 @@ Fixes: the checklist now starts with an "At a glance" line, and the reply copies
 "to check" number without arithmetic; collaborators' first names become a step when the
 checklist asks for them; anything assumed is said as "I assumed ...; please confirm".
 Rerunning four fresh users (two on Haiku, one ChatGPT Project) passed 4 of 4, and all four
-"things to check" numbers matched the checklist exactly.
+"things to check" numbers matched the checklist exactly. The collaborator step appeared in
+3 of 4 replies; in the coordinator case the three steps went to must-fix items (co-PIs,
+grant dates) and an honor question, and one reply ran to 204 words, under the 250 gate but
+over the 200 target.
 
 ### Limits
+
+In 7 runs, all on Claude Haiku (round 1 cases 1, 12, 17; round 2 case 1; round 3 cases
+101 and 115; round 4 case 115), the simulated assistant consulted a stronger reviewer model
+that real chat apps don't offer. In round 2 case 1 that reviewer caught two talks the
+assistant had dropped. Recall and "no silent drop" results for those runs may be better
+than a real user would see with a small model. No Sonnet run used it.
 
 Simulated assistants are not the real apps. Claude.ai, ChatGPT and Gemini may handle file
 uploads, code and downloads differently, and real CVs are messier than generated ones.

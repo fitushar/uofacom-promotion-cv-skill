@@ -26,7 +26,7 @@ the source documents. Change rules there, not in code.
 ```bash
 # rebuild templates, example outputs and dist/ ZIPs (run after ANY change; output is reproducible)
 python tools/package_skill.py
-# unit tests (also run in GitHub Actions on Python 3.8 and 3.12)
+# unit tests (also run in GitHub Actions on Python 3.10 and 3.14)
 python -m unittest discover -s tests -v
 # regenerate the fictional "before" CVs (needs python-docx; tools only)
 python tools/make_example_inputs.py
