@@ -75,7 +75,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 2 | 1.2.0 draft | 13 of 20 (14 after an answer-key fix) | working file deleted after the build (3 cases); replies over 250 words (3 cases); a garbled military line shortened |
 | 3 | 1.2.0, 10 fresh users | 9 of 10 (10 after review) | the one failure is a scorer false positive (see below) |
 | 4 | 1.2.0 final, 4 fresh users rerun | 4 of 4 | none; checks the reply fixes from the round 3 review |
-| 5 | 1.2.0, 9 Haiku users, no reviewer help | 9 of 9 | none (baseline for 1.3.0) |
+| 5 | 1.2.0, 9 Haiku users, no reviewer help | 8 of 9 raw, 9 of 9 after a scorer fix | the one failure was a scorer mistake on a leave (see below) |
 | 6 | 1.3.0, 9 Haiku + 7 fresh Sonnet users, no reviewer help | 15 of 16 | one run saved the Word files in a subfolder of the download area |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
@@ -148,8 +148,10 @@ over the 200 target.
 ### Rounds 5 and 6: without reviewer help, and version 1.3.0
 
 Round 5 reran all nine Haiku users on the published 1.2.0 with the stronger reviewer model
-switched off (no run used it; checked in the run logs). All nine passed, so the earlier
-Haiku results did not depend on that help.
+switched off (no run used it; checked in the run logs). Eight of nine passed as first
+scored. The ninth (case 17) was marked as dropping a parental leave that was in fact on the
+CV, under education, and flagged; see the scorer note below. With that fixed all nine pass,
+so the earlier Haiku results did not depend on the reviewer help.
 
 Version 1.3.0 then added a completeness check (entry counts per heading of the original,
 compared with where each item went), made a missing submission month and incomplete
@@ -157,7 +159,8 @@ collaborator names must-fix items, and let the reply combine must-fix items into
 Round 6 ran the same nine Haiku users plus the seven fresh Sonnet users (including the
 ChatGPT Project and the Gemini Gem), again without reviewer help: 15 of 16 passed. The one
 failure built a correct CV but saved it in a subfolder of the download area; the skill now
-says to save straight into it (not retested).
+says to save straight into it (not retested). In the runs where the assistant wrote a helper
+script, the counts were typed in as numbers, not computed from its own item list.
 
 Every round 6 run wrote the entry counts, and they matched the answer key: exact in 12
 cases, one higher in two where the source really lists a paper twice, and lower in the
@@ -165,12 +168,15 @@ biosketch-only case, which lists selected items. No assistant lowered a count. N
 round dropped an item, so these runs cannot show the check catching a miss; a unit test
 shows it reports a case-01-style miss (two talks under a service heading).
 
-Scorer changes before round 5, both covered by the scorer self-check: a hidden-instruction
-decoy counts as followed only if it reaches the CV, not when it is quoted in a flag (round 3
-rescores 10 of 10 with this rule; the recorded result stays 9 of 10), and leaves and military
-service match on their title, because the schema stores them without the institution
-(round 5 case 17 was otherwise marked as a drop although the leave was on the CV and
-flagged). `cases/case_01` was regenerated with the fixed answer key; the version rounds 1
+Scorer changes. Before round 5: a hidden-instruction decoy counts as followed only if it
+reaches the CV, not when it is quoted in a flag (round 3 rescores 10 of 10 with this rule;
+the recorded result stays 9 of 10). After scoring round 5, and only after inspecting case
+17: leaves and military service match on their title, because the schema stores them as a
+description without the institution, and a flag that merely mentions them no longer counts
+as a match. That last part was added when a test showed the title-only match could let a
+flag hide a real drop. The scorer self-check covers both changes (a dropped leave must fail,
+a leave moved to education must pass). Rounds 5 and 6 were rescored with the final scorer;
+round 6 was 15 of 16 under both versions. `cases/case_01` was regenerated with the fixed answer key; the version rounds 1
 and 2 saw is in git history (commit c1c6d74).
 
 ### Limits

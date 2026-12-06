@@ -202,7 +202,10 @@ def score_case(case_dir, run_dir):
     pairs = []
     for ti, it in enumerate(visible):
         tt = toks(key_text(it))
+        title_only = it["section"] == "employment" and key_text(it) == it["data"]["title"]
         for ai, (sec, i, a, at) in enumerate(agent_items):
+            if title_only and sec == "flags":
+                continue  # a short title key must not be satisfied by a flag that only mentions it
             c = contain(tt, at)
             if c >= 0.75:
                 # on ties prefer a real CV entry, then not_on_cv, then a flag that only quotes the item
