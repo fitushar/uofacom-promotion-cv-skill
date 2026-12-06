@@ -54,7 +54,9 @@ validation users) who prompt it the way real people do: novices, coordinators, p
 who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
 instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
 automatically against a hidden answer key, and three independent reviewers judged the
-replies. Design and results are in [stress_test/README.md](stress_test/README.md).
+replies. On 10 new users it had never seen, 9 of 10 passed the automatic scoring (the tenth
+was a scoring error), and a rerun of 4 users after the last fixes passed 4 of 4. Design and
+results are in [stress_test/README.md](stress_test/README.md).
 
 ## See it work (fictional examples)
 

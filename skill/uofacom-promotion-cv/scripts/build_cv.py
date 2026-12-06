@@ -948,6 +948,9 @@ def write_report(path, cv, fmt, b, rep):
         ws = D(b.window_start // 12, b.window_start % 12 + 1)
         names = ", ".join(fmt_s["title"] for fmt_s in fmt["sections"] if fmt_s["key"] in b.limited)
         lines.append(f"- **Time limit:** {names} include items from {ws.my()} onward. {fmt['time_limit']['description']}")
+    n_check = len(cv.get("flags", [])) + len(rep.check)
+    lines.append(f"- **At a glance:** {len(rep.must)} must fix; {n_check} to check (flagged plus please check); "
+                 f"{len(rep.excluded)} left off for the time limit; {len(cv.get('not_on_cv', []))} moved off the CV")
     lines += ["", "A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.", ""]
 
     def block(title, items, fmt_item):
@@ -1155,9 +1158,8 @@ def main():
     write_report_docx(text, report_docx, f"Review report: {b.cand.get('full_name') or 'Candidate'}")
     print(f"CV:     {docx_path}")
     print(f"Report: {report_docx} (for people)  and  {report_path} (for you to read)")
-    print(f"Must fix: {len(rep.must)} | Flagged while reading: {len(cv.get('flags', []))} | "
-          f"Please check: {len(rep.check)} | Excluded by time limit: {len(rep.excluded)} | "
-          f"Moved off CV: {len(cv.get('not_on_cv', []))}")
+    print(f"Must fix: {len(rep.must)} | To check: {len(cv.get('flags', [])) + len(rep.check)} | "
+          f"Excluded by time limit: {len(rep.excluded)} | Moved off CV: {len(cv.get('not_on_cv', []))}")
 
 
 if __name__ == "__main__":

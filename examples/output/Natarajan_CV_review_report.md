@@ -5,6 +5,7 @@
 - **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Medical Imaging since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
+- **At a glance:** 9 must fix; 31 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 

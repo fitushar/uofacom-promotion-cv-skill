@@ -74,6 +74,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 1 | 1.1.0 plus first fixes | 3 of 20 | long replies with file paths and code words; hidden instruction not mentioned; talks upgraded to invited (3 cases); Gemini put the CV in a file |
 | 2 | 1.2.0 draft | 13 of 20 (14 after an answer-key fix) | working file deleted after the build (3 cases); replies over 250 words (3 cases); a garbled military line shortened |
 | 3 | 1.2.0, 10 fresh users | 9 of 10 (10 after review) | the one failure is a scorer false positive (see below) |
+| 4 | 1.2.0 final, 4 fresh users rerun | 4 of 4 | none; checks the reply fixes from the round 3 review |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted.
@@ -122,6 +123,21 @@ the raw result stays 9 of 10.
 Smaller things seen in round 3, not gates: when the user gives no submission month the
 builder uses December of the current year and says so (both affected replies told the
 user); one reply miscounted the "N more things to check" by one.
+
+### Round 4: reviewer fixes
+
+An independent reviewer read all ten round 3 replies against their checklists. No reply
+called the CV complete or ready, every reply said a person must review it, and every
+must-fix, left-off and Teaching Portfolio count matched. It found three weaker points:
+the "N more things to check" number was worked out differently in each reply; the largest
+open task (collaborators' first names, often 7 to 22 people) was usually not a step; and
+some replies stated an assumed rank or track as fact.
+
+Fixes: the checklist now starts with an "At a glance" line, and the reply copies its
+"to check" number without arithmetic; collaborators' first names become a step when the
+checklist asks for them; anything assumed is said as "I assumed ...; please confirm".
+Rerunning four fresh users (two on Haiku, one ChatGPT Project) passed 4 of 4, and all four
+"things to check" numbers matched the checklist exactly.
 
 ### Limits
 

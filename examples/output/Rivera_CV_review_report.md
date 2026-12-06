@@ -5,6 +5,7 @@
 - **Submission month used:** 02/2027
 - **Current rank:** Associate Professor, Clinical Scholar Track, Department of Medical Imaging since 07/2020
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations include items from 07/2020 onward. Limited to time in current rank (Clinical Dossier Appendix B, for Service/Outreach and Presentations). No fixed number of years.
+- **At a glance:** 6 must fix; 25 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 

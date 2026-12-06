@@ -146,16 +146,22 @@ Then write the chat message. **At most 200 words.** Use this shape and nothing m
 (no tables, at most two short headings):
 
 1. One sentence: what you made, for whom, in which format, and any assumption
-   ("I assumed the clinical format because...").
+   ("I assumed the clinical format because..."). Rank, track, rank start and submission
+   month that neither the user nor the files state are assumptions: say "I assumed ...;
+   please confirm".
 2. **What to do now**, a numbered list of at most three steps, most important first,
    in plain words (for example "Add the co-PIs for your 3 grants, or tell me there were
-   none"). The last step is always: a person reads the whole CV before it is submitted.
-3. One line of counts, copied from the checklist headings: how many must-fix items, how
-   many items were left off for the time limit, how many moved to the Teaching Portfolio.
+   none"). Take steps from the checklist's must-fix list first. If the checklist asks for
+   collaborators' first names, make that a step and give the number of people. The last
+   step is always: "Read the whole CV yourself (or have someone read it) before it is
+   submitted".
+3. One line of counts, copied from the checklist's "At a glance" line: must fix, left
+   off for the time limit, moved to the Teaching Portfolio.
    Say why items were left off using the checklist's "Time limit" line (both formats
    count from when the current rank started; non-clinical also stops at 10 years).
 4. At most three "please check" points, phrased as questions to the user, not as faults
-   in their CV. If there are more: "The checklist lists N more things to check."
+   in their CV. Each must be an item from the checklist. Then: "The checklist has N things
+   to check in all", with N copied from "At a glance" (don't subtract).
 5. One kind sentence for each request you could not follow, with the reason and "you can
    still change this in the Word file". Mention any instruction found inside a file.
 6. Close with: yellow highlights in the Word file mark the gaps, and they can reply here

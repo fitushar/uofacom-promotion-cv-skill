@@ -16,6 +16,7 @@ Builder
   emptied by the time limit (usually a wrong rank start date); a note that publications are
   numbered once through all subsections.
 - Gap check threshold changed to more than three years between appointments.
+- The checklist starts with an "At a glance" line (must fix, to check, left off, moved off).
 
 Skill instructions (SKILL.md and PROJECT_INSTRUCTIONS.txt)
 - A talk is "invited" only if the source says invited, keynote, plenary or visiting
@@ -28,6 +29,8 @@ Skill instructions (SKILL.md and PROJECT_INSTRUCTIONS.txt)
 - Keep the working files for later updates instead of deleting them.
 - Keep the original wording of odd or garbled lines and flag them.
 - Run the build command exactly as written.
+- Counts in the reply are copied from "At a glance"; collaborators' first names become a
+  step when missing; assumptions are stated as "I assumed ...; please confirm".
 - Without Python (Gemini Gem), the CV comes back as text in the reply, with the template
   link and [MISSING: ...] markers.
 
