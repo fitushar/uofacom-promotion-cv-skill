@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a UA College of Medicine - Tucson promotion-dossier CV (.docx).
+"""Build a UA College of Medicine – Tucson promotion dossier CV (.docx).
 
 Input is the structured CV data (JSON) that the AI extracts from a faculty
 member's own CV; see references/cv_schema.md. The script does everything that
@@ -8,6 +8,7 @@ time-in-rank limit, bolding the candidate's name, grant fields, the
 collaborator table, and a review report listing everything a person must check.
 
 Standard library only; runs anywhere Python 3.8+ runs.
+Set SOURCE_DATE_EPOCH to get byte-identical output across runs.
 
 Usage
   python build_cv.py cv.json                         # format from cv.json -> dossier.format
@@ -20,12 +21,17 @@ import json
 import os
 import re
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 
+__version__ = "1.1.0"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
+LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
+                 "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
+                 "not_on_cv", "flags", "other_scholarship")
 MISSING = {"hl": "yellow"}
 ONGOING = {"present", "current", "ongoing", "now", "to date", "-", ""}
 MONTHS = {m: i + 1 for i, m in enumerate(
@@ -69,9 +75,20 @@ def parse_date(v):
     raise ValueError(f"unrecognised date: {v!r}")
 
 
+def today():
+    """Today's date, or SOURCE_DATE_EPOCH when set (reproducible builds)."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.datetime.fromtimestamp(int(epoch), datetime.timezone.utc).date()
+    return datetime.date.today()
+
+
 def month_range(start, end, ongoing_label="present"):
-    a = start.my() if start else "?"
-    return f"{a} – {end.my() if end else ongoing_label}"
+    """Date-column runs; a missing start date is shown as a yellow [?]."""
+    tail = f" – {end.my() if end else ongoing_label}"
+    if start:
+        return [start.my() + tail]
+    return [("[?]", MISSING), tail]
 
 
 def year_range(start, end):
@@ -85,6 +102,7 @@ def year_range(start, end):
 
 
 def money(v):
+    """Currency as $1,250,000 (standard currency style in a CV)."""
     if v in (None, ""):
         return None
     if isinstance(v, (int, float)):
@@ -104,6 +122,13 @@ def effort(v):
 
 def has(d, k):
     return d.get(k) not in (None, "", [])
+
+
+def _int(v, default):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return default
 
 
 # --------------------------------------------------------------------------
@@ -129,6 +154,11 @@ def short(text, n=90):
     return text if len(text) <= n else text[: n - 1] + "…"
 
 
+def plain_number(text):
+    """Remove thousands separators in report prose: $1,100,000 -> $1100000."""
+    return re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(text))
+
+
 # --------------------------------------------------------------------------
 # builder
 # --------------------------------------------------------------------------
@@ -136,32 +166,65 @@ class Builder:
     def __init__(self, cv, fmt):
         self.cv, self.fmt = cv, fmt
         self.rep = Report()
-        cand = cv.get("candidate", {})
+        self.validate()
+        cand = cv.get("candidate") if isinstance(cv.get("candidate"), dict) else {}
         self.cand = cand
-        name = cand.get("full_name", "Candidate")
+        name = cand.get("full_name") or "Candidate"
         p = fmt["page"]
         self.dc = p.get("date_column_in", 1.6)
         self.doc = Document(font=p["font"], size_pt=p["size_pt"], margins_in=p["margins_in"],
                             footer_text=f"{name} – Promotion Dossier CV", title=f"{name} CV")
-        self.variants = {norm_name(v) for v in cand.get("name_variants", []) + [name] if v}
+        variants = cand.get("name_variants") if isinstance(cand.get("name_variants"), list) else []
+        self.variants = {norm_name(v) for v in variants + [name] if v and norm_name(v)}
+        self.variant_strings = sorted({v for v in variants if isinstance(v, str) and v.strip()}, key=len, reverse=True)
         self.sections = {s["key"]: s for s in fmt["sections"]}
         self.seen_candidate_in_pubs = 0
 
-        dossier = cv.get("dossier", {})
-        today = datetime.date.today()
-        self.submission = self._date(dossier.get("submission_date"), "dossier") or D(today.year, today.month)
-        self.rank_start = self._date(cand.get("current_rank_start"), "candidate")
+        dossier = cv.get("dossier") if isinstance(cv.get("dossier"), dict) else {}
+        now = today()
+        self.today = D(now.year, now.month)
+        self.submission = self._date(dossier.get("submission_date"), "Dossier")
+        if not self.submission:
+            self.submission = self.today
+            self.rep.please_check("Dossier", f"Planned submission month not given, so {self.today.my()} was used. "
+                                  "It sets the time-in-rank window and the 60-month collaborator window.")
+        elif self.submission.idx() > self.today.idx() + 24:
+            self.rep.please_check("Dossier", f"Submission month {self.submission.my()} is more than two years away; check it.")
+        self.rank_start = self._date(cand.get("current_rank_start"), "Candidate")
         tl = fmt["time_limit"]
+        self.limited = set(tl.get("applies_to", []))
         sub_idx = self.submission.idx()
-        floor = sub_idx - 12 * tl["max_years"]
         if self.rank_start:
-            self.window_start = max(self.rank_start.idx(), floor)
+            if self.rank_start.idx() > sub_idx:
+                self.rep.must_fix("Candidate", f"Current rank start ({self.rank_start.my()}) is after the submission month.")
+            floor = sub_idx - 12 * tl["max_years"] if tl.get("max_years") else None
+            self.window_start = max(self.rank_start.idx(), floor) if floor is not None else self.rank_start.idx()
         else:
             self.window_start = None
+            names = ", ".join(self.sections[k]["title"] for k in self.sections if k in self.limited)
             self.rep.must_fix("Candidate", "Start date of current rank is missing, so the time-in-rank limit "
-                              "could not be applied to Service, Presentations and Grants. Add "
-                              "candidate.current_rank_start (YYYY-MM) and rebuild.")
+                              f"could not be applied ({names}). Add candidate.current_rank_start (YYYY-MM) and rebuild.")
         self.collab_floor = sub_idx - fmt["collaborators"]["window_months"]
+
+    def validate(self):
+        """Wrong types become report items instead of crashes."""
+        for k in LIST_SECTIONS:
+            v = self.cv.get(k)
+            if v is None:
+                continue
+            if not isinstance(v, list):
+                self.rep.must_fix("Data", f"'{k}' should be a list of entries but is {type(v).__name__}; it was ignored.")
+                self.cv[k] = []
+                continue
+            bad = [x for x in v if not isinstance(x, dict)]
+            if bad:
+                self.rep.must_fix("Data", f"{len(bad)} entr{'y' if len(bad) == 1 else 'ies'} in '{k}' "
+                                  "are not objects and were ignored: " + short(bad[0], 60))
+                self.cv[k] = [x for x in v if isinstance(x, dict)]
+        for k in ("candidate", "dossier"):
+            if k in self.cv and not isinstance(self.cv[k], dict):
+                self.rep.must_fix("Data", f"'{k}' should be an object; it was ignored.")
+                self.cv[k] = {}
 
     # ---- helpers ---------------------------------------------------------
     def _date(self, v, section, what=""):
@@ -171,9 +234,9 @@ class Builder:
             self.rep.must_fix(section, f"{e} {what}".strip())
             return None
 
-    def in_window(self, start, end, section, label):
+    def in_window(self, start, end, section, label, key):
         """Time-in-rank filter: keep items that overlap the window."""
-        if self.window_start is None:
+        if key not in self.limited or self.window_start is None:
             return True
         end_idx = end.idx(12) if end else self.submission.idx()
         if start is None and end is None:
@@ -189,6 +252,27 @@ class Builder:
 
     def missing(self, what):
         return (f"[MISSING: {what}]", MISSING)
+
+    def check_range(self, s, en, section, label, future_ok=False):
+        """End before start is a must-fix; dates after the submission month are checked."""
+        if s and en and en.idx(12) < s.idx():
+            self.rep.must_fix(section, f"End date {en.my()} is before start date {s.my()}: {short(label)}")
+        if not future_ok and s and s.idx() > self.submission.idx():
+            self.rep.please_check(section, f"Date {s.my()} is after the submission month: {short(label)}")
+
+    def dated(self, date, runs):
+        """Dated entry; an empty date becomes a yellow [MISSING: date]."""
+        if not date or date == [""]:
+            date = [self.missing("date")]
+        self.doc.dated_entry(date, runs, self.dc)
+
+    def bold_name(self, text):
+        """Bold the candidate's name variants inside free text (Work in Progress, Media)."""
+        text = str(text or "")
+        if not self.variant_strings:
+            return [text]
+        pat = re.compile("(" + "|".join(re.escape(v) for v in self.variant_strings) + ")")
+        return [(part, {"b": True}) if i % 2 else part for i, part in enumerate(pat.split(text)) if part]
 
     def heading(self, key, level=1, title=None):
         self.doc.heading(title or self.sections[key]["title"], level)
@@ -226,6 +310,7 @@ class Builder:
             s, en = self._date(e.get("start"), "Education"), self._date(e.get("end"), "Education")
             if not s:
                 self.rep.must_fix("Education", f"Start date missing: {short(e.get('degree') or e.get('institution') or '')}")
+            self.check_range(s, en, "Education", e.get("degree") or e.get("institution") or "")
             end_key = en.idx(12) if en else 10 ** 6
             rows.append(((end_key, s.idx() if s else 0), s, en, e))
         rows.sort(key=lambda r: r[0])  # by completion date: handles missing start dates
@@ -250,7 +335,7 @@ class Builder:
                 runs.append(f" (Advisor: {e['advisor']})" if has(e, "advisor") else "")
             elif has(e, "advisor"):
                 runs.append(f"\nAdvisor/Director: {e['advisor']}")
-            self.doc.dated_entry(month_range(s, en), runs, self.dc)
+            self.dated(month_range(s, en), runs)
         self.check_gaps()
 
         self.heading("certifications", 2)
@@ -264,12 +349,14 @@ class Builder:
             self.na()
         for _, s, en, c in dated:
             date_txt = (month_range(s, en) if c.get("end") or c.get("ongoing") else (s.my() if s else ""))
+            if s and not s.m:
+                self.rep.please_check("Certifications", f"Month missing (guidelines ask for month/year): {short(c.get('name', ''))}")
             runs = [c.get("name", "")]
             if has(c, "issuer"):
                 runs.append(f", {c['issuer']}")
             if has(c, "status"):
                 runs.append(f" ({c['status']})")
-            self.doc.dated_entry(date_txt, runs, self.dc)
+            self.dated(date_txt, runs)
 
     def check_gaps(self):
         spans = []
@@ -296,6 +383,9 @@ class Builder:
         rows = []
         for e in self.cv.get("employment", []):
             s, en = self._date(e.get("start"), "Employment"), self._date(e.get("end"), "Employment")
+            if not s:
+                self.rep.must_fix("Employment", f"Start date missing: {short(e.get('title', ''))}")
+            self.check_range(s, en, "Employment", e.get("title", ""))
             rows.append((s.idx() if s else 0, s, en, e))
         rows.sort(key=lambda r: r[0])
         if not rows:
@@ -309,13 +399,14 @@ class Builder:
                 runs.append(f", {place}")
             if has(e, "note"):
                 runs.append(f" ({e['note']})")
-            self.doc.dated_entry(month_range(s, en), runs, self.dc)
+            self.dated(month_range(s, en), runs)
 
     def honors(self):
         self.heading("honors")
         rows = []
         for h in self.cv.get("honors", []):
             s = self._date(h.get("date"), "Honors")
+            self.check_range(s, None, "Honors", h.get("title", ""))
             rows.append((s.idx() if s else 0, s, h))
             if re.search(r"\bgrant\b", h.get("title", ""), re.I):
                 self.rep.please_check("Honors", f"Looks like a grant; grants must not be listed under Honors: {short(h['title'])}")
@@ -328,7 +419,7 @@ class Builder:
                 runs.append(f", {h['organization']}")
             if has(h, "description"):
                 runs.append(f". {h['description']}")
-            self.doc.dated_entry(str(s.y) if s else "", runs, self.dc)
+            self.dated(str(s.y) if s else "", runs)
 
     def service(self):
         sec = self.sections["service"]
@@ -342,7 +433,8 @@ class Builder:
                 k = "other"
             s, en = self._date(it.get("start"), "Service"), self._date(it.get("end"), "Service")
             label = f"{it.get('role', '')}, {it.get('body', '')}".strip(", ")
-            if not self.in_window(s, en, "Service", label):
+            self.check_range(s, en, "Service", label)
+            if not self.in_window(s, en, "Service", label, "service"):
                 continue
             self.acronym_check("Service", it.get("body"), label)
             groups[k].append((s.idx() if s else 0, s, en, it))
@@ -358,7 +450,7 @@ class Builder:
                 runs.append(it.get("body", ""))
                 if has(it, "organization"):
                     runs.append(f", {it['organization']}")
-                self.doc.dated_entry(year_range(s, en), runs, self.dc)
+                self.dated(year_range(s, en), runs)
 
     # ---- publications ------------------------------------------------------
     def author_runs(self, authors, mentees):
@@ -378,6 +470,8 @@ class Builder:
 
     def citation(self, p, cat):
         runs = []
+        if p.get("open_access") and self.fmt.get("mark_open_access"):
+            runs.append(("# ", {"b": True}))
         if p.get("grad_student_work"):
             runs.append(("* ", {"b": True}))
         authors = p.get("authors") or []
@@ -469,9 +563,22 @@ class Builder:
             if p.get("category") not in keys:
                 self.rep.please_check("Publications", f"Unknown category '{p.get('category')}', placed under Other: {short(p.get('title', ''))}")
                 p["category"] = "other_peer_reviewed"
+        marks = []
+        if any(p.get("open_access") for p in pubs) and self.fmt.get("mark_open_access"):
+            marks.append("# open access")
+        if any(p.get("grad_student_work") for p in pubs):
+            marks.append("* substantially based on work done as a graduate student")
+        if any(p.get("mentee_authors") for p in pubs):
+            marks.append("superscript o after a mentee co-author")
+        if marks:
+            self.doc.note("Key: " + "; ".join(marks) + ".")
+        if any(p.get("open_access") for p in pubs) and not self.fmt.get("mark_open_access"):
+            self.rep.info.append("Open access flags were read but this format does not ask for the # mark, so it is not shown.")
         for sub in sec["subsections"]:
-            self.doc.heading(sub["title"], 2)
             items = [p for p in pubs if p["category"] == sub["key"]]
+            if not items and sub.get("optional"):
+                continue
+            self.doc.heading(sub["title"], 2)
             if not items:
                 self.na()
                 continue
@@ -480,7 +587,7 @@ class Builder:
                 if not group:
                     continue
                 self.doc.heading(label, 3)
-                group.sort(key=lambda p: (int(p.get("year") or 9999), int(p.get("month") or 0)))
+                group.sort(key=lambda p: (_int(p.get("year"), 9999), _int(p.get("month"), 0)))
                 for p in group:
                     n += 1
                     runs = self.citation(p, sub["key"])
@@ -499,7 +606,7 @@ class Builder:
         if not rows:
             self.na()
         for _, s, it in rows:
-            self.doc.dated_entry(s.my() if s else "", [it.get("text", "")], self.dc)
+            self.dated(s.my() if s else "", self.bold_name(it.get("text", "")))
 
     def presentations(self):
         sec = self.sections["presentations"]
@@ -509,16 +616,19 @@ class Builder:
         for it in self.cv.get("presentations", []):
             s = self._date(it.get("date"), "Presentations")
             label = f"{it.get('title', '')} – {it.get('meeting', '')}"
-            if not self.in_window(s, s, "Presentations", label):
+            if not self.in_window(s, s, "Presentations", label, "presentations"):
                 continue
             for f in ("title", "meeting", "location"):
                 if not has(it, f):
                     self.rep.must_fix("Presentations", f"{f.capitalize()} missing: {short(label)}")
             self.acronym_check("Presentations", it.get("meeting"), label)
+            if it.get("type") not in [x["key"] for x in sec["subsections"]]:
+                self.rep.must_fix("Presentations", "Invited or submitted not stated, so it is listed under Submitted; "
+                                  f"move it if it was invited: {short(label)}")
             kept.append((s.idx() if s else 0, s, it))
         for sub in sec["subsections"]:
             group = [r for r in kept if (r[2].get("type") or "submitted") == sub["key"]]
-            if sub["key"] == "abstract" and not group:
+            if sub.get("optional") and not group:
                 continue
             self.doc.heading(sub["title"], 2)
             if not group:
@@ -540,7 +650,7 @@ class Builder:
                     runs.append(".")
                     if has(it, "role"):
                         runs.append(f" {it['role']}.")
-                    self.doc.dated_entry(s.my() if s else "", runs, self.dc)
+                    self.dated(s.my() if s else "", runs)
 
     # ---- grants -------------------------------------------------------------
     def grant_entry(self, g, section):
@@ -561,7 +671,12 @@ class Builder:
         runs.append("\nRole: ")
         runs.append(g["role"] if has(g, "role") else self.missing("role"))
         runs.append("   Effort: ")
-        runs.append(effort(g.get("percent_effort")) or self.missing("% effort"))
+        if has(g, "percent_effort"):
+            runs.append(effort(g["percent_effort"]))
+        elif has(g, "person_months"):
+            runs.append(f"{g['person_months']} person months")
+        else:
+            runs.append(self.missing("% effort or person months"))
         runs.append("\nCo-PIs: ")
         if "co_pis" in g and g["co_pis"] is not None:
             runs.append(", ".join(g["co_pis"]) if g["co_pis"] else "None")
@@ -575,14 +690,24 @@ class Builder:
         runs.append("; Indirect: ")
         runs.append(money(g.get("indirect_amount")) or self.missing("indirect"))
         runs.append(")")
+        if has(g, "ua_amount") or has(g, "department_amount"):
+            runs.append("\nTo University of Arizona: ")
+            runs.append(money(g.get("ua_amount")) or self.missing("UA amount"))
+            runs.append("   To department: ")
+            runs.append(money(g.get("department_amount")) or self.missing("department amount"))
         if section == "Submitted Grants":
             st = (g.get("status") or "pending").capitalize()
             runs.append(f"\nStatus: {st}")
             if has(g, "submitted_date"):
                 sd = self._date(g["submitted_date"], section)
                 runs.append(f"   Submitted: {sd.my() if sd else g['submitted_date']}")
+        self.check_range(s, en, section, label, future_ok=True)
         skip = {"category"} | ({"start", "end"} if section == "Submitted Grants" else set())
-        miss = [f for f in required if f not in skip and not has(g, f)]
+        present = lambda f: has(g, "percent_effort") or has(g, "person_months") if f == "effort" else has(g, f)
+        miss = [f.replace("_", " ") for f in required if f not in skip and not present(f)]
+        rec = [f.replace("_", " ") for f in self.fmt.get("grant_recommended_fields", []) if not has(g, f)]
+        if rec:
+            self.rep.please_check(section, f"Add if known: {', '.join(rec)}: {short(label)}")
         if section == "Submitted Grants" and not (has(g, "start") and has(g, "end")):
             self.rep.please_check(section, f"Proposed project period not stated: {short(label)}")
         if miss:
@@ -592,7 +717,7 @@ class Builder:
             date_txt = f"Submitted {sd.my()}" if sd else "Submitted"
         else:
             date_txt = month_range(s, en, "present")
-        self.doc.dated_entry(date_txt, runs, self.dc)
+        self.dated(date_txt, runs)
 
     def grants(self, key, statuses, section):
         self.heading(key)
@@ -608,10 +733,11 @@ class Builder:
                 ref = self._date(g["submitted_date"], section) or s
                 en = ref
             label = f"{g.get('identifier', '')} {g.get('title', '')}".strip()
-            if not self.in_window(ref, en, section, label):
+            if not self.in_window(ref, en, section, label, key):
                 continue
             if g.get("category") not in cat_keys:
-                self.rep.must_fix(section, f"Category (Federal/State/Industry/Private Foundation) missing: {short(label)}")
+                self.rep.must_fix(section, "Category (Federal/State/Industry/Private Foundation) missing; internal UA "
+                                  f"funding has no official category, so ask Faculty Affairs: {short(label)}")
             kept.append((ref.idx() if ref else 0, g))
         if not kept:
             self.na()
@@ -685,7 +811,8 @@ class Builder:
                     for c in self.cv.get("collaborators", [])}
         rows = sorted(people.values(), key=lambda p: (p["last"].lower(), p["first"].lower()))
         if not rows:
-            self.na()
+            self.doc.paragraph([self.fmt["collaborators"].get("empty_statement", "N/A")])
+            self.rep.please_check("Collaborators", "No collaborators were found; the CV states this explicitly. Confirm it is true.")
             return
         self.doc.note(f"Co-authors and grant collaborators from the {self.fmt['collaborators']['window_months']} months "
                       "before submission, plus lifetime advisors, mentors and sponsors. Alphabetical by last name.")
@@ -709,8 +836,8 @@ class Builder:
         self.doc.paragraph([text], space_after=24, keep_next=True)
         self.doc.paragraph(["Signature: ________________________________        Date: ________________"], keep_next=True)
         self.doc.paragraph([self.cand.get("full_name", "")])
-        if ss.get("replace_with_official_text"):
-            self.rep.please_check("Signed Statement", "Replace the statement wording with the exact text from the current official dossier template for this track.")
+        if ss.get("confirm_note"):
+            self.rep.info.append(f"Signed statement: {ss['confirm_note']}")
         if track not in ss["text_by_track"]:
             self.rep.please_check("Signed Statement", f"Track '{track}' has no statement in this format; the first available one was used.")
 
@@ -722,7 +849,9 @@ class Builder:
         self.honors()
         self.service()
         self.publications()
-        self.simple_dated("other_scholarship", "Other Scholarship")
+        for it in self.cv.get("other_scholarship", []):
+            self.rep.must_fix("Other Scholarship", "'Other Scholarship' is not an official heading, so this item is not on "
+                              "the CV. Move it to the right place (see cv_schema.md) and rebuild: " + short(it.get("text", "")))
         self.simple_dated("work_in_progress", "Work in Progress")
         self.simple_dated("media", "Media")
         self.presentations()
@@ -739,15 +868,16 @@ class Builder:
 # outputs
 # --------------------------------------------------------------------------
 def write_report(path, cv, fmt, b, rep):
-    cand = cv.get("candidate", {})
-    lines = [f"# Review report: {cand.get('full_name', 'Candidate')}", "",
+    cand = b.cand
+    lines = [f"# Review report: {cand.get('full_name') or 'Candidate'}", "",
              f"- **Format:** {fmt['label']}",
-             f"- **Generated:** {datetime.date.today().isoformat()} (rules checked {fmt.get('rules_last_checked', '?')})",
-             f"- **Submission date used:** {b.submission.my()}",
-             f"- **Current rank:** {cand.get('current_rank', '?')} since {b.rank_start.my() if b.rank_start else '?'}"]
+             f"- **Generated:** {today().isoformat()} by build_cv.py {__version__} (rules checked {fmt.get('rules_last_checked', '?')})",
+             f"- **Submission month used:** {b.submission.my()}",
+             f"- **Current rank:** {cand.get('current_rank') or '?'} since {b.rank_start.my() if b.rank_start else '?'}"]
     if b.window_start is not None:
         ws = D(b.window_start // 12, b.window_start % 12 + 1)
-        lines.append(f"- **Time-limited sections include items from:** {ws.my()} onward ({fmt['time_limit']['description']})")
+        names = ", ".join(fmt_s["title"] for fmt_s in fmt["sections"] if fmt_s["key"] in b.limited)
+        lines.append(f"- **Time limit:** {names} include items from {ws.my()} onward. {fmt['time_limit']['description']}")
     lines += ["", "A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.", ""]
 
     def block(title, items, fmt_item):
@@ -764,17 +894,19 @@ def write_report(path, cv, fmt, b, rep):
                    lambda x: f"- **{x[0]}:** {short(x[1], 120)}")
     lines += block("Not CV content: belongs in another dossier section", cv.get("not_on_cv", []),
                    lambda x: f"- **{x.get('category', 'Other')}** → {x.get('destination', 'Teaching Portfolio')}: {short(x.get('text', ''), 140)}")
-    counts = {k: len(cv.get(k, [])) for k in ("education", "certifications", "employment", "honors", "service",
-                                              "publications", "other_scholarship", "work_in_progress", "media",
-                                              "presentations", "grants")}
+    counts = {k: len(cv.get(k) or []) for k in ("education", "certifications", "employment", "honors", "service",
+                                                "publications", "work_in_progress", "media", "presentations", "grants")}
     lines += ["## Item counts read from the original CV", "",
               "| Section | Items |", "|---|---|"] + [f"| {k.replace('_', ' ').title()} | {v} |" for k, v in counts.items()]
-    lines += [""] + [f"- {i}" for i in rep.info]
+    lines += ["", "## Notes", ""] + [f"- {i}" for i in rep.info]
+    lines += ["", "Rule sources: " + "; ".join(f"[{x['name']}]({x['url']})" for x in fmt.get("sources", []))]
     with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write(plain_number("\n".join(lines)) + "\n")
 
 
 def safe(s):
+    """File-name-safe ASCII: Müller-Ñúñez -> Muller-Nunez."""
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode("ascii")
     return re.sub(r"[^A-Za-z0-9 ._-]", "", s).strip().replace(" ", "_") or "Candidate"
 
 
@@ -799,7 +931,7 @@ def build_template(fmt, out_dir):
     doc.paragraph([("CURRICULUM VITAE", {"b": True})], align="center", space_after=2)
     doc.paragraph([("[Full Name, Degrees]", {"b": True, "size": p["size_pt"] + 3})], align="center", space_after=2)
     doc.paragraph([("[Current rank and track] · [Department] · [College of Medicine – Tucson] · [email] · [ORCID]", ph)], align="center")
-    doc.note(f"Template for: {fmt['label']}. Rules transcribed from the official COM-Tucson guidelines "
+    doc.note(f"Template for: {fmt['label']}. Rules transcribed from the official COM–Tucson documents "
              f"(checked {fmt.get('rules_last_checked')}); always confirm against the current version. "
              "All sections except Name & Contact are oldest to newest with dates at the left margin. "
              "If a section has nothing to list, write N/A or delete the heading.")
@@ -808,7 +940,6 @@ def build_template(fmt, out_dir):
         "certifications": ("[MM/YYYY]", "[Board certification or license], [Issuing board/state] ([status])"),
         "employment": ("07/2012 – present", "[Title], [Department], [Institution, City, State] ([shared/joint appointment, if any])"),
         "honors": ("[YYYY]", "[Award, visiting professorship, patent or Fellow designation], [Organization]"),
-        "other_scholarship": ("[MM/YYYY]", "[Abstract, software, proceedings, curriculum, patent, pamphlet, research project]"),
         "work_in_progress": ("[MM/YYYY]", "[Manuscript or creative work in progress]"),
         "media": ("[MM/YYYY]", "[Interview, exhibit, recording, web or patient-education material]"),
     }
@@ -817,6 +948,7 @@ def build_template(fmt, out_dir):
         "chapter": ". [Chapter title]. In: [Editors], eds. [Book title]. [City]: [Publisher]; [YYYY]:[pages].",
         "journal_article": ". [Title]. [Journal name spelled out]. [YYYY];[Vol]([Issue]):[pages]. doi:[DOI]. PMID: [PMID].",
         "other_peer_reviewed": ". [Title]. [Venue or electronic source]. [YYYY]. [URL or DOI].",
+        "non_peer_reviewed": ". [Title]. [Newsletter, magazine or other venue]. [YYYY].",
     }
     for s in fmt["sections"]:
         k = s["key"]
@@ -824,6 +956,11 @@ def build_template(fmt, out_dir):
             continue
         doc.heading(s["title"], 2 if s.get("parent") else 1)
         doc.note(s.get("guidance", ""))
+        if k == "publications":
+            marks = ["* substantially based on graduate-student work", "superscript o after a mentee co-author"]
+            if fmt.get("mark_open_access"):
+                marks.insert(0, "# open access")
+            doc.note("Key: " + "; ".join(marks) + ".")
         if k in samples:
             doc.dated_entry(samples[k][0], [(samples[k][1], ph)], dc)
         elif k == "service":
@@ -835,8 +972,9 @@ def build_template(fmt, out_dir):
             for sub in s["subsections"]:
                 doc.heading(sub["title"], 2)
                 doc.heading("Published", 3)
-                doc.numbered_entry(1, [("Author AB, ", ph), ("Candidate CD", {"b": True}), (", Mentee EF", ph), ("o", {"sup": True}),
-                                       (pub_samples[sub["key"]], ph)])
+                oa = [("# ", {"b": True})] if fmt.get("mark_open_access") else []
+                doc.numbered_entry(1, oa + [("Author AB, ", ph), ("Candidate CD", {"b": True}), (", Mentee EF", ph), ("o", {"sup": True}),
+                                            (pub_samples[sub["key"]], ph)])
                 doc.heading("Accepted", 3)
                 doc.numbered_entry(2, [("[All authors, candidate in bold]. [Title]. [Journal/Publisher]. Accepted for publication [YYYY].", ph)])
         elif k == "presentations":
@@ -849,15 +987,18 @@ def build_template(fmt, out_dir):
             for c in fmt["grant_categories"]:
                 doc.heading(c["title"], 2)
                 extra = "\nStatus: [Pending/Unawarded]   Submitted: [MM/YYYY]" if k == "grants_submitted" else ""
-                doc.dated_entry("MM/YYYY–MM/YYYY", [("[Grant number]   [Title]\nDescription: [1-2 lines if title is not descriptive]\n"
-                                                         "Source/Agency: [Agency, spelled out]\nRole: [PI/Co-PI/Co-I]   Effort: [%]\n"
-                                                         "Co-PIs: [Names, or None]\nTotal award: [$] (Direct: [$]; Indirect: [$])" + extra, ph)], dc)
+                share = "\nTo University of Arizona: [$]   To department: [$]" if "ua_amount" in fmt.get("grant_recommended_fields", []) else ""
+                doc.dated_entry("[MM/YYYY – MM/YYYY]", [("[Grant number]   [Title]\nDescription: [1-2 lines if title is not descriptive]\n"
+                                                         "Source/Agency: [Agency, spelled out]\nRole: [PI/Co-PI/Co-I]   Effort: [% or person months]\n"
+                                                         "Co-PIs: [Names, or None]\nTotal award: [$] (Direct: [$]; Indirect: [$])" + share + extra, ph)], dc)
         elif k == "collaborators":
             doc.table(["Last Name", "First Name", "Institution/Organization", "Type of Collaboration"],
                       [["[Last]", "[First]", "[Institution]", "[Co-author / Grant collaborator / Advisor]"]], [1.5, 1.3, 2.4, 1.3])
         elif k == "signature":
-            for track, text in fmt["signed_statement"]["text_by_track"].items():
-                doc.paragraph([(f"[{track.capitalize()} track wording, replace with the official text] ", {"b": True}), (text, ph)])
+            ss = fmt["signed_statement"]
+            for text in dict.fromkeys(ss["text_by_track"].values()):
+                doc.paragraph([text])
+            doc.note(f"Wording from: {ss.get('source', 'official template')}. {ss.get('confirm_note', '')}")
             doc.paragraph(["Signature: ________________________________        Date: ________________"], space_before=12)
     fname = os.path.join(out_dir, f"COM-Tucson_CV_Template_{'Clinical' if fmt['id'] == 'clinical' else 'NonClinical'}.docx")
     doc.save(fname)
@@ -878,15 +1019,23 @@ def main():
         return
     if not a.cv_json:
         ap.error("give a CV JSON file, or --template")
-    with open(a.cv_json, encoding="utf-8") as f:
-        cv = json.load(f)
-    fmt_name = a.format or cv.get("dossier", {}).get("format")
+    try:
+        with open(a.cv_json, encoding="utf-8") as f:
+            cv = json.load(f)
+    except FileNotFoundError:
+        sys.exit(f"File not found: {a.cv_json}")
+    except json.JSONDecodeError as e:
+        sys.exit(f"{a.cv_json} is not valid JSON (line {e.lineno}, column {e.colno}: {e.msg}). Fix it and run again.")
+    if not isinstance(cv, dict):
+        sys.exit("The JSON file must contain one object, as shown in references/cv_schema.md.")
+    dossier = cv.get("dossier") if isinstance(cv.get("dossier"), dict) else {}
+    fmt_name = a.format or dossier.get("format")
     if fmt_name not in ("clinical", "non_clinical"):
         sys.exit("Set dossier.format to 'clinical' or 'non_clinical' in the JSON, or pass --format.")
     fmt = load_format(fmt_name)
     b = Builder(cv, fmt)
     doc, rep = b.build()
-    last = safe(b.split_name(re.sub(r",.*$", "", cv.get("candidate", {}).get("full_name", "Candidate")))[0])
+    last = safe(b.split_name(re.sub(r",.*$", "", b.cand.get("full_name") or "Candidate"))[0])
     docx_path = os.path.join(a.out, f"{last}_COM-Tucson_CV_{'Clinical' if fmt_name == 'clinical' else 'NonClinical'}.docx")
     report_path = os.path.join(a.out, f"{last}_CV_review_report.md")
     doc.save(docx_path)

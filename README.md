@@ -29,7 +29,7 @@ Prefer to type it yourself? Use the blank templates:
 ## What it does automatically
 
 - Puts every section in the required order and sorts entries **oldest to newest**, with dates at the left margin
-- Applies the **time-in-rank limit** to Service, Presentations and Grants, and lists what it removed
+- Applies the **time-in-rank limit** (Service and Presentations; Grants too for non-clinical), and lists what it left off
 - **Bolds the candidate's name** in every author list; adds `*` for graduate-student work and superscript `o` for mentee co-authors
 - Formats grants in NIH Other Support style and **flags missing effort, co-PIs, and direct/indirect amounts**
 - Splits presentations into invited and submitted, and by international, national and regional scope
@@ -71,11 +71,10 @@ section titles and order, time limits (`max_years`), required grant fields and
 signed-statement text. After editing, run `python tools/package_skill.py` to rebuild
 the ZIPs, templates and examples.
 
-**Confirm before wide use:**
-- [ ] Clinical time limit: the guideline reads "current rank, or the last five years in current rank". The setting is `max_years: 5`.
-- [ ] Signed-statement wording: paste the exact official text into `signed_statement` in both files.
-- [ ] How internal UA funding (e.g. Cancer Center pilots) should be categorised.
-- [ ] Whether publications should be numbered (`number_publications`).
+**Still to confirm with Faculty Affairs:**
+- [ ] Clinical time limit. The clinical dossier says "limited to time in current rank", so no cap is set (`max_years: null`). Older guides used five years.
+- [ ] How internal UA funding (for example Cancer Center pilots) should be categorized.
+- [ ] Whether the # open access mark applies to clinical dossiers.
 
 ## Repository layout
 

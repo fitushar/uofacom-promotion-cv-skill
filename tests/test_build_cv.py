@@ -1,0 +1,245 @@
+"""Tests for the CV builder. Standard library only.
+
+    python -m unittest discover -s tests -v
+"""
+import copy
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+import xml.dom.minidom
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKILL = os.path.join(ROOT, "skill", "uofacom-promotion-cv")
+BUILD = os.path.join(SKILL, "scripts", "build_cv.py")
+sys.path.insert(0, os.path.join(SKILL, "scripts"))
+import build_cv  # noqa: E402
+
+# The official wording, copied from the source documents (see references/guidelines_summary.md).
+OFFICIAL_NON_CLINICAL = ("Sections 4 and 5 are true and accurate statements of my activities and accomplishments. "
+                         "I understand that misrepresentation in securing tenure and promotion may lead to "
+                         "dismissal or suspension under ABOR Policy 6-201 J.")
+OFFICIAL_CLINICAL = ("Sections 3 and 4 are true and accurate statements of my activities and accomplishments. "
+                     "I understand that misrepresentation in securing promotion and tenure may lead to "
+                     "dismissal or suspension under ABOR Policy 6-201 J.")
+
+
+def load(name):
+    with open(os.path.join(ROOT, "examples", "extracted", f"{name}.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def read(path, mode="r"):
+    with open(path, mode, **({} if "b" in mode else {"encoding": "utf-8"})) as f:
+        return f.read()
+
+
+def fmt(name):
+    return build_cv.load_format(name)
+
+
+def docx_text(path):
+    with zipfile.ZipFile(path) as z:
+        xml_text = z.read("word/document.xml").decode("utf-8")
+    paras = re.findall(r"<w:p[ >].*?</w:p>", xml_text, re.S)
+    return "\n".join("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", p)) for p in paras), xml_text
+
+
+def run_build(cv, outdir, *extra):
+    path = os.path.join(outdir, "cv.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(cv, f)
+    return subprocess.run([sys.executable, BUILD, path, "--out", outdir, *extra],
+                          capture_output=True, text=True, env=dict(os.environ, SOURCE_DATE_EPOCH="1796558400"))
+
+
+def build(cv, format_name=None):
+    b = build_cv.Builder(copy.deepcopy(cv), fmt(format_name or cv["dossier"]["format"]))
+    doc, rep = b.build()
+    return b, doc, rep
+
+
+class Dates(unittest.TestCase):
+    def test_parse(self):
+        p = build_cv.parse_date
+        self.assertEqual(p("2021-03").my(), "03/2021")
+        self.assertEqual(p("2021").my(), "2021")
+        self.assertEqual(p("3/2021").my(), "03/2021")
+        self.assertEqual(p("March 2021").my(), "03/2021")
+        self.assertEqual(p(2021).my(), "2021")
+        self.assertIsNone(p("present"))
+        self.assertIsNone(p(None))
+        with self.assertRaises(ValueError):
+            p("Spring 2020")
+
+    def test_safe_filename_keeps_letters(self):
+        self.assertEqual(build_cv.safe("Müller-Ñúñez"), "Muller-Nunez")
+        self.assertEqual(build_cv.safe(""), "Candidate")
+
+    def test_plain_number(self):
+        self.assertEqual(build_cv.plain_number("$1,100,000 and 10,325 items"), "$1100000 and 10325 items")
+
+
+class Rules(unittest.TestCase):
+    def test_signed_statements_are_verbatim(self):
+        nc = fmt("non_clinical")["signed_statement"]["text_by_track"]
+        self.assertEqual(nc["career"], OFFICIAL_NON_CLINICAL)
+        self.assertEqual(nc["tenure"], OFFICIAL_NON_CLINICAL)
+        self.assertEqual(fmt("clinical")["signed_statement"]["text_by_track"]["clinical"], OFFICIAL_CLINICAL)
+
+    def test_time_limits_match_sources(self):
+        c, n = fmt("clinical")["time_limit"], fmt("non_clinical")["time_limit"]
+        self.assertIsNone(c["max_years"])
+        self.assertEqual(set(c["applies_to"]), {"service", "presentations"})
+        self.assertEqual(n["max_years"], 10)
+        self.assertIn("grants_awarded", n["applies_to"])
+
+    def test_no_unofficial_sections_and_sources_live_domains(self):
+        for name in ("clinical", "non_clinical"):
+            f = fmt(name)
+            keys = [s["key"] for s in f["sections"]]
+            self.assertNotIn("other_scholarship", keys)
+            self.assertEqual(keys[0], "contact")
+            self.assertEqual(keys[-1], "signature")
+            for s in f["sources"]:
+                self.assertNotIn("facultyaffairs.medicine.arizona.edu", s["url"], "dead link domain")
+
+    def test_skill_md_frontmatter(self):
+        text = read(os.path.join(SKILL, "SKILL.md"))
+        fm = re.search(r"^---\n(.*?)\n---", text, re.S).group(1)
+        desc = re.search(r"^description:\s*(.*)$", fm, re.M).group(1).strip()
+        name = re.search(r"^name:\s*(.*)$", fm, re.M).group(1).strip()
+        self.assertLessEqual(len(desc), 200)
+        self.assertEqual(name, "uofacom-promotion-cv")
+
+
+class Examples(unittest.TestCase):
+    def test_rivera_clinical(self):
+        b, doc, rep = build(load("rivera"))
+        with tempfile.TemporaryDirectory() as d:
+            path = doc.save(os.path.join(d, "x.docx"))
+            text, xml_text = docx_text(path)
+        self.assertIn(OFFICIAL_CLINICAL, text)
+        self.assertIn("Stroke imaging update", text)          # 10/2021 talk is in rank (since 07/2020)
+        self.assertIn("Gadolinium dose reduction", text)      # grants are not time limited for clinical
+        self.assertNotIn("Residency Selection Committee", text)  # 2015-2019, before current rank
+        self.assertEqual(len(rep.excluded), 2)
+        self.assertIn('<w:b/></w:rPr><w:t xml:space="preserve">Rivera JA</w:t>', xml_text)
+        self.assertNotIn("Other Scholarship", text)
+
+    def test_natarajan_non_clinical(self):
+        b, doc, rep = build(load("natarajan"))
+        with tempfile.TemporaryDirectory() as d:
+            text, xml_text = docx_text(doc.save(os.path.join(d, "x.docx")))
+        self.assertIn(OFFICIAL_NON_CLINICAL, text)
+        self.assertIn("OpenDCE", text)
+        self.assertFalse(any("Other Scholarship" in m for _, m in rep.must))
+
+    def test_docx_parts_are_well_formed(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = run_build(load("natarajan"), d)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            path = [os.path.join(d, f) for f in os.listdir(d) if f.endswith(".docx")][0]
+            with zipfile.ZipFile(path) as z:
+                for name in z.namelist():
+                    xml.dom.minidom.parseString(z.read(name))
+                self.assertNotIn(b"updateFields", z.read("word/settings.xml"))
+
+    def test_reproducible_with_source_date_epoch(self):
+        outs = []
+        for _ in range(2):
+            with tempfile.TemporaryDirectory() as d:
+                self.assertEqual(run_build(load("rivera"), d).returncode, 0)
+                files = sorted(os.listdir(d))
+                outs.append({f: read(os.path.join(d, f), "rb") for f in files if f != "cv.json"})
+        self.assertEqual(outs[0], outs[1])
+
+
+class BadInput(unittest.TestCase):
+    def test_wrong_types_do_not_crash(self):
+        cv = load("rivera")
+        cv["publications"] = "oops"
+        cv["honors"] = [1, {"date": "2020", "title": "Award"}]
+        b, doc, rep = build(cv)
+        msgs = " ".join(m for _, m in rep.must)
+        self.assertIn("'publications' should be a list", msgs)
+        self.assertIn("not objects", msgs)
+
+    def test_end_before_start_and_future(self):
+        cv = load("rivera")
+        cv["service"].append({"category": "other", "start": "2025", "end": "2021", "role": "Member", "body": "Board X"})
+        cv["honors"].append({"date": "2099", "title": "Future Award"})
+        b, doc, rep = build(cv)
+        self.assertTrue(any("before start date" in m for _, m in rep.must))
+        self.assertTrue(any("after the submission month" in m for _, m in rep.check))
+
+    def test_presentation_without_type_is_flagged(self):
+        cv = load("rivera")
+        cv["presentations"].append({"scope": "national", "date": "2024-04", "title": "Untyped talk",
+                                    "meeting": "Some Meeting", "location": "Denver, Colorado"})
+        b, doc, rep = build(cv)
+        self.assertTrue(any("Invited or submitted not stated" in m for _, m in rep.must))
+
+    def test_missing_dates_are_highlighted(self):
+        b, doc, rep = build(load("rivera"))
+        body = "".join(doc.body)
+        self.assertIn('<w:highlight w:val="yellow"/></w:rPr><w:t xml:space="preserve">[?]</w:t>', body)
+        self.assertIn("[MISSING: date]", body)
+
+    def test_missing_submission_date_is_reported(self):
+        cv = load("rivera")
+        cv["dossier"].pop("submission_date")
+        b, doc, rep = build(cv)
+        self.assertTrue(any("submission month not given" in m.lower() for _, m in rep.check))
+
+    def test_legacy_other_scholarship_not_dropped_silently(self):
+        cv = load("rivera")
+        cv["other_scholarship"] = [{"date": "2020", "text": "Legacy software item"}]
+        b, doc, rep = build(cv)
+        self.assertTrue(any("Legacy software item" in m for _, m in rep.must))
+
+    def test_empty_collaborators_statement(self):
+        cv = {"dossier": {"format": "non_clinical", "submission_date": "2027-02"},
+              "candidate": {"full_name": "A B", "current_rank_start": "2020-01", "track": "tenure"}}
+        b, doc, rep = build(cv)
+        self.assertIn("no collaborators in the 60 months", "".join(doc.body))
+
+    def test_cli_messages_not_tracebacks(self):
+        with tempfile.TemporaryDirectory() as d:
+            bad = os.path.join(d, "bad.json")
+            with open(bad, "w") as f:
+                f.write("{not json")
+            r = subprocess.run([sys.executable, BUILD, bad, "--out", d], capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("not valid JSON", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+            r = subprocess.run([sys.executable, BUILD, os.path.join(d, "nope.json"), "--out", d],
+                               capture_output=True, text=True)
+            self.assertIn("File not found", r.stderr)
+
+    def test_unicode_name_file(self):
+        cv = load("rivera")
+        cv["candidate"]["full_name"] = "Ana Müller-Ñúñez, MD"
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(run_build(cv, d).returncode, 0)
+            self.assertIn("Muller-Nunez_COM-Tucson_CV_Clinical.docx", os.listdir(d))
+
+
+class Packaging(unittest.TestCase):
+    def test_skill_zip_layout(self):
+        path = os.path.join(ROOT, "dist", "uofacom-promotion-cv.zip")
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            self.assertTrue(all(n.startswith("uofacom-promotion-cv/") for n in names))
+            self.assertIn("uofacom-promotion-cv/SKILL.md", names)
+            for n in names:
+                with open(os.path.join(SKILL, n.split("/", 1)[1]), "rb") as f:
+                    self.assertEqual(z.read(n), f.read(), f"{n} is stale; run tools/package_skill.py")
+
+
+if __name__ == "__main__":
+    unittest.main()

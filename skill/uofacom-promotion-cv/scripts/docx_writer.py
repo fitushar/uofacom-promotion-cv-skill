@@ -9,10 +9,19 @@ e.g. "yellow"), color (hex, e.g. "666666"). "\n" inside text becomes a line
 break and "\t" a tab.
 """
 import datetime
+import os
 import zipfile
 from xml.sax.saxutils import escape
 
 TWIP = 1440  # twips per inch
+
+
+def _build_time():
+    """UTC build time; SOURCE_DATE_EPOCH makes output byte-identical across runs."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.datetime.fromtimestamp(int(epoch), datetime.timezone.utc)
+    return datetime.datetime.now(datetime.timezone.utc)
 
 
 def _rpr(style):
@@ -63,12 +72,14 @@ class Document:
 
     # ---- block elements -------------------------------------------------
     def paragraph(self, runs, style=None, left_in=0.0, hanging_in=0.0, tab_in=None,
-                  space_before=0, space_after=4, align=None, keep_next=False):
+                  space_before=0, space_after=4, align=None, keep_next=False, keep_lines=False):
         ppr = []
         if style:
             ppr.append(f'<w:pStyle w:val="{style}"/>')
         if keep_next:
             ppr.append("<w:keepNext/>")
+        if keep_lines:
+            ppr.append("<w:keepLines/>")
         if tab_in is not None:
             ppr.append(f'<w:tabs><w:tab w:val="left" w:pos="{int(tab_in * TWIP)}"/></w:tabs>')
         ppr.append(f'<w:spacing w:before="{space_before * 20}" w:after="{space_after * 20}"/>')
@@ -84,18 +95,21 @@ class Document:
         self.paragraph([text], style=f"Heading{level}", keep_next=True,
                        space_before={1: 14, 2: 10, 3: 8}[level], space_after=4)
 
-    def dated_entry(self, date_text, runs, date_col_in=1.6, indent_in=0.0):
-        """Date aligned to the left margin, entry text in a hanging column."""
+    def dated_entry(self, date, runs, date_col_in=1.6, indent_in=0.0):
+        """Date aligned to the left margin, entry text in a hanging column.
+
+        date is a string or a list of runs (so part of it can be highlighted)."""
         if isinstance(runs, str):
             runs = [runs]
-        self.paragraph([date_text or "", "\t"] + list(runs), left_in=indent_in + date_col_in,
-                       hanging_in=date_col_in, tab_in=indent_in + date_col_in, space_after=4)
+        date_runs = [date or ""] if isinstance(date, str) or date is None else list(date)
+        self.paragraph(date_runs + ["\t"] + list(runs), left_in=indent_in + date_col_in,
+                       hanging_in=date_col_in, tab_in=indent_in + date_col_in, space_after=4, keep_lines=True)
 
     def numbered_entry(self, number, runs, indent_in=0.45):
         if isinstance(runs, str):
             runs = [runs]
         self.paragraph([f"{number}.", "\t"] + list(runs), left_in=indent_in,
-                       hanging_in=indent_in, tab_in=indent_in, space_after=6)
+                       hanging_in=indent_in, tab_in=indent_in, space_after=6, keep_lines=True)
 
     def note(self, text):
         self.paragraph([(text, {"i": True, "color": "595959"})], space_after=4)
@@ -113,10 +127,10 @@ class Document:
                           for s in ("top", "left", "bottom", "right", "insideH", "insideV"))
         xml = [f'<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>{borders}</w:tblBorders>'
                f'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>{grid}</w:tblGrid>']
-        xml.append('<w:tr><w:trPr><w:tblHeader/></w:trPr>' +
+        xml.append('<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>' +
                    "".join(cell(h, w, bold=True, shade=True) for h, w in zip(header, widths_in)) + "</w:tr>")
         for row in rows:
-            xml.append("<w:tr>" + "".join(cell(c, w) for c, w in zip(row, widths_in)) + "</w:tr>")
+            xml.append("<w:tr><w:trPr><w:cantSplit/></w:trPr>" + "".join(cell(c, w) for c, w in zip(row, widths_in)) + "</w:tr>")
         xml.append("</w:tbl>")
         self.body.append("".join(xml))
         self.paragraph([""], space_after=4)
@@ -146,11 +160,11 @@ class Document:
 <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
 <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:qFormat/>
 <w:pPr><w:jc w:val="center"/></w:pPr><w:rPr><w:b/><w:sz w:val="{sz + 8}"/></w:rPr></w:style>
-{hstyle(1, sz + 2, caps=True, border=True)}
-{hstyle(2, sz)}
+{hstyle(1, sz + 4, caps=True, border=True)}
+{hstyle(2, sz + 2)}
 {hstyle(3, sz).replace('<w:b/>', '<w:b/><w:i/>')}
 <w:style w:type="paragraph" w:styleId="Footer"><w:name w:val="footer"/><w:basedOn w:val="Normal"/>
-<w:rPr><w:sz w:val="{sz - 4}"/><w:color w:val="595959"/></w:rPr></w:style>
+<w:rPr><w:color w:val="595959"/><w:sz w:val="{sz - 4}"/></w:rPr></w:style>
 </w:styles>"""
 
     def _footer(self):
@@ -173,7 +187,8 @@ class Document:
                f'<w:pgSz w:w="12240" w:h="15840"/>'
                f'<w:pgMar w:top="{m}" w:right="{m}" w:bottom="{m}" w:left="{m}" w:header="720" w:footer="576" w:gutter="0"/>'
                '</w:sectPr></w:body></w:document>')
-        now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        built = _build_time()
+        now = built.strftime("%Y-%m-%dT%H:%M:%SZ")
         files = {
             "[Content_Types].xml": """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
@@ -200,7 +215,7 @@ class Document:
 </Relationships>""",
             "word/settings.xml": """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-<w:updateFields w:val="true"/><w:defaultTabStop w:val="720"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat>
+<w:defaultTabStop w:val="720"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat>
 </w:settings>""",
             "docProps/core.xml": f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
@@ -213,7 +228,10 @@ class Document:
             "word/footer1.xml": self._footer(),
             "word/document.xml": doc,
         }
+        stamp = max(built.timetuple()[:6], (1980, 1, 1, 0, 0, 0))
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
             for name, content in files.items():
-                z.writestr(name, content)
+                info = zipfile.ZipInfo(name, date_time=stamp)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, content)
         return path

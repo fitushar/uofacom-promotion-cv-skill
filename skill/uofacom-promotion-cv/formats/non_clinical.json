@@ -1,40 +1,50 @@
 {
   "id": "non_clinical",
-  "label": "UA College of Medicine - Tucson Promotion Dossier CV (Non-Clinical: Tenure, Career, Research and Educator tracks)",
-  "source_urls": [
-    "https://facultyaffairs.medicine.arizona.edu/sites/default/files/CV_Guidelines_for_College_of_Medicine_Tucson.pdf",
-    "https://medicine.arizona.edu/sites/default/files/2023-12/cv_headings_for_the_u_of_a_curriculum_vitae.pdf",
-    "https://www.medicine.arizona.edu/internal-resources/faculty-affairs/promotions-reviews/promotion-and-tenure-process"
+  "label": "UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)",
+  "sources": [
+    {"name": "Headings for the U of A Curriculum Vitae for Promotion Dossier",
+     "url": "https://medicine.arizona.edu/sites/default/files/2023-12/cv_headings_for_the_u_of_a_curriculum_vitae.pdf"},
+    {"name": "CV Guidelines, College of Medicine annotated version (2016)",
+     "url": "https://medicine.arizona.edu/sites/default/files/2023-12/cvguidelines-comannotations-032316_0.pdf"},
+    {"name": "2026-27 Guide to the Career-Track Promotion Process (Faculty Affairs), Section 4",
+     "url": "https://facultyaffairs.arizona.edu/sites/default/files/2026-03/2026-27-Guide-to-the-Career-Track-Promotion-Process.pdf"},
+    {"name": "2024-25 Guide to the Promotion Process for Continuing Status and Tenure Track (Faculty Affairs)",
+     "url": "https://facultyaffairs.arizona.edu/sites/default/files/2024-02/24-25%20Guide%20to%20the%20Promotion%20Process%20for%20CSP%20and%20PT.pdf"},
+    {"name": "COM Promotion and Tenure Process page",
+     "url": "https://medicine.arizona.edu/internal-resources/faculty-affairs/promotions-reviews/promotion-and-tenure-process"}
   ],
   "rules_last_checked": "2026-12-06",
-  "maintainer_note": "Rules were transcribed from the public COM-Tucson guideline PDFs. Faculty Affairs updates these documents; re-check each promotion cycle and edit this file rather than the code.",
+  "maintainer_note": "Rules are transcribed from the public UA and COM–Tucson documents listed in sources. Faculty Affairs revises them; re-check each promotion cycle and edit this file, not the code.",
 
   "page": {"font": "Arial", "size_pt": 11, "margins_in": 1.0, "date_column_in": 1.6},
   "empty_section": "na",
   "number_publications": true,
+  "mark_open_access": true,
   "citation_style": "nlm",
 
   "time_limit": {
     "applies_to": ["service", "presentations", "grants_awarded", "grants_submitted"],
     "basis": "current_rank",
     "max_years": 10,
-    "description": "Limited to time in current rank at the College of Medicine - Tucson, up to ten years."
+    "description": "Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).",
+    "confirm_note": "Both provost guides say \"limit to period in current rank, or up to 10 years in current rank\"."
   },
-  "collaborators": {"window_months": 60, "include_lifetime_advisors": true},
+  "collaborators": {"window_months": 60, "include_lifetime_advisors": true,
+                    "empty_statement": "The candidate has had no collaborators in the 60 months before submission of this dossier."},
 
   "sections": [
     {"key": "contact", "title": "Name & Contact Information",
-     "guidance": "No specific format required."},
+     "guidance": "No specific format. All other sections run oldest to newest with dates aligned to the left margin."},
     {"key": "education", "title": "Chronology of Education",
-     "guidance": "Month/Year, oldest to newest, no gaps (include leaves, military service, etc.). All colleges and universities attended with degrees and dates awarded; title of doctoral dissertation/master's thesis and name of director/advisor; major field(s)."},
+     "guidance": "Month/Year, no gaps (include any leaves, military, etc.). All colleges and universities attended; institutions, degrees and dates awarded; title of doctoral dissertation/master's thesis and name of director/advisor; major field(s)."},
     {"key": "certifications", "title": "Board Certifications & Licenses", "parent": "education",
-     "guidance": "List board certifications and licenses with dates."},
+     "guidance": "List board certifications and licenses (include month/year)."},
     {"key": "employment", "title": "Chronology of Employment",
-     "guidance": "Month/Year, oldest to newest, no gaps. Include active and shared appointments at the University of Arizona."},
+     "guidance": "Month/Year, no gaps. Include active and shared appointments at UA."},
     {"key": "honors", "title": "Honors and Awards",
-     "guidance": "Do not include grants. Include visiting professorships, teaching awards, patents, and honorary society memberships (e.g., Fellow designations)."},
+     "guidance": "Do not include grants. Do include visiting professorships, teaching awards, patents, and honorary membership in a society (e.g. Fellow, American College of Cardiology)."},
     {"key": "service", "title": "Service/Outreach", "time_limited": true,
-     "guidance": "Time in current rank only (up to ten years). Dates as 2015, 2015-2017, or 2018 - (current).",
+     "guidance": "Limited to time in current rank (up to 10 years). List year \"2015\" or years \"2015-2017\" or \"2018 –\" for current. A separate section for each category.",
      "subsections": [
        {"key": "local_state", "title": "Local/State Outreach"},
        {"key": "national_international", "title": "National/International Outreach"},
@@ -44,35 +54,34 @@
        {"key": "other", "title": "Other Committees (Internal or External)"}
      ]},
     {"key": "publications", "title": "Publications/Creative Activity",
-     "guidance": "Published and Accepted, each oldest to newest. Full citation with all authors in order, page numbers and PMID; candidate's name in bold; * left of titles substantially based on graduate-student work; superscript o after names of advisee/mentee co-authors; English translation for foreign-language titles; spell out acronyms.",
+     "guidance": "Published and Accepted, oldest to newest, numbered from the earliest. All publication information including page numbers and the sequence of co-authors' names; candidate's name in bold; PMID; acronyms spelled out; * to the left of any title substantially based on graduate-student work; # by any open access publication; superscript o marks mentee co-authors; English translations of foreign titles. Peer-reviewed work is kept apart from work that was not peer reviewed.",
      "subsections": [
        {"key": "book", "title": "Scholarly Books and Monographs"},
        {"key": "chapter", "title": "Chapters in Scholarly Books and Monographs"},
        {"key": "journal_article", "title": "Refereed Journal Articles"},
-       {"key": "other_peer_reviewed", "title": "Other Peer-Reviewed Publications; Electronic Publications"}
+       {"key": "other_peer_reviewed", "title": "Other Peer-Reviewed Publications; Electronic Publications"},
+       {"key": "non_peer_reviewed", "title": "Other Publications (Not Peer Reviewed)", "optional": true}
      ]},
-    {"key": "other_scholarship", "title": "Other Scholarship",
-     "guidance": "Abstracts, bibliographies, computer programs, conference proceedings, curricula, patents, professional pamphlets, research projects, etc."},
     {"key": "work_in_progress", "title": "Work in Progress",
-     "guidance": "Publications and other creative activities in progress."},
+     "guidance": "May include publications and other creative activities. Submitted manuscripts are not \"forthcoming\" and belong here."},
     {"key": "media", "title": "Media",
-     "guidance": "Performances, expert interviews, exhibits, shows, recordings, web-based material, patient education material."},
+     "guidance": "May include performances, exhibits, shows, recordings, CDs, web-based material, patient education material."},
     {"key": "presentations", "title": "Conferences/Scholarly Presentations", "time_limited": true,
-     "guidance": "Time in current rank only. Colloquia, seminars, symposia, conferences. Invited first, then submitted; each may be divided into regional, national, international. Title, group/meeting and location for each. Peer-reviewed abstracts may be added at the end.",
+     "guidance": "Limited to time in current rank (up to 10 years). Invited first, then submitted; each may be divided into regional, national or international. Presentation title, group/meeting and location for each. Peer-reviewed abstracts can be added at the end.",
      "subsections": [
        {"key": "invited", "title": "Invited Presentations"},
        {"key": "submitted", "title": "Submitted Presentations"},
-       {"key": "abstract", "title": "Peer-Reviewed Abstracts"}
+       {"key": "abstract", "title": "Peer-Reviewed Abstracts", "optional": true}
      ],
      "scope_order": ["international", "national", "regional"]},
     {"key": "grants_awarded", "title": "Awarded Grants and Contracts", "time_limited": true,
-     "guidance": "Time in current rank only. NIH Other Support style. Title (plus 1-2 line description if not descriptive), dates, percent effort, role, all co-PIs, source/agency, full amount with direct and indirect. Grouped as Federal, State, Industry, Private Foundation."},
-    {"key": "grants_submitted", "title": "Submitted Grants/Contracts", "time_limited": true,
-     "guidance": "Same fields as awarded grants. Mark each as Pending or Unawarded."},
-    {"key": "collaborators", "title": "List of Collaborators and Organizational Affiliations",
-     "guidance": "Table: last name, first name, institution/organization, type of collaboration. Co-authors and grant collaborators from the 60 months before submission, plus lifetime thesis/dissertation/postdoctoral advisors, mentors and sponsors."},
+     "guidance": "Limited to time in current rank (up to 10 years). NIH Other Support style. Title (1 or 2 line description if not descriptive), years, percent effort (or person months), role, PI if not the candidate, all co-PIs, source, full amount with direct and indirect, and how much comes to UA and to the department. Categorized as Federal, State, Industry, Private Foundation."},
+    {"key": "grants_submitted", "title": "Submitted Grants and Contracts", "time_limited": true,
+     "guidance": "Same information as awarded grants. Mark each as pending (under review) or unfunded (not awarded)."},
+    {"key": "collaborators", "title": "List of Collaborators and their Organizational Affiliations",
+     "guidance": "Alphabetical (last name, first name). Co-authors on projects, books, articles, reports, abstracts, papers or grant proposals in the 60 months before submission, plus the candidate's graduate, postdoctoral and thesis advisors or sponsors, and mentors, supervisors and close coworkers even from longer ago."},
     {"key": "signature", "title": "Signed Statement by Candidate",
-     "guidance": "Signature goes on the last page of Section 5 of the dossier."}
+     "guidance": "Signed on the last page of Section 5 of the dossier."}
   ],
 
   "grant_categories": [
@@ -81,14 +90,16 @@
     {"key": "industry", "title": "Industry"},
     {"key": "foundation", "title": "Private Foundation"}
   ],
-  "grant_required_fields": ["title", "agency", "role", "percent_effort", "start", "end", "total_amount", "direct_amount", "indirect_amount", "category"],
+  "grant_required_fields": ["title", "agency", "role", "effort", "start", "end", "total_amount", "direct_amount", "indirect_amount", "category"],
+  "grant_recommended_fields": ["ua_amount", "department_amount"],
 
   "signed_statement": {
-    "replace_with_official_text": true,
-    "location_note": "Per COM-Tucson guidelines, the signed statement is placed on the last page of Section 5 of the dossier.",
+    "source": "Headings for the U of A Curriculum Vitae for Promotion Dossier",
+    "location_note": "The signed statement goes on the last page of Section 5 of the dossier.",
     "text_by_track": {
-      "career": "I certify that the information in Sections 4 and 5 of this dossier is accurate. I understand that misrepresentation in the promotion process may result in dismissal or suspension under ABOR Policy 6-201 J.",
-      "tenure": "I certify that the information in Sections 4 and 5 of this dossier is accurate. I understand that misrepresentation in the tenure and promotion process may result in dismissal or suspension under ABOR Policy 6-201 J."
-    }
+      "career": "Sections 4 and 5 are true and accurate statements of my activities and accomplishments. I understand that misrepresentation in securing tenure and promotion may lead to dismissal or suspension under ABOR Policy 6-201 J.",
+      "tenure": "Sections 4 and 5 are true and accurate statements of my activities and accomplishments. I understand that misrepresentation in securing tenure and promotion may lead to dismissal or suspension under ABOR Policy 6-201 J."
+    },
+    "confirm_note": "Copied word for word from the UA CV headings document. The 2026-27 career-track guide says the attestation is specific to the candidate's track but gives no other wording. Check the template your department sends you."
   }
 }

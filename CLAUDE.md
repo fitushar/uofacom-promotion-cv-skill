@@ -17,13 +17,16 @@ Target users run it inside web chat apps (Claude.ai, ChatGPT, Gemini), not a CLI
 3. `docx_writer.py` is a minimal stdlib .docx writer (styles, footer page numbers, tables, highlights).
 
 The rules live in **`skill/uofacom-promotion-cv/formats/{clinical,non_clinical}.json`**: section order,
-time-in-rank limit (`max_years`: clinical 5, non-clinical 10), grant required fields, grant categories,
-signed-statement text. Change rules there, not in code.
+time limit (`max_years`: clinical `null` = whole time in rank, non-clinical 10; `applies_to` lists the
+sections), required and recommended grant fields, grant categories, the verbatim signed statement, and
+the source documents. Change rules there, not in code.
 
 ## Commands
 ```bash
-# rebuild templates, example outputs and dist/ ZIPs (run after ANY change)
+# rebuild templates, example outputs and dist/ ZIPs (run after ANY change; output is reproducible)
 python tools/package_skill.py
+# unit tests (also run in GitHub Actions on Python 3.8 and 3.12)
+python -m unittest discover -s tests -v
 # regenerate the fictional "before" CVs (needs python-docx; tools only)
 python tools/make_example_inputs.py
 # run one CV
@@ -42,13 +45,18 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
 - `dist/uofacom-promotion-cv.zip` must contain the folder `uofacom-promotion-cv/` at its root.
 - Example data is **fictional**: PMIDs 99xxxxxx, DOIs 10.0000/…. Keep it that way; never put real
   faculty CVs in this repo.
-- Signed-statement text is a paraphrase flagged for replacement with the official wording.
+- Signed-statement text is the official sentence, word for word; `tests/test_build_cv.py` checks it.
+- No "Other Scholarship" heading: it is not in any official document (see cv_schema.md placement guide).
 
 ## Open questions (from the promotions office)
-- Clinical time limit: "current rank, or the last five years in current rank". Currently `max_years: 5`.
-- Exact official signed-statement wording for each track.
+- Clinical time limit: the 2020 clinical dossier says only "time in current rank" (`max_years: null`).
+  The 2021-22 provost guide said five years, the 2026-27 career-track guide says 10. Confirm with Faculty
+  Affairs (COM–Tucson clinical questions go to the Vice Dean's office).
 - Category for internal UA funding (e.g. Cancer Center pilots); not Federal/State/Industry/Foundation.
-- Whether publications should be numbered (`number_publications`).
+- Whether the # open access and mentee marks apply to clinical dossiers (currently: mentee yes, # no).
+
+Settled 2026-12-06: signed statement wording (official text found); publications are numbered (COM
+annotations: "numbered, in chronological order from earliest publication").
 
 ## Next steps / ideas
 - Pilot on 5–10 real CVs (with permission, never committed); measure time saved and error rate.
@@ -56,7 +64,9 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
 - Optional PubMed lookup for missing PMIDs (as flags, user-confirmed).
 - More formats as extra `formats/*.json` (e.g. NIH biosketch).
 
-## Rule sources (checked 2026-12-06)
-- https://facultyaffairs.medicine.arizona.edu/sites/default/files/CV_Guidelines_for_College_of_Medicine_Tucson.pdf
+## Rule sources (checked 2026-12-06; the old facultyaffairs.medicine.arizona.edu links are dead)
 - https://medicine.arizona.edu/sites/default/files/2023-12/cv_headings_for_the_u_of_a_curriculum_vitae.pdf
-- https://facultyaffairs.medicine.arizona.edu/sites/default/files/documents/clinical_faculty_dossier_with_appendices.pdf
+- https://medicine.arizona.edu/sites/default/files/2023-12/cvguidelines-comannotations-032316_0.pdf
+- https://medicine.arizona.edu/sites/default/files/2023-12/clinical_faculty_dossier_final_02.27.2020.pdf
+- https://facultyaffairs.arizona.edu/sites/default/files/2026-03/2026-27-Guide-to-the-Career-Track-Promotion-Process.pdf
+- https://facultyaffairs.arizona.edu/sites/default/files/2024-02/24-25%20Guide%20to%20the%20Promotion%20Process%20for%20CSP%20and%20PT.pdf

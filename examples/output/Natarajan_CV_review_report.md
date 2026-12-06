@@ -1,26 +1,26 @@
 # Review report: Priya S. Natarajan, PhD
 
-- **Format:** UA College of Medicine - Tucson Promotion Dossier CV (Non-Clinical: Tenure, Career, Research and Educator tracks)
-- **Generated:** 2026-12-06 (rules checked 2026-12-06)
-- **Submission date used:** 02/2027
+- **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)
+- **Generated:** 2026-12-06 by build_cv.py 1.1.0 (rules checked 2026-12-06)
+- **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Medical Imaging since 08/2018
-- **Time-limited sections include items from:** 08/2018 onward (Limited to time in current rank at the College of Medicine - Tucson, up to ten years.)
+- **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
 ## Must fix before submission (7)
 
-- **Awarded Grants:** Category (Federal/State/Industry/Private Foundation) missing: Breast MRI radiomics pilot
-- **Awarded Grants:** Missing total_amount, direct_amount, indirect_amount: U01 EB000002 Multi-site harmonization of quantitative MRI
-- **Awarded Grants:** Missing total_amount, indirect_amount: Breast MRI radiomics pilot
+- **Awarded Grants:** Category (Federal/State/Industry/Private Foundation) missing; internal UA funding has no official category, so ask Faculty Affairs: Breast MRI radiomics pilot
+- **Awarded Grants:** Missing total amount, direct amount, indirect amount: U01 EB000002 Multi-site harmonization of quantitative MRI
+- **Awarded Grants:** Missing total amount, indirect amount: Breast MRI radiomics pilot
 - **Submitted Grants:** Co-PIs not stated (list them, or write None): R21 Low-dose contrast MRI with diffusion priors
-- **Submitted Grants:** Missing direct_amount, indirect_amount: R21 Low-dose contrast MRI with diffusion priors
+- **Submitted Grants:** Missing direct amount, indirect amount: R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Co-PIs not stated (list them, or write None): Research Scholar Grant Equitable AI for dense-breast screening
-- **Submitted Grants:** Missing direct_amount, indirect_amount: Research Scholar Grant Equitable AI for dense-breast screening
+- **Submitted Grants:** Missing direct amount, indirect amount: Research Scholar Grant Equitable AI for dense-breast screening
 
-## Flagged while reading the original CV (14)
+## Flagged while reading the original CV (15)
 
-- **Grants:** Indirect ($1,100,000) computed as total minus direct; both numbers were in the source. (R01 CA000001)
+- **Grants:** Indirect ($1100000) computed as total minus direct; both numbers were in the source. (R01 CA000001)
 - **Grants:** Tanaka H and Feld J are listed as Co-Is (no co-PIs), so co-PIs = None. (R01 CA000001)
 - **Grants:** Internal University of Arizona funding does not fit Federal/State/Industry/Private Foundation; ask Faculty Affairs which category to use. Total and indirect not in source. (Arizona Cancer Center pilot)
 - **Grants:** Award amounts not in source (candidate is Co-I; get amounts from the PI or Sponsored Projects). (U01 EB000002)
@@ -34,8 +34,9 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Employment:** Start month and exact joint title not in source. (Joint appointment, Biomedical Engineering)
 - **Education:** Months not in source; listed under Education (training). (Postdoctoral Fellowship, Stanford)
 - **Service:** Before current rank (began 08/2018); likely should be removed. (Stanford Diversity Committee 2016–2018)
+- **Media:** Listed under Software in the original. The official headings have no software section; placed under Media (web-based material). Move it to Other Peer-Reviewed Publications if it was peer reviewed. (OpenDCE software)
 
-## Please check (12)
+## Please check (16)
 
 - **Education:** Month missing (Month/Year required): Bachelor of Technology (BTech), Indian Institute of Technology Madras
 - **Education:** Month missing (Month/Year required): Postdoctoral Fellowship, Radiological Sciences Laboratory, Stanford University
@@ -44,11 +45,15 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Service:** Acronym(s) STEM should be spelled out: Volunteer, Tucson Girls in STEM outreach day
 - **Service:** Acronym(s) STEM should be spelled out: Volunteer, Tucson Girls in STEM outreach day
 - **Service:** Ended in 2018, the year the time window starts; confirm it overlaps the current rank, otherwise delete: Member, Diversity Committee, Department of Radiology, Stanford University
+- **Awarded Grants:** Add if known: ua amount, department amount: U01 EB000002 Multi-site harmonization of quantitative MRI
+- **Awarded Grants:** Add if known: ua amount, department amount: R01 CA000001 AI-guided abbreviated breast MRI for supplemental screening
+- **Awarded Grants:** Add if known: ua amount, department amount: Breast MRI radiomics pilot
+- **Submitted Grants:** Add if known: ua amount, department amount: R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Proposed project period not stated: R21 Low-dose contrast MRI with diffusion priors
+- **Submitted Grants:** Add if known: ua amount, department amount: Research Scholar Grant Equitable AI for dense-breast screening
 - **Submitted Grants:** Proposed project period not stated: Research Scholar Grant Equitable AI for dense-breast screening
 - **Collaborators:** 3 people have initials only; add first names: Feld, Lopez, Tanaka
 - **Collaborators:** 3 people have no institution: Feld J, Lopez C, Tanaka H
-- **Signed Statement:** Replace the statement wording with the exact text from the current official dossier template for this track.
 
 ## Left off the CV: outside the time-in-rank window (1)
 
@@ -69,10 +74,14 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 | Honors | 4 |
 | Service | 11 |
 | Publications | 7 |
-| Other Scholarship | 1 |
 | Work In Progress | 1 |
-| Media | 0 |
+| Media | 1 |
 | Presentations | 6 |
 | Grants | 5 |
 
+## Notes
+
 - Collaborator table: 7 people (3 derived automatically from publications/grants).
+- Signed statement: Copied word for word from the UA CV headings document. The 2026-27 career-track guide says the attestation is specific to the candidate's track but gives no other wording. Check the template your department sends you.
+
+Rule sources: [Headings for the U of A Curriculum Vitae for Promotion Dossier](https://medicine.arizona.edu/sites/default/files/2023-12/cv_headings_for_the_u_of_a_curriculum_vitae.pdf); [CV Guidelines, College of Medicine annotated version (2016)](https://medicine.arizona.edu/sites/default/files/2023-12/cvguidelines-comannotations-032316_0.pdf); [2026-27 Guide to the Career-Track Promotion Process (Faculty Affairs), Section 4](https://facultyaffairs.arizona.edu/sites/default/files/2026-03/2026-27-Guide-to-the-Career-Track-Promotion-Process.pdf); [2024-25 Guide to the Promotion Process for Continuing Status and Tenure Track (Faculty Affairs)](https://facultyaffairs.arizona.edu/sites/default/files/2024-02/24-25%20Guide%20to%20the%20Promotion%20Process%20for%20CSP%20and%20PT.pdf); [COM Promotion and Tenure Process page](https://medicine.arizona.edu/internal-resources/faculty-affairs/promotions-reviews/promotion-and-tenure-process)
