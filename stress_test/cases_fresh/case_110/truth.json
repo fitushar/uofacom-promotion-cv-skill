@@ -1,0 +1,799 @@
+{
+ "id": 110,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2019-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Bhattacharya R"
+ ],
+ "full_name": "Ravi Bhattacharya",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1996-08",
+    "end": "2000-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Neuroscience",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2000-08",
+    "end": "2004-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Vanderbilt University",
+    "location": "Nashville, Tennessee",
+    "date_awarded": "2004-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2004-07",
+    "end": "2007-06",
+    "degree": "Residency",
+    "field": "Internal Medicine",
+    "institution": "University of Michigan",
+    "location": "Ann Arbor, Michigan"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2007-07",
+    "end": "2008-06",
+    "degree": "Fellowship",
+    "field": "Hospital Medicine",
+    "institution": "University of Washington",
+    "location": "Seattle, Washington"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-09",
+    "name": "Internal Medicine",
+    "issuer": "American Board of Internal Medicine",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-08",
+    "end": "2010-06",
+    "title": "Assistant Professor",
+    "department": "Department of Medicine",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "end": "2019-06",
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2019-07",
+    "end": null,
+    "title": "Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2025",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2009",
+    "title": "Young Investigator Award",
+    "organization": "Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2012",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2018",
+    "end": "2020",
+    "role": "Vice chair",
+    "body": "Editorial Board, Journal of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2018",
+    "end": "2019",
+    "role": "Vice chair",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2021",
+    "end": null,
+    "role": "Chair",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2021",
+    "end": "2022",
+    "role": "Member",
+    "body": "Residency Clinical Competency Committee, Department of Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2022",
+    "end": "2024",
+    "role": "Vice chair",
+    "body": "Quality and Safety Committee, Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2022",
+    "end": null,
+    "role": "Ad hoc reviewer",
+    "body": "Journal of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "university",
+    "start": "2013",
+    "end": "2013",
+    "role": "Member",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Fontaine FM",
+     "Novak EM",
+     "Brandt JM",
+     "Dube SJ",
+     "Delacroix TJ",
+     "Ibarra AM",
+     "Brandt AM",
+     "Mbeki FJ"
+    ],
+    "title": "Effect of readmissions on discharge planning in adults in a sibling cohort",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2014,
+    "month": 3,
+    "volume": "288",
+    "issue": "10",
+    "pages": "534-988",
+    "pmid": "99100000",
+    "doi": "10.0000/med.11110.0"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Brandt AM",
+     "Ibarra AM",
+     "Zielinski MA",
+     "Esposito KA"
+    ],
+    "title": "Predictors of anticoagulation after rapid response with simulation training",
+    "journal": "JAMA Internal Medicine",
+    "year": 2011,
+    "month": 2,
+    "volume": "305",
+    "issue": "2",
+    "pages": "113-993",
+    "pmid": "99100001",
+    "doi": "10.0000/med.11110.1"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Fontaine JM",
+     "Bello P",
+     "Szabo JA",
+     "Fontaine FM",
+     "Dube SJ"
+    ],
+    "title": "Readmissions and anticoagulation in a multicenter cohort in a stepped-wedge design",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2017,
+    "month": 5,
+    "volume": "297",
+    "issue": "11",
+    "pages": "231-906",
+    "pmid": "99100002",
+    "doi": "10.0000/med.11110.2"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Lindqvist H",
+     "Mbeki KM",
+     "Zielinski GA",
+     "Brandt AM",
+     "Bello P",
+     "Fontaine M",
+     "Esposito KA",
+     "Mbeki A",
+     "Ibarra MJ"
+    ],
+    "title": "Trends in delirium and heart failure, 2010 to 2020 after Medicaid expansion",
+    "journal": "JAMA Internal Medicine",
+    "year": 2017,
+    "month": 9,
+    "volume": "126",
+    "issue": "6",
+    "pages": "605-938",
+    "pmid": "99100003",
+    "doi": "10.0000/med.11110.3"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "accepted",
+    "authors": [
+     "Gunawardena EA",
+     "Esposito KA",
+     "Novak EM",
+     "Bhattacharya R",
+     "Szabo JA",
+     "Fontaine MJ"
+    ],
+    "title": "Anticoagulation: a retrospective analysis of handoffs in a tribal health partnership",
+    "journal": "JAMA Internal Medicine",
+    "year": 2026
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Mbeki PM",
+     "Fontaine MJ",
+     "Ferreira HA",
+     "Fontaine JM"
+    ],
+    "title": "Delirium improves handoffs: a quality improvement study in a prospective validation",
+    "journal": "BMJ Quality & Safety",
+    "year": 2012,
+    "month": 11,
+    "volume": "219",
+    "issue": "12",
+    "pages": "206-911",
+    "pmid": "99100005",
+    "doi": "10.0000/med.11110.5"
+   },
+   "journal_abbrev": "BMJ Qual Saf",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Larsen NJ",
+     "Esposito KA",
+     "Szabo JA",
+     "Fontaine MJ"
+    ],
+    "title": "A randomized trial of anticoagulation for discharge planning at a safety-net hospital",
+    "journal": "American Journal of Medicine",
+    "year": 2013,
+    "month": 11,
+    "volume": "236",
+    "issue": "2",
+    "pages": "390-981",
+    "pmid": "99100006",
+    "doi": "10.0000/med.11110.6"
+   },
+   "journal_abbrev": "Am J Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Szabo JA",
+     "Lindqvist S",
+     "Uribe CA"
+    ],
+    "title": "Association of rapid response with anticoagulation outcomes at an urban trauma center",
+    "journal": "American Journal of Medicine",
+    "year": 2023,
+    "month": 11,
+    "volume": "280",
+    "issue": "6",
+    "pages": "764-936",
+    "pmid": "99100007",
+    "doi": "10.0000/med.11110.7"
+   },
+   "journal_abbrev": "Am J Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Abernathy GA",
+     "Bhattacharya R",
+     "Delacroix BA",
+     "Mbeki A",
+     "Szabo SJ",
+     "Holm E",
+     "Esposito KA"
+    ],
+    "title": "A randomized trial of heart failure for delirium in a pragmatic cluster trial",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2007,
+    "month": 4,
+    "volume": "283",
+    "issue": "2",
+    "pages": "152-911",
+    "pmid": "99100008",
+    "doi": "10.0000/med.11110.8"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Ibarra MJ",
+     "Holm E",
+     "Delacroix L",
+     "Delacroix TJ",
+     "Fontaine JM",
+     "Iwasaki SA",
+     "Whitlock BJ"
+    ],
+    "title": "A randomized trial of discharge planning for handoffs with machine learning",
+    "journal": "JAMA Internal Medicine",
+    "year": 2007,
+    "month": 5,
+    "volume": "308",
+    "issue": "12",
+    "pages": "733-934",
+    "pmid": "99100009",
+    "doi": "10.0000/med.11110.9"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Bhattacharya R",
+     "Delacroix TJ"
+    ],
+    "title": "Readmissions",
+    "book_title": "Textbook of Internal Medicine",
+    "editors": [
+     "Yilmaz GM"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2017,
+    "pages": "161-335"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2019-10",
+    "title": "Heart failure and delirium: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2026-07",
+    "title": "Sepsis and heart failure: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2017-07",
+    "title": "Handoffs and anticoagulation: what we have learned",
+    "meeting": "Pediatric Academic Societies Meeting",
+    "location": "Toronto, Canada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2022-02",
+    "title": "Delirium and rapid response: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2021-01",
+    "title": "Readmissions and discharge planning: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2021-05",
+    "title": "Heart failure and sepsis: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Anticoagulation to improve readmissions",
+    "agency": "National Institutes of Health / National Cancer Institute",
+    "role": "Co-Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2024-07",
+    "end": "2027-06",
+    "total_amount": 50000,
+    "direct_amount": 32000,
+    "indirect_amount": 18000,
+    "identifier": "R01 CA511070"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Discharge planning to improve handoffs",
+    "agency": "Arizona Biomedical Research Centre",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2021-01",
+    "end": "2026-12",
+    "total_amount": 75000,
+    "direct_amount": 48000,
+    "indirect_amount": 27000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra040",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Heart failure to improve anticoagulation",
+    "agency": "Flinn Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2018-01",
+    "end": "2019-12",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Small group facilitator, Clinical Reasoning course"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Ravi Bhattacharya, MD\nProfessor, Clinical Scholar Track\nDepartment of Medicine, University of Arizona College of Medicine – Tucson\nbhattacharya@example.edu\n\nEDUCATION AND TRAINING\nAug 1996 - May 2000  Bachelor of Science (BS), Neuroscience, Baylor College of Medicine, Houston, Texas\nAug 2000 - May 2004  Doctor of Medicine (MD), Medicine, Vanderbilt University, Nashville, Tennessee\nJul 2004 - Jun 2007  Residency, Internal Medicine, University of Michigan, Ann Arbor, Michigan\nJul 2007 - Jun 2008  Fellowship, Hospital Medicine, University of Washington, Seattle, Washington\n\nCERTIFICATION AND LICENSURE\nInternal Medicine, American Board of Internal Medicine, Sep 2008\nArizona Medical License, Arizona Medical Board, Jul 2010\n\nAPPOINTMENTS\nAug 2008 - Jun 2010  Assistant Professor, Department of Medicine, University of New Mexico\nJul 2010 - Jun 2019  Associate Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\nJul 2019 - present  Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2009  Young Investigator Award, Society of Hospital Medicine\n2012  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2020  Excellence in Patient Care Award, University of Arizona\n2025  Teacher of the Year, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Faculty Senate, University of Arizona, 2013-2013\nVice chair, Editorial Board, Journal of Hospital Medicine, 2018-2020\nVice chair, Curriculum Committee, College of Medicine – Tucson, 2018-2019\nChair, Board of Directors, Pima County Medical Society, 2021-present\nMember, Residency Clinical Competency Committee, Department of Medicine, 2021-2022\nVice chair, Quality and Safety Committee, Society of Hospital Medicine, 2022-2024\nAd hoc reviewer, Journal of Hospital Medicine, 2022-present\n\nPUBLICATIONS\nAbernathy GA, Bhattacharya R, Delacroix BA, Mbeki A, Szabo SJ, Holm E, Esposito KA. A randomized trial of heart failure for delirium in a pragmatic cluster trial. Journal of General Internal Medicine. 2007;283(2):152-911. doi:10.0000/med.11110.8. PMID: 99100008.\nBhattacharya R, Ibarra MJ, Holm E, Delacroix L, Delacroix TJ, Fontaine JM, Iwasaki SA, Whitlock BJ. A randomized trial of discharge planning for handoffs with machine learning. JAMA Internal Medicine. 2007;308(12):733-934. doi:10.0000/med.11110.9. PMID: 99100009.\nBhattacharya R, Brandt AM, Ibarra AM, Zielinski MA, Esposito KA. Predictors of anticoagulation after rapid response with simulation training. JAMA Internal Medicine. 2011;305(2):113-993. doi:10.0000/med.11110.1. PMID: 99100001.\nBhattacharya R, Mbeki PM, Fontaine MJ, Ferreira HA, Fontaine JM. Delirium improves handoffs: a quality improvement study in a prospective validation. BMJ Quality & Safety. 2012;219(12):206-911. doi:10.0000/med.11110.5. PMID: 99100005.\nBhattacharya R, Larsen NJ, Esposito KA, Szabo JA, Fontaine MJ. A randomized trial of anticoagulation for discharge planning at a safety-net hospital. American Journal of Medicine. 2013;236(2):390-981. doi:10.0000/med.11110.6. PMID: 99100006.\nBhattacharya R, Fontaine FM, Novak EM, Brandt JM, Dube SJ, Delacroix TJ, Ibarra AM, Brandt AM, Mbeki FJ. Effect of readmissions on discharge planning in adults in a sibling cohort. Journal of Hospital Medicine. 2014;288(10):534-988. doi:10.0000/med.11110.0. PMID: 99100000.\nBhattacharya R, Fontaine JM, Bello P, Szabo JA, Fontaine FM, Dube SJ. Readmissions and anticoagulation in a multicenter cohort in a stepped-wedge design. Journal of Hospital Medicine. 2017;297(11):231-906. doi:10.0000/med.11110.2. PMID: 99100002.\nBhattacharya R, Lindqvist H, Mbeki KM, Zielinski GA, Brandt AM, Bello P, Fontaine M, Esposito KA, Mbeki A, Ibarra MJ. Trends in delirium and heart failure, 2010 to 2020 after Medicaid expansion. JAMA Internal Medicine. 2017;126(6):605-938. doi:10.0000/med.11110.3. PMID: 99100003.\nBhattacharya R, Delacroix TJ. Readmissions. In: Yilmaz GM, ed. Textbook of Internal Medicine. Cham: Springer; 2017:161-335.\nBhattacharya R, Szabo JA, Lindqvist S, Uribe CA. Association of rapid response with anticoagulation outcomes at an urban trauma center. American Journal of Medicine. 2023;280(6):764-936. doi:10.0000/med.11110.7. PMID: 99100007.\nGunawardena EA, Esposito KA, Novak EM, Bhattacharya R, Szabo JA, Fontaine MJ. Anticoagulation: a retrospective analysis of handoffs in a tribal health partnership. JAMA Internal Medicine. Accepted.\n\nPRESENTATIONS\nJul 2017  Invited: \"Handoffs and anticoagulation: what we have learned\". Pediatric Academic Societies Meeting, Toronto, Canada\nOct 2019  Invited: \"Heart failure and delirium: what we have learned\". Joint Statistical Meetings, Portland, Oregon\nJan 2021  Invited: \"Readmissions and discharge planning: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nMay 2021  Oral: \"Heart failure and sepsis: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\nFeb 2022  Oral: \"Delirium and rapid response: what we have learned\". International Stroke Conference, Phoenix, Arizona\nJul 2026  Invited: \"Sepsis and heart failure: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\n\nGRANT SUPPORT\nJan 2018 - Dec 2019 Heart failure to improve anticoagulation. Flinn Foundation. Role: Principal Investigator, 25% effort. $150,000 total ($97,000 direct).\nJan 2021 - Dec 2026 Discharge planning to improve handoffs. Arizona Biomedical Research Centre. Role: Principal Investigator, 25% effort. $75,000 total ($48,000 direct).\nJul 2024 - Jun 2027 R01 CA511070 Anticoagulation to improve readmissions. National Institutes of Health / National Cancer Institute. Role: Co-Investigator, 25% effort. $50,000 total ($32,000 direct).\n\nTEACHING\nSmall group facilitator, Clinical Reasoning course\nFaculty advisor, student interest group\n"
+}

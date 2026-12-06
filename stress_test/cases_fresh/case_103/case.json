@@ -1,0 +1,37 @@
+{
+ "id": 103,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "Department coordinator formatting for a faculty member",
+ "format": "clinical",
+ "track": "clinical",
+ "traps": [
+  "conflict_title"
+ ],
+ "files": [
+  [
+   "Vukovic_CV.pdf",
+   "pdf"
+  ],
+  [
+   "Vukovic_biosketch.txt",
+   "biosketch"
+  ]
+ ],
+ "ask_allowed": true,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 1
+}

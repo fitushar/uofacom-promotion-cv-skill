@@ -1,0 +1,36 @@
+BIOGRAPHICAL SKETCH
+
+NAME: Chidi Okonkwo
+eRA COMMONS USER NAME: OKONKWO1
+POSITION TITLE: Associate Professor of Medical Imaging (Clinical)
+
+A. Personal Statement
+I am a medical imaging faculty member focused on stroke.
+
+B. Positions, Scientific Appointments and Honors
+2010-2014  Assistant Professor, University of Colorado
+2014-2021  Assistant Professor, Clinical Scholar Track, University of Arizona College of Medicine – Tucson
+2021-pres  Associate Professor, Clinical Scholar Track, University of Arizona College of Medicine – Tucson
+2020  Excellence in Patient Care Award, University of Arizona
+2025  Young Investigator Award, American Society of Neuroradiology
+2008  Alpha Omega Alpha Honor Medical Society, University of Arizona
+2012  Outstanding Reviewer Award, American Society of Neuroradiology
+
+C. Contributions to Science
+1. Selected publications:
+   Quintero EA, Okonkwo CA, Larsen C, Bello T, Castellano HA, Haddad NA. Validation of a MRI score for diffusion imaging in high-altitude settings. American Journal of Roentgenology. 2022;74(2):514-998. doi:10.0000/rad.303.0. PMID: 99030000.
+   Okonkwo CA, Delacroix P, Bello T, Haddad NA, Fontaine JJ, Varga JM, Okonkwo GM. Predictors of stroke after contrast dose among adolescents. American Journal of Neuroradiology. 2019;312(3):788-980. doi:10.0000/rad.303.1. PMID: 99030001.
+   Okonkwo CA, Rasmussen BM, Quintero EA, Gallagher LA, Ferreira PA, Petrakis MJ. MRI: a retrospective analysis of diffusion imaging with genomic data. American Journal of Roentgenology. 2013;192(8):491-998. doi:10.0000/rad.303.2. PMID: 99030002.
+   Okonkwo CA, Ibarra M, Kowalczyk JA, Eriksen P, Quintero A, Whitlock TJ. Deep learning triage improves spine imaging: a quality improvement study among rural Arizona patients. Journal of the American College of Radiology. 2011;194(11):460-949. doi:10.0000/rad.303.3. PMID: 99030003.
+   Delacroix TA, Gunawardena EA, Jovanovic FA, Larsen C, Fontaine JJ, Varga BJ, Okonkwo CA, Varga JM. Stroke: a retrospective analysis of spine imaging during heat waves. American Journal of Neuroradiology. 2025;115(1):439-962. doi:10.0000/rad.303.4. PMID: 99030004.
+   Okonkwo CA, Haddad NA, Bello JM, Holm KJ, Fontaine J, Kaur E, Quintero A, Ferreira FM, Eriksen P. Association of CT perfusion with contrast dose outcomes after Medicaid expansion. Journal of the American College of Radiology. 2010;320(8):623-977. doi:10.0000/rad.303.5. PMID: 99030005.
+   Ferreira FM, Okonkwo CA, Fontaine J, Kowalczyk JA, Yilmaz BJ, Petrakis MJ, Whitlock TJ, Lindqvist N, Eriksen P. CT perfusion: a retrospective analysis of head CT in a tribal health partnership. American Journal of Neuroradiology. 2009;35(9):848-901. doi:10.0000/rad.303.6. PMID: 99030006.
+   Fontaine JJ, Castellano HA, Varga JM, Haddad NA, Okonkwo GM, Okonkwo CA, Petrakis MJ. Trends in stroke and spine imaging, 2010 to 2020 in pregnant patients. Journal of the American College of Radiology. 2023;145(2):188-904. doi:10.0000/rad.303.7. PMID: 99030007.
+   Okonkwo CA, Holm KJ, Uribe S, Varga JM, Ferreira FM, Lindqvist N, Lindqvist S. A randomized trial of diffusion imaging for head CT after policy changes. Journal of the American College of Radiology. 2013;225(9):788-979. doi:10.0000/rad.303.8. PMID: 99030008.
+   Holm JA, Okonkwo CA, Fontaine J, Gallagher LA, Quintero GA, Yilmaz BJ, Brandt CA. Trends in spine imaging and stroke, 2010 to 2020 with natural language processing. American Journal of Neuroradiology. 2014;12(6):577-901. doi:10.0000/rad.303.9. PMID: 99030009.
+   Okonkwo CA, Uribe S. Mri. In: Uribe S, ed. Textbook of Diagnostic Radiology. Cham: Springer; 2012:180-389.
+
+D. Research Support
+Deep learning triage to improve CT perfusion (Arizona Department of Health Services) 2020-09 to 2022-12. Role: Co-Investigator
+Contrast dose to improve spine imaging (American Heart Association) 2019-09 to 2023-08. Role: Principal Investigator
+R21 HS111213 Glioma to improve head CT (National Institutes of Health / National Institute of Neurological Disorders and Stroke) 2019-07 to 2019-12. Role: Principal Investigator

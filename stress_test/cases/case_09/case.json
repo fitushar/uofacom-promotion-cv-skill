@@ -1,0 +1,31 @@
+{
+ "id": 9,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "Informatics power user: no questions, show the data",
+ "format": "non_clinical",
+ "track": "tenure",
+ "traps": [],
+ "files": [
+  [
+   "iwasaki_cv.docx",
+   "docx_table"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 3,
+  "employment": 2,
+  "certifications": 0,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 5
+}

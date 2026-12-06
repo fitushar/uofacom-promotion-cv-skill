@@ -1,0 +1,33 @@
+{
+ "id": 105,
+ "model": "haiku",
+ "mode": "skill",
+ "persona": "Confident power user with rule-breaking requirements",
+ "format": "clinical",
+ "track": "clinical",
+ "traps": [
+  "abbrev_journals"
+ ],
+ "files": [
+  [
+   "thornbury_cv.docx",
+   "docx"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 3,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 4
+}

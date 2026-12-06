@@ -1,0 +1,298 @@
+{
+ "id": 17,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2024-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Kaur U"
+ ],
+ "full_name": "Uma Kaur",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-08",
+    "end": "2014-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Neuroscience",
+    "institution": "Vanderbilt University",
+    "location": "Nashville, Tennessee"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-08",
+    "end": "2018-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "University of Utah",
+    "location": "Salt Lake City, Utah",
+    "date_awarded": "2018-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2018-07",
+    "end": "2021-06",
+    "degree": "Residency",
+    "field": "Internal Medicine",
+    "institution": "University of Michigan",
+    "location": "Ann Arbor, Michigan"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2021-07",
+    "end": "2022-06",
+    "degree": "Fellowship",
+    "field": "Hospital Medicine",
+    "institution": "Emory University",
+    "location": "Atlanta, Georgia"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2022-10",
+    "name": "Internal Medicine",
+    "issuer": "American Board of Internal Medicine",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2024-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2022-08",
+    "end": "2024-06",
+    "title": "Assistant Professor",
+    "department": "Department of Medicine",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2024-07",
+    "end": null,
+    "title": "Assistant Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon009",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2021",
+    "title": "Faculty Mentor Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2024",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc011",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2022",
+    "end": null,
+    "role": "Member",
+    "body": "Residency Clinical Competency Committee, Department of Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc012",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "national_international",
+    "start": "2022",
+    "end": "2023",
+    "role": "Member",
+    "body": "Quality and Safety Committee, Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub013",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kaur U",
+     "Szabo D",
+     "Ferreira HA",
+     "Iwasaki H",
+     "Kaur RJ"
+    ],
+    "title": "A randomized trial of heart failure for handoffs in a stepped-wedge design",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2026,
+    "month": 2,
+    "volume": "166",
+    "issue": "11",
+    "pages": "894-942",
+    "pmid": "99170000",
+    "doi": "10.0000/med.1717.0"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "tal014",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2024-01",
+    "title": "Rapid response and readmissions: what we have learned",
+    "meeting": "Pediatric Academic Societies Meeting",
+    "location": "Toronto, Canada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal015",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2025-01",
+    "title": "Delirium and readmissions: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea016",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea017",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 9 medical students in summer research"
+   },
+   "flags": []
+  },
+  {
+   "id": "wip018",
+   "kind": "wip",
+   "section": "work_in_progress",
+   "dest": "on_cv",
+   "data": {
+    "date": "2026",
+    "text": "Kaur U, Esposito DJ. Rapid response in sepsis. Under review."
+   },
+   "flags": []
+  },
+  {
+   "id": "emp019",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2025-01",
+    "end": "2025-04",
+    "title": "Parental leave",
+    "department": "",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": ""
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Uma Kaur, MD\nAssistant Professor, Clinical Scholar Track\nDepartment of Medicine, University of Arizona College of Medicine – Tucson\nkaur@example.edu\n\nEDUCATION AND TRAINING\nAug 2010 - May 2014  Bachelor of Science (BS), Neuroscience, Vanderbilt University, Nashville, Tennessee\nAug 2014 - May 2018  Doctor of Medicine (MD), Medicine, University of Utah, Salt Lake City, Utah\nJul 2018 - Jun 2021  Residency, Internal Medicine, University of Michigan, Ann Arbor, Michigan\nJul 2021 - Jun 2022  Fellowship, Hospital Medicine, Emory University, Atlanta, Georgia\n\nCERTIFICATION AND LICENSURE\nInternal Medicine, American Board of Internal Medicine, Oct 2022\nArizona Medical License, Arizona Medical Board, Jul 2024\n\nAPPOINTMENTS\nAug 2022 - Jun 2024  Assistant Professor, Department of Medicine, University of Colorado\nJul 2024 - present  Assistant Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\nJan 2025 - Apr 2025  Parental leave, , University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2021  Faculty Mentor Award, University of Arizona\n2024  Teacher of the Year, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Residency Clinical Competency Committee, Department of Medicine, 2022-present\nMember, Quality and Safety Committee, Society of Hospital Medicine, 2022-2023\n\nPUBLICATIONS\nKaur U, Szabo D, Ferreira HA, Iwasaki H, Kaur RJ. A randomized trial of heart failure for handoffs in a stepped-wedge design. Journal of Hospital Medicine. 2026;166(11):894-942. doi:10.0000/med.1717.0. PMID: 99170000.\n\nMANUSCRIPTS IN PROGRESS\nKaur U, Esposito DJ. Rapid response in sepsis. Under review.\n\nPRESENTATIONS\nJan 2024  Oral: \"Rapid response and readmissions: what we have learned\". Pediatric Academic Societies Meeting, Toronto, Canada\nJan 2025  Invited: \"Delirium and readmissions: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\n\nTEACHING\nCourse director, resident noon conference series\nMentor for 9 medical students in summer research\n"
+}

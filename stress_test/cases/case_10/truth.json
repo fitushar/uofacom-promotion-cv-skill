@@ -1,0 +1,802 @@
+{
+ "id": 10,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2019-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Achebe D"
+ ],
+ "full_name": "Desmond Achebe",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1996-08",
+    "end": "2000-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Neuroscience",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2000-08",
+    "end": "2004-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "University of Iowa",
+    "location": "Iowa City, Iowa",
+    "date_awarded": "2004-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2004-07",
+    "end": "2007-06",
+    "degree": "Residency",
+    "field": "Internal Medicine",
+    "institution": "University of Michigan",
+    "location": "Ann Arbor, Michigan"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2007-07",
+    "end": "2008-06",
+    "degree": "Fellowship",
+    "field": "Hospital Medicine",
+    "institution": "Emory University",
+    "location": "Atlanta, Georgia"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-06",
+    "name": "Internal Medicine",
+    "issuer": "American Board of Internal Medicine",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-08",
+    "end": "2010-06",
+    "title": "Assistant Professor",
+    "department": "Department of Medicine",
+    "institution": "University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "end": "2019-06",
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2019-07",
+    "end": null,
+    "title": "Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2016",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2007",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2017",
+    "title": "Young Investigator Award",
+    "organization": "Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2018",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2014",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2024",
+    "end": null,
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2015",
+    "end": null,
+    "role": "Chair",
+    "body": "Faculty Search Committee, Department of Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2020",
+    "end": "2023",
+    "role": "Member",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2021",
+    "end": "2021",
+    "role": "Vice chair",
+    "body": "Editorial Board, Journal of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2016",
+    "end": "2019",
+    "role": "Member",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2025",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe D",
+     "Brandt F",
+     "Lindqvist C",
+     "Brandt PA"
+    ],
+    "title": "A randomized trial of discharge planning for anticoagulation among Spanish-speaking families",
+    "journal": "BMJ Quality & Safety",
+    "year": 2024,
+    "month": 11,
+    "volume": "292",
+    "issue": "12",
+    "pages": "645-962",
+    "pmid": "99100000",
+    "doi": "10.0000/med.1010.0"
+   },
+   "journal_abbrev": "BMJ Qual Saf",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe D",
+     "Jovanovic HA",
+     "Esposito SJ",
+     "Fontaine HJ",
+     "Iwasaki GM"
+    ],
+    "title": "Handoffs: a retrospective analysis of readmissions in pregnant patients",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2024,
+    "month": 5,
+    "volume": "75",
+    "issue": "11",
+    "pages": "155-931",
+    "pmid": "99100001",
+    "doi": "10.0000/med.1010.1"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Yilmaz EJ",
+     "Petrakis SA",
+     "Larsen KA",
+     "Eriksen HJ",
+     "Achebe D",
+     "Esposito SJ",
+     "Ferreira S"
+    ],
+    "title": "Handoffs: a retrospective analysis of heart failure in older veterans",
+    "journal": "JAMA Internal Medicine",
+    "year": 2024,
+    "month": 9,
+    "volume": "279",
+    "issue": "5",
+    "pages": "716-925",
+    "pmid": "99100002",
+    "doi": "10.0000/med.1010.2"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm GM",
+     "Rasmussen A",
+     "Gallagher TM",
+     "Castellano N",
+     "Achebe D",
+     "Dube SA"
+    ],
+    "title": "Anticoagulation: a retrospective analysis of rapid response at a safety-net hospital",
+    "journal": "JAMA Internal Medicine",
+    "year": 2019,
+    "month": 9,
+    "volume": "16",
+    "issue": "6",
+    "pages": "880-963",
+    "pmid": "99100003",
+    "doi": "10.0000/med.1010.3"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero NM",
+     "Achebe D",
+     "Varga GA",
+     "Dube DJ",
+     "Jovanovic EA",
+     "Eriksen HJ",
+     "Iwasaki GM",
+     "Castellano MA",
+     "Gallagher TM"
+    ],
+    "title": "Readmissions and rapid response in a multicenter cohort with wearable sensors",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2014,
+    "month": 10,
+    "volume": "51",
+    "issue": "4",
+    "pages": "614-916",
+    "pmid": "99100004",
+    "doi": "10.0000/med.1010.4"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Jovanovic PA",
+     "Quintero NM",
+     "Achebe D",
+     "Fontaine HJ"
+    ],
+    "title": "Cost of anticoagulation compared with discharge planning in an academic emergency department",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2024,
+    "month": 7,
+    "volume": "111",
+    "issue": "2",
+    "pages": "851-914",
+    "pmid": "99100005",
+    "doi": "10.0000/med.1010.5"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe D",
+     "Rasmussen A",
+     "Gallagher TM",
+     "Jovanovic PA",
+     "Esposito SJ",
+     "Dube DJ"
+    ],
+    "title": "Association of anticoagulation with sepsis outcomes in a telehealth program",
+    "journal": "American Journal of Medicine",
+    "year": 2006,
+    "month": 8,
+    "volume": "46",
+    "issue": "9",
+    "pages": "103-967",
+    "pmid": "99100006",
+    "doi": "10.0000/med.1010.6"
+   },
+   "journal_abbrev": "Am J Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe D",
+     "Eriksen B",
+     "Carvalho M",
+     "Abernathy EJ",
+     "Esposito M",
+     "Dube DJ",
+     "Larsen KA"
+    ],
+    "title": "Cost of rapid response compared with discharge planning in high-altitude settings",
+    "journal": "JAMA Internal Medicine",
+    "year": 2012,
+    "month": 1,
+    "volume": "15",
+    "issue": "10",
+    "pages": "593-913",
+    "pmid": "99100007",
+    "doi": "10.0000/med.1010.7"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt F",
+     "Dube DJ",
+     "Ferreira S",
+     "Eriksen B",
+     "Jovanovic EA",
+     "Fontaine HJ",
+     "Achebe D",
+     "Brandt PA"
+    ],
+    "title": "Delirium: a retrospective analysis of rapid response in a tribal health partnership",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2017,
+    "month": 10,
+    "volume": "276",
+    "issue": "6",
+    "pages": "458-999",
+    "pmid": "99100008",
+    "doi": "10.0000/med.1010.8"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 6,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ibarra L",
+     "Jovanovic EA",
+     "Holm GM",
+     "Rasmussen A",
+     "Achebe D",
+     "Bello GJ"
+    ],
+    "title": "Effect of anticoagulation on readmissions in adults with patient navigators",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2012,
+    "month": 11,
+    "volume": "149",
+    "issue": "2",
+    "pages": "791-977",
+    "pmid": "99100009",
+    "doi": "10.0000/med.1010.9"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Achebe D",
+     "Bello GJ"
+    ],
+    "title": "Rapid response",
+    "book_title": "Textbook of Internal Medicine",
+    "editors": [
+     "Castellano HA"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2021,
+    "pages": "124-396"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2021-09",
+    "title": "Sepsis and readmissions: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2020-04",
+    "title": "Discharge planning and heart failure: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2019-10",
+    "title": "Anticoagulation and delirium: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2018-12",
+    "title": "Discharge planning and readmissions: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2016-02",
+    "title": "Sepsis and rapid response: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2018-05",
+    "title": "Rapid response and heart failure: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Anticoagulation to improve rapid response",
+    "agency": "National Institutes of Health / National Cancer Institute",
+    "role": "Principal Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2018-09",
+    "end": "2021-06",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000,
+    "identifier": "R01 CA137370"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Delirium to improve handoffs",
+    "agency": "Arizona Biomedical Research Centre",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2015-01",
+    "end": "2018-08",
+    "total_amount": 50000,
+    "direct_amount": 32000,
+    "indirect_amount": 18000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra040",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Rapid response to improve discharge planning",
+    "agency": "Flinn Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2022-01",
+    "end": "2023-12",
+    "total_amount": 2750000,
+    "direct_amount": 1787000,
+    "indirect_amount": 963000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 9 medical students in summer research"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Weekly case conference for residents"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Desmond Achebe, MD\nProfessor, Clinical Scholar Track\nDepartment of Medicine, University of Arizona College of Medicine – Tucson\nachebe@example.edu\n\nEDUCATION AND TRAINING\nAug 1996 - May 2000  Bachelor of Science (BS), Neuroscience, Baylor College of Medicine, Houston, Texas\nAug 2000 - May 2004  Doctor of Medicine (MD), Medicine, University of Iowa, Iowa City, Iowa\nJul 2004 - Jun 2007  Residency, Internal Medicine, University of Michigan, Ann Arbor, Michigan\nJul 2007 - Jun 2008  Fellowship, Hospital Medicine, Emory University, Atlanta, Georgia\n\nCERTIFICATION AND LICENSURE\nInternal Medicine, American Board of Internal Medicine, Jun 2008\nArizona Medical License, Arizona Medical Board, Jul 2010\n\nAPPOINTMENTS\nAug 2008 - Jun 2010  Assistant Professor, Department of Medicine, University of Utah\nJul 2010 - Jun 2019  Associate Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\nJul 2019 - present  Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2007  Excellence in Patient Care Award, University of Arizona\n2016  Teacher of the Year, University of Arizona\n2017  Young Investigator Award, Society of Hospital Medicine\n2018  Alpha Omega Alpha Honor Medical Society, University of Arizona\n\nCOMMITTEES AND SERVICE\nVice chair, Graduate Medical Education Committee, College of Medicine – Tucson, 2014-present\nChair, Faculty Search Committee, Department of Medicine, 2015-present\nMember, Curriculum Committee, College of Medicine – Tucson, 2016-2019\nMember, Institutional Review Board, University of Arizona, 2020-2023\nVice chair, Editorial Board, Journal of Hospital Medicine, 2021-2021\nMember, Annual Meeting Program Committee, Society of Hospital Medicine, 2024-present\nVice chair, Board of Directors, Pima County Medical Society, 2025-present\n\nPUBLICATIONS\nAchebe D, Rasmussen A, Gallagher TM, Jovanovic PA, Esposito SJ, Dube DJ. Association of anticoagulation with sepsis outcomes in a telehealth program. American Journal of Medicine. 2006;46(9):103-967. doi:10.0000/med.1010.6. PMID: 99100006.\nAchebe D, Eriksen B, Carvalho M, Abernathy EJ, Esposito M, Dube DJ, Larsen KA. Cost of rapid response compared with discharge planning in high-altitude settings. JAMA Internal Medicine. 2012;15(10):593-913. doi:10.0000/med.1010.7. PMID: 99100007.\nIbarra L, Jovanovic EA, Holm GM, Rasmussen A, Achebe D, Bello GJ. Effect of anticoagulation on readmissions in adults with patient navigators. Journal of General Internal Medicine. 2012;149(2):791-977. doi:10.0000/med.1010.9. PMID: 99100009.\nQuintero NM, Achebe D, Varga GA, Dube DJ, Jovanovic EA, Eriksen HJ, Iwasaki GM, Castellano MA, Gallagher TM. Readmissions and rapid response in a multicenter cohort with wearable sensors. Journal of General Internal Medicine. 2014;51(4):614-916. doi:10.0000/med.1010.4. PMID: 99100004.\nBrandt F, Dube DJ, Ferreira S, Eriksen B, Jovanovic EA, Fontaine HJ, Achebe D, Brandt PA. Delirium: a retrospective analysis of rapid response in a tribal health partnership. Journal of General Internal Medicine. 2017;276(6):458-999. doi:10.0000/med.1010.8. PMID: 99100008.\nHolm GM, Rasmussen A, Gallagher TM, Castellano N, Achebe D, Dube SA. Anticoagulation: a retrospective analysis of rapid response at a safety-net hospital. JAMA Internal Medicine. 2019;16(6):880-963. doi:10.0000/med.1010.3. PMID: 99100003.\nAchebe D, Bello GJ. Rapid response. In: Castellano HA, ed. Textbook of Internal Medicine. Cham: Springer; 2021:124-396.\nAchebe D, Brandt F, Lindqvist C, Brandt PA. A randomized trial of discharge planning for anticoagulation among Spanish-speaking families. BMJ Quality & Safety. 2024;292(12):645-962. doi:10.0000/med.1010.0. PMID: 99100000.\nAchebe D, Jovanovic HA, Esposito SJ, Fontaine HJ, Iwasaki GM. Handoffs: a retrospective analysis of readmissions in pregnant patients. Journal of General Internal Medicine. 2024;75(11):155-931. doi:10.0000/med.1010.1. PMID: 99100001.\nYilmaz EJ, Petrakis SA, Larsen KA, Eriksen HJ, Achebe D, Esposito SJ, Ferreira S. Handoffs: a retrospective analysis of heart failure in older veterans. JAMA Internal Medicine. 2024;279(5):716-925. doi:10.0000/med.1010.2. PMID: 99100002.\nJovanovic PA, Quintero NM, Achebe D, Fontaine HJ. Cost of anticoagulation compared with discharge planning in an academic emergency department. Journal of Hospital Medicine. 2024;111(2):851-914. doi:10.0000/med.1010.5. PMID: 99100005.\n\nPRESENTATIONS\nFeb 2016  Oral: \"Sepsis and rapid response: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nMay 2018  Oral: \"Rapid response and heart failure: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nDec 2018  Invited: \"Discharge planning and readmissions: what we have learned\". Grand Rounds, Banner University Medical Center, Tucson, Arizona\nOct 2019  Invited: \"Anticoagulation and delirium: what we have learned\". European Congress of Radiology, Vienna, Austria\nApr 2020  Oral: \"Discharge planning and heart failure: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\nSep 2021  Invited: \"Sepsis and readmissions: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\n\nGRANT SUPPORT\nJan 2015 - Aug 2018 Delirium to improve handoffs. Arizona Biomedical Research Centre. Role: Principal Investigator, 25% effort. $50,000 total ($32,000 direct).\nSep 2018 - Jun 2021 R01 CA137370 Anticoagulation to improve rapid response. National Institutes of Health / National Cancer Institute. Role: Principal Investigator, 15% effort. $25,000 total ($16,000 direct).\nJan 2022 - Dec 2023 Rapid response to improve discharge planning. Flinn Foundation. Role: Principal Investigator, 20% effort. $2,750,000 total ($1,787,000 direct).\n\nTEACHING\nMentor for 9 medical students in summer research\nWeekly case conference for residents\n"
+}

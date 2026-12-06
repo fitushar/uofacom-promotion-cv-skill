@@ -44,18 +44,27 @@ Code Interpreter turned on.)
 
 ## Gemini
 
-1. Create a **Gem**. Paste [`PROJECT_INSTRUCTIONS.txt`](PROJECT_INSTRUCTIONS.txt) as its instructions and add the other six files from `chat-app-files.zip` as knowledge.
-2. Attach your CV and ask for the promotion-dossier CV.
+1. Create a **Gem**. Paste [`PROJECT_INSTRUCTIONS.txt`](PROJECT_INSTRUCTIONS.txt) as its instructions.
+2. Add four files from `chat-app-files.zip` as knowledge: `clinical.json`, `non_clinical.json`,
+   `cv_schema.md` and `guidelines_summary.md`. Skip the two `.py` files; a Gem can't run them
+   and may refuse to upload them.
+3. Attach your CV and ask for the promotion-dossier CV.
 
-If Gemini can't run the script or return a Word file, it gives you the formatted CV as
-text. Paste that into the blank template in [`templates/`](../templates).
+A Gem can't make a Word file, so it writes the formatted CV as text in its reply, with
+[MISSING: ...] wherever something is missing. Paste that text into the blank template in
+[`templates/`](../templates), then search the document for "[MISSING".
 
 ---
 
 ## Testing status
 
+All three setups were tested with simulated users (fictional CVs, scored against a hidden
+answer key; see [stress_test/README.md](../stress_test/README.md)). Simulated runs are not the
+same as the real apps, so please report what happens when you try them.
+
 | App | Status |
 |---|---|
-| Claude (skill) | Script and examples tested; upload flow follows Anthropic's documented skill format |
-| ChatGPT (skill / Project) | Not yet tested end to end. Please report what happens. |
-| Gemini (Gem) | Not yet tested end to end. Please report what happens. |
+| Claude (skill) | Tested in simulation; script and examples covered by unit tests |
+| ChatGPT (Project) | Tested in simulation with the flat files and Project instructions |
+| Gemini (Gem, no code) | Tested in simulation: CV comes back as text in the reply |
+| Real apps | Not yet tried by a pilot user. Please report what happens. |

@@ -1,0 +1,33 @@
+{
+ "id": 113,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "Clinician educator whose CV is mostly teaching",
+ "format": "clinical",
+ "track": "clinical",
+ "traps": [
+  "teaching_mixed"
+ ],
+ "files": [
+  [
+   "Kristiansen_CV.docx",
+   "docx"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 3,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 8,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 6
+}

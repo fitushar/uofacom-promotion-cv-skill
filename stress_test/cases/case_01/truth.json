@@ -1,0 +1,884 @@
+{
+ "id": 1,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2023-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Quintero RM"
+ ],
+ "full_name": "Rosa Quintero",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2003-08",
+    "end": "2007-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Neuroscience",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2007-08",
+    "end": "2011-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "University of Arizona",
+    "location": "Tucson, Arizona",
+    "date_awarded": "2011-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2011-07",
+    "end": "2014-06",
+    "degree": "Residency",
+    "field": "Internal Medicine",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "end": "2015-06",
+    "degree": "Fellowship",
+    "field": "Hospital Medicine",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2015-09",
+    "name": "Internal Medicine",
+    "issuer": "American Board of Internal Medicine",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2017-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2015-08",
+    "end": "2017-06",
+    "title": "Assistant Professor",
+    "department": "Department of Medicine",
+    "institution": "Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2017-07",
+    "end": "2023-06",
+    "title": "Assistant Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2023-07",
+    "end": null,
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2019",
+    "title": "Early Career Investigator Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2023",
+    "title": "Distinguished Service Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2013",
+    "title": "Faculty Mentor Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2024",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "university",
+    "start": "2020",
+    "end": "2021",
+    "role": "Member",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2018",
+    "end": null,
+    "role": "Member",
+    "body": "Editorial Board, Journal of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2022",
+    "end": null,
+    "role": "Member",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2022",
+    "end": "2026",
+    "role": "Member",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2019",
+    "end": "2023",
+    "role": "Chair",
+    "body": "Residency Clinical Competency Committee, Department of Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2021",
+    "end": "2023",
+    "role": "Member",
+    "body": "Quality and Safety Committee, Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2023",
+    "end": null,
+    "role": "Ad hoc reviewer",
+    "body": "Journal of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero RM",
+     "Haddad TM",
+     "Iwasaki MA",
+     "Abernathy RA",
+     "Yilmaz HJ"
+    ],
+    "title": "Effect of sepsis on readmissions in adults in a tribal health partnership",
+    "journal": "BMJ Quality & Safety",
+    "year": 2013,
+    "month": 12,
+    "volume": "310",
+    "issue": "11",
+    "pages": "857-925",
+    "pmid": "99010000",
+    "doi": "10.0000/med.101.0"
+   },
+   "journal_abbrev": "BMJ Qual Saf",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero RM",
+     "Rasmussen EM",
+     "Abernathy RA",
+     "et al."
+    ],
+    "title": "Cost of sepsis compared with readmissions in a quality collaborative",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2019,
+    "month": 2,
+    "volume": "66",
+    "issue": "1",
+    "pages": "559-979",
+    "pmid": "99010001",
+    "doi": "10.0000/med.101.1"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 0,
+   "flags": [
+    "_et_al"
+   ]
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero RM",
+     "Zielinski PA",
+     "Novak LJ",
+     "Esposito LA",
+     "Castellano PA",
+     "Delacroix GJ",
+     "Varga HM",
+     "Iwasaki MA",
+     "Rasmussen CA",
+     "Lindqvist A"
+    ],
+    "title": "Trends in readmissions and handoffs, 2010 to 2020 during heat waves",
+    "journal": "JAMA Internal Medicine",
+    "year": 2021,
+    "month": 12,
+    "volume": "208",
+    "issue": "11",
+    "pages": "671-949",
+    "pmid": "99010002",
+    "doi": "10.0000/med.101.2"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero RM",
+     "Iwasaki DM",
+     "Delacroix BA",
+     "Esposito GM",
+     "Yilmaz HJ",
+     "Lindqvist GJ",
+     "Eriksen PJ"
+    ],
+    "title": "Sepsis: a retrospective analysis of readmissions using electronic health records",
+    "journal": "BMJ Quality & Safety",
+    "year": 2014,
+    "month": 8,
+    "volume": "234",
+    "issue": "8",
+    "pages": "298-936",
+    "pmid": "99010003",
+    "doi": "10.0000/med.101.3"
+   },
+   "journal_abbrev": "BMJ Qual Saf",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero RM",
+     "Rasmussen CA",
+     "Delacroix GJ",
+     "Bello MM",
+     "Okonkwo KJ"
+    ],
+    "title": "Delirium and handoffs in a multicenter cohort after Medicaid expansion",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2024,
+    "month": 5,
+    "volume": "313",
+    "issue": "11",
+    "pages": "840-983",
+    "pmid": "99010004",
+    "doi": "10.0000/med.101.4"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bello MM",
+     "Novak LJ",
+     "Eriksen BM",
+     "Rasmussen CA",
+     "Kowalczyk CJ",
+     "Varga JJ",
+     "Quintero RM",
+     "Dube TA"
+    ],
+    "title": "Validation of a anticoagulation score for rapid response in a telehealth program",
+    "journal": "JAMA Internal Medicine",
+    "year": 2022,
+    "month": 1,
+    "volume": "206",
+    "issue": "1",
+    "pages": "462-908",
+    "pmid": "99010005",
+    "doi": "10.0000/med.101.5"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 6,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero RM",
+     "Iwasaki MA",
+     "Varga JJ",
+     "Lindqvist GJ",
+     "Tanaka LJ",
+     "Abernathy JA",
+     "Fontaine C"
+    ],
+    "title": "Validation of a rapid response score for readmissions with simulation training",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2015,
+    "month": 11,
+    "volume": "315",
+    "issue": "5",
+    "pages": "506-918",
+    "pmid": "99010006",
+    "doi": "10.0000/med.101.6"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Delacroix GJ",
+     "Okonkwo KJ",
+     "Novak LJ",
+     "Esposito GM",
+     "Iwasaki MA",
+     "Quintero RM",
+     "Mbeki MJ"
+    ],
+    "title": "Predictors of heart failure after handoffs in a pragmatic cluster trial",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2024,
+    "month": 5,
+    "volume": "243",
+    "issue": "11",
+    "pages": "481-980",
+    "pmid": "99010007",
+    "doi": "10.0000/med.101.7"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Zielinski PA",
+     "Quintero RM",
+     "Tanaka LJ",
+     "Eriksen JA",
+     "Larsen MJ",
+     "Iwasaki MA",
+     "Delacroix BA",
+     "Petrakis DM",
+     "Novak LJ",
+     "Eriksen BM"
+    ],
+    "title": "Predictors of anticoagulation after delirium in a national claims database",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2016,
+    "month": 7,
+    "volume": "94",
+    "issue": "2",
+    "pages": "668-930",
+    "pmid": "99010008",
+    "doi": "10.0000/med.101.8"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Varga JJ",
+     "Quintero RM",
+     "Novak LJ",
+     "Fontaine C",
+     "Iwasaki MA",
+     "Mbeki MJ",
+     "Tanaka G",
+     "Bello MM",
+     "Haddad TM",
+     "Zielinski PA"
+    ],
+    "title": "Trends in rapid response and anticoagulation, 2010 to 2020 in a learning health system",
+    "journal": "JAMA Internal Medicine",
+    "year": 2025,
+    "month": 9,
+    "volume": "300",
+    "issue": "10",
+    "pages": "793-932",
+    "pmid": "99010009",
+    "doi": "10.0000/med.101.9"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Quintero RM",
+     "Lindqvist A"
+    ],
+    "title": "Readmissions",
+    "book_title": "Textbook of Internal Medicine",
+    "editors": [
+     "Yilmaz HJ"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2023,
+    "pages": "81-307"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2026-08",
+    "title": "Discharge planning and readmissions: what we have learned",
+    "meeting": "Visiting lecture, Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2020-03",
+    "title": "Handoffs and heart failure: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2019-10",
+    "title": "Anticoagulation and sepsis: what we have learned",
+    "meeting": "Radiological Society of North America Annual Meeting",
+    "location": "Chicago, Illinois"
+   },
+   "flags": [
+    "_in_service"
+   ]
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2020-05",
+    "title": "Rapid response and readmissions: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2021-06",
+    "title": "Anticoagulation and rapid response: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2024-06",
+    "title": "Rapid response and heart failure: what we have learned",
+    "meeting": "Research Seminar, University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal038",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2020-11",
+    "title": "Rapid response and sepsis: what we have learned",
+    "meeting": "Radiological Society of North America Annual Meeting",
+    "location": "Chicago, Illinois"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal039",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2026-03",
+    "title": "Handoffs and sepsis: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal040",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2019-07",
+    "title": "Sepsis and handoffs: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": [
+    "_in_service"
+   ]
+  },
+  {
+   "id": "tal041",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2020-10",
+    "title": "Sepsis and anticoagulation: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra042",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Readmissions to improve anticoagulation",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Principal Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2023-09",
+    "end": "2026-12",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000,
+    "identifier": "R21 CA103737"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra043",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Sepsis to improve readmissions",
+    "agency": "Siemens Healthineers",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2025-07",
+    "end": "2028-12",
+    "total_amount": 2750000,
+    "direct_amount": 1787000,
+    "indirect_amount": 963000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra044",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Heart failure to improve anticoagulation",
+    "agency": "Radiological Society of North America Research and Education Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2023-07",
+    "end": "2025-06",
+    "total_amount": 2750000,
+    "direct_amount": 1787000,
+    "indirect_amount": 963000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea045",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea046",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (sepsis), 6 hours per year"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [
+   [
+    "et al.",
+    "pub022"
+   ]
+  ],
+  "followup": {}
+ },
+ "source_text": "Rosa M Quintero, MD\nClinical Scholar Track\nDepartment of Medicine, University of Arizona College of Medicine – Tucson\nquintero@example.edu\n\nEDUCATION AND TRAINING\nJul 2014 - Jun 2015  Fellowship, Hospital Medicine, University of New Mexico, Albuquerque, New Mexico\nJul 2011 - Jun 2014  Residency, Internal Medicine, University of Colorado, Aurora, Colorado\nAug 2007 - May 2011  Doctor of Medicine (MD), Medicine, University of Arizona, Tucson, Arizona\nAug 2003 - May 2007  Bachelor of Science (BS), Neuroscience, Baylor College of Medicine, Houston, Texas\n\nCERTIFICATION AND LICENSURE\nArizona Medical License, Arizona Medical Board, Jul 2017\nInternal Medicine, American Board of Internal Medicine, Sep 2015\n\nAPPOINTMENTS\nJul 2023 - present  Associate Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\nJul 2017 - Jun 2023  Assistant Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\nAug 2015 - Jun 2017  Assistant Professor, Department of Medicine, Tulane University\n\nHONORS AND AWARDS\n2024  Teacher of the Year, University of Arizona\n2023  Distinguished Service Award, University of Arizona\n2019  Early Career Investigator Award, University of Arizona\n2013  Faculty Mentor Award, University of Arizona\n\nCOMMITTEES AND SERVICE\nLecturer, second-year medical student course (sepsis), 6 hours per year\nFaculty advisor, student interest group\nInvited speaker: \"Anticoagulation and sepsis: what we have learned\", Radiological Society of North America Annual Meeting, Chicago, Illinois, Oct 2019\nInvited speaker: \"Sepsis and handoffs: what we have learned\", Southwest Regional Research Symposium, Tucson, Arizona, Jul 2019\nAd hoc reviewer, Journal of Hospital Medicine, 2023-present\nMember, Board of Directors, Pima County Medical Society, 2022-2026\nMember, Curriculum Committee, College of Medicine – Tucson, 2022-present\nMember, Quality and Safety Committee, Society of Hospital Medicine, 2021-2023\nMember, Institutional Review Board, University of Arizona, 2020-2021\nChair, Residency Clinical Competency Committee, Department of Medicine, 2019-2023\nMember, Editorial Board, Journal of Hospital Medicine, 2018-present\n\nPUBLICATIONS\nVarga JJ, Quintero RM, Novak LJ, Fontaine C, Iwasaki MA, Mbeki MJ, Tanaka G, Bello MM, Haddad TM, Zielinski PA. Trends in rapid response and anticoagulation, 2010 to 2020 in a learning health system. JAMA Intern Med. 2025;300(10):793-932. doi:10.0000/med.101.9. PMID: 99010009.\nDelacroix GJ, Okonkwo KJ, Novak LJ, Esposito GM, Iwasaki MA, Quintero RM, Mbeki MJ. Predictors of heart failure after handoffs in a pragmatic cluster trial. J Gen Intern Med. 2024;243(11):481-980. doi:10.0000/med.101.7. PMID: 99010007.\nQuintero RM, Rasmussen CA, Delacroix GJ, Bello MM, Okonkwo KJ. Delirium and handoffs in a multicenter cohort after Medicaid expansion. J Hosp Med. 2024;313(11):840-983. doi:10.0000/med.101.4. PMID: 99010004.\nQuintero RM, Lindqvist A. Readmissions. In: Yilmaz HJ, ed. Textbook of Internal Medicine. Cham: Springer; 2023:81-307.\nBello MM, Novak LJ, Eriksen BM, Rasmussen CA, Kowalczyk CJ, Varga JJ, Quintero RM, Dube TA. Validation of a anticoagulation score for rapid response in a telehealth program. JAMA Intern Med. 2022;206(1):462-908. doi:10.0000/med.101.5. PMID: 99010005.\nQuintero RM, Zielinski PA, Novak LJ, Esposito LA, Castellano PA, Delacroix GJ, Varga HM, Iwasaki MA, Rasmussen CA, Lindqvist A. Trends in readmissions and handoffs, 2010 to 2020 during heat waves. JAMA Intern Med. 2021;208(11):671-949. doi:10.0000/med.101.2. PMID: 99010002.\nQuintero RM, Rasmussen EM, Abernathy RA, et al.. Cost of sepsis compared with readmissions in a quality collaborative. J Gen Intern Med. 2019;66(1):559-979. doi:10.0000/med.101.1. PMID: 99010001.\nZielinski PA, Quintero RM, Tanaka LJ, Eriksen JA, Larsen MJ, Iwasaki MA, Delacroix BA, Petrakis DM, Novak LJ, Eriksen BM. Predictors of anticoagulation after delirium in a national claims database. J Gen Intern Med. 2016;94(2):668-930. doi:10.0000/med.101.8. PMID: 99010008.\nQuintero RM, Iwasaki MA, Varga JJ, Lindqvist GJ, Tanaka LJ, Abernathy JA, Fontaine C. Validation of a rapid response score for readmissions with simulation training. J Hosp Med. 2015;315(5):506-918. doi:10.0000/med.101.6. PMID: 99010006.\nQuintero RM, Iwasaki DM, Delacroix BA, Esposito GM, Yilmaz HJ, Lindqvist GJ, Eriksen PJ. Sepsis: a retrospective analysis of readmissions using electronic health records. BMJ Qual Saf. 2014;234(8):298-936. doi:10.0000/med.101.3. PMID: 99010003.\nQuintero RM, Haddad TM, Iwasaki MA, Abernathy RA, Yilmaz HJ. Effect of sepsis on readmissions in adults in a tribal health partnership. BMJ Qual Saf. 2013;310(11):857-925. doi:10.0000/med.101.0. PMID: 99010000.\n\nPRESENTATIONS\nAug 2026  Invited: \"Discharge planning and readmissions: what we have learned\". Visiting lecture, Tulane University, New Orleans, Louisiana\nMar 2026  Invited: \"Handoffs and sepsis: what we have learned\". Grand Rounds, Banner University Medical Center, Tucson, Arizona\nJun 2024  Invited: \"Rapid response and heart failure: what we have learned\". Research Seminar, University of Colorado, Aurora, Colorado\nJun 2021  Invited: \"Anticoagulation and rapid response: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nNov 2020  Oral: \"Rapid response and sepsis: what we have learned\". Radiological Society of North America Annual Meeting, Chicago, Illinois\nOct 2020  Invited: \"Sepsis and anticoagulation: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nMay 2020  Invited: \"Rapid response and readmissions: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\nMar 2020  Invited: \"Handoffs and heart failure: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\n\nGRANT SUPPORT\nJul 2025 - Dec 2028 Sepsis to improve readmissions. Siemens Healthineers. Role: Principal Investigator, 20% effort. $2,750,000 total ($1,787,000 direct).\nSep 2023 - Dec 2026 R21 CA103737 Readmissions to improve anticoagulation. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Principal Investigator, 10% effort. $420,000 total ($273,000 direct).\nJul 2023 - Jun 2025 Heart failure to improve anticoagulation. Radiological Society of North America Research and Education Foundation. Role: Principal Investigator, 10% effort. $2,750,000 total ($1,787,000 direct).\n"
+}

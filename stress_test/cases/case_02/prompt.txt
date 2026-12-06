@@ -1,0 +1,62 @@
+here's my cv, P&T format pls
+
+Hiro Tanaka, PhD
+Tenure Track
+Department of Immunobiology, University of Arizona College of Medicine – Tucson
+tanaka@example.edu
+
+EDUCATION AND TRAINING
+Aug 2004 - May 2008  Bachelor of Science (BS), Mathematics, University of Iowa, Iowa City, Iowa
+Aug 2008 - May 2013  Doctor of Philosophy (PhD), T Cell Exhaustion, Emory University, Atlanta, Georgia. Dissertation: T cell exhaustion and tumor microenvironment (advisor Priyanka Okonkwo)
+Jul 2013 - Jun 2016  Postdoctoral Fellowship, Germinal centers, Vanderbilt University, Nashville, Tennessee
+
+APPOINTMENTS
+Aug 2016 - Jun 2021  Assistant Professor, Department of Immunobiology, University of Utah
+Jul 2021 - present  Assistant Professor, Tenure Track, Department of Immunobiology, University of Arizona College of Medicine – Tucson
+
+HONORS AND AWARDS
+2014  Outstanding Reviewer Award, American Association of Immunologists
+2014  Visiting Professor, University of Arizona
+2014  Early Career Investigator Award, University of Arizona
+2020  Fellow, American Association of Immunologists
+
+COMMITTEES AND SERVICE
+Vice chair, Residency Clinical Competency Committee, Department of Immunobiology, 2017-2021
+Member, Board of Directors, Pima County Medical Society, 2020-present
+Ad hoc reviewer, Journal of Immunology, 2020-2021
+Member, Faculty Senate, University of Arizona, 2020-2024
+Vice chair, Editorial Board, Journal of Immunology, 2021-2025
+Chair, Curriculum Committee, College of Medicine – Tucson, 2022-2025
+Member, Quality and Safety Committee, American Association of Immunologists, 2023-present
+
+PUBLICATIONS
+Holm HM, Novak PJ, Mbeki HJ, Abernathy CJ, Tanaka H, Carvalho BM. Trends in single-cell profiling and mucosal immunity, 2010 to 2020 in a learning health system. Immunity. 2013;74(5):370-971. doi:10.0000/imm.202.0. PMID: 99020000.
+Carvalho BM, Tanaka H, Zielinski TM, Abernathy CJ. Validation of a single-cell profiling score for T cell exhaustion among adolescents. Journal of Immunology. 2013;114(5):122-994. doi:10.0000/imm.202.4. PMID: 99020004.
+Carvalho RA, Tanaka H, Yilmaz AM, Tanaka MA, Haddad GM, Dube GJ, Ferreira HA, Tanaka KM, Holm HM, Mbeki GJ. Trends in single-cell profiling and germinal centers, 2010 to 2020 at a safety-net hospital. Frontiers in Immunology. 2015;117(6):600-908. doi:10.0000/imm.202.6. PMID: 99020006.
+Tanaka H, Novak G, Mbeki HJ, Mbeki F, Mbeki PA, Whitlock PA, Dube GJ, Quintero AA, Haddad GM. Effect of T cell exhaustion on IL-21 signaling in adults in a sibling cohort. Frontiers in Immunology. 2016;313(7):472-956. doi:10.0000/imm.202.2. PMID: 99020002.
+Rasmussen BA, Tanaka H, Whitlock EA, Mbeki F, Uribe SA. Effect of mucosal immunity on T cell exhaustion in adults during the COVID-19 pandemic. Journal of Experimental Medicine. 2017;22(2):174-970. doi:10.0000/imm.202.8. PMID: 99020008.
+Novak G, Novak PJ, Mbeki HJ, Szabo FM, Dube GJ, Yilmaz SJ, Tanaka H, Mbeki GJ. Trends in mucosal immunity and IL-21 signaling, 2010 to 2020 in a tribal health partnership. Journal of Experimental Medicine. 2017;207(4):183-999. doi:10.0000/imm.202.9. PMID: 99020009.
+Ferreira KA, Mbeki F, Quintero AA, Bello S, Whitlock PA, Carvalho SJ, Tanaka H, Novak PJ. Effect of T cell exhaustion on germinal centers in adults in pregnant patients. Nature Immunology. 2018;268(3):114-916. doi:10.0000/imm.202.5. PMID: 99020005.
+Tanaka H, Novak G, Szabo FM, Petrakis MM, Kaur FJ, Mbeki PA. Predictors of germinal centers after mucosal immunity with machine learning. Immunity. 2019;275(8):827-928. doi:10.0000/imm.202.1. PMID: 99020001.
+Tanaka H, Abernathy FM, Ferreira HA, Carvalho SJ, Mbeki PA, Holm HM, Abernathy CJ. Cost of tumor microenvironment compared with single-cell profiling with genomic data. Journal of Immunology. 2020;189(1):715-911. doi:10.0000/imm.202.7. PMID: 99020007.
+Tanaka H, Carvalho SJ. T cell exhaustion. In: Bello S, ed. Textbook of T Cell Exhaustion. Cham: Springer; 2025:180-353.
+Tanaka H, Quintero AA, Mbeki HJ, Holm GJ, Haddad GM, Whitlock EA, Yilmaz AM, Gallagher BJ. Cost of tumor microenvironment compared with IL-21 signaling in a stepped-wedge design. Journal of Experimental Medicine. 2026;309(5):596-931. doi:10.0000/imm.202.3. PMID: 99020003.
+
+Tanaka H, Abernathy CJ. Germinal centers in IL-21 signaling. bioRxiv preprint.
+Tanaka H, Zielinski TM. B cell memory in single-cell profiling. bioRxiv preprint.
+
+PRESENTATIONS
+Apr 2017  Oral: "Mucosal immunity and tumor microenvironment: what we have learned". American Academy of Neurology Annual Meeting, Denver, Colorado
+Jan 2018  Invited: "Germinal centers and tumor microenvironment: what we have learned". American Academy of Neurology Annual Meeting, Denver, Colorado
+Nov 2019  Invited: "T cell exhaustion and tumor microenvironment: what we have learned". Radiological Society of North America Annual Meeting, Chicago, Illinois
+May 2021  Invited: "Il-21 signaling and tumor microenvironment: what we have learned". American Association of Immunologists Annual Meeting, Washington, DC
+Sep 2023  Invited: "Tumor microenvironment and IL-21 signaling: what we have learned". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas
+Jul 2025  Invited: "Single-cell profiling and T cell exhaustion: what we have learned". Grand Rounds, Banner University Medical Center, Tucson, Arizona
+
+GRANT SUPPORT
+Jul 2023 - Jun 2028 T cell exhaustion to improve tumor microenvironment. Medtronic. Role: Co-Investigator, 5% effort. $420,000 total ($273,000 direct).
+Sep 2023 - Aug 2028 K08 CA107474 Il-21 signaling to improve B cell memory. Agency for Healthcare Research and Quality. Role: Co-Investigator, 15% effort. $50,000 total ($32,000 direct).
+
+TEACHING
+Small group facilitator, Clinical Reasoning course
+Faculty advisor, student interest group

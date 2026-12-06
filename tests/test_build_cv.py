@@ -33,6 +33,10 @@ def load(name):
         return json.load(f)
 
 
+def short_title(g):
+    return g["title"][:30]
+
+
 def read(path, mode="r"):
     with open(path, mode, **({} if "b" in mode else {"encoding": "utf-8"})) as f:
         return f.read()
@@ -202,11 +206,36 @@ class BadInput(unittest.TestCase):
         b, doc, rep = build(cv)
         self.assertTrue(any("Legacy software item" in m for _, m in rep.must))
 
-    def test_empty_collaborators_statement(self):
+    def test_empty_collaborators_need_confirmation(self):
         cv = {"dossier": {"format": "non_clinical", "submission_date": "2027-02"},
               "candidate": {"full_name": "A B", "current_rank_start": "2020-01", "track": "tenure"}}
         b, doc, rep = build(cv)
+        body = "".join(doc.body)
+        self.assertNotIn("no collaborators in the 60 months", body)   # no statement of fact without confirmation
+        self.assertTrue(any("No collaborators were found" in m for _, m in rep.must))
+        cv["dossier"]["collaborators_confirmed_none"] = True
+        b, doc, rep = build(cv)
         self.assertIn("no collaborators in the 60 months", "".join(doc.body))
+        self.assertFalse(any("No collaborators were found" in m for _, m in rep.must))
+
+    def test_empty_co_pi_list_is_a_gap_not_none(self):
+        cv = load("rivera")
+        g = cv["grants"][0]
+        for value, gap in (([], True), (None, True), ("none", False), (["None"], False), (["Lee K"], False)):
+            g["co_pis"] = value
+            b, doc, rep = build(cv)
+            flagged = any("Co-PIs not stated" in m and short_title(g) in m for _, m in rep.must)
+            self.assertEqual(flagged, gap, f"co_pis={value!r}")
+
+    def test_report_also_written_as_word(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(run_build(load("rivera"), d).returncode, 0)
+            rep = [f for f in os.listdir(d) if f.endswith("_CV_review_report.docx")]
+            self.assertEqual(len(rep), 1)
+            with zipfile.ZipFile(os.path.join(d, rep[0])) as z:
+                body = z.read("word/document.xml").decode("utf-8")
+            self.assertIsNotNone(xml.dom.minidom.parseString(body))
+            self.assertIn("Must fix before submission", body)
 
     def test_cli_messages_not_tracebacks(self):
         with tempfile.TemporaryDirectory() as d:

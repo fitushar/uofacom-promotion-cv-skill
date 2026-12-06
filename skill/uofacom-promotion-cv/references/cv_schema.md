@@ -15,7 +15,8 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
 {
   "dossier": {
     "format": "clinical | non_clinical",     // ask the user if unsure
-    "submission_date": "2027-02"              // planned submission month; leave out if unknown
+    "submission_date": "2027-02",             // planned submission month; leave out if unknown
+    "collaborators_confirmed_none": true      // ONLY after the user confirms there were no collaborators
   },
   "candidate": {
     "full_name": "Jordan A. Rivera, MD",
@@ -31,11 +32,15 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     "start": "2004-08", "end": "2008-05",
     "degree": "Doctor of Medicine (MD)", "field": "Medicine",
     "institution": "Baylor College of Medicine", "location": "Houston, Texas",
-    "date_awarded": "2008-05",
+    "date_awarded": "2008-05",                    // only if the source states it; never copy the end date
     "thesis_type": "Dissertation | Thesis", "thesis_title": "...", "advisor": "Helen Okoro, PhD"
   }],
   // Residency, fellowship, internship and postdoc go in education unless the CV lists them
-  // as jobs. Keep each in ONE place only. Foreign degrees keep their own name (e.g.
+  // as jobs. Leaves of absence and military service also go here, so the chronology has no
+  // gaps (official CV headings: "Include any leaves, military, etc."):
+  // { "start": "2017-01", "end": "2017-04", "description": "Parental leave" }
+  // Don't copy notes such as "(source: ...)" into any field.
+  // Keep each in ONE place only. Foreign degrees keep their own name (e.g.
   // "Dr. med.", "Habilitation"); never translate them into a US degree.
 
   "certifications": [{ "start": "2013-06", "end": null, "name": "Diagnostic Radiology",
@@ -44,8 +49,7 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
   "employment": [{ "start": "2014-08", "end": "2020-06", "title": "Assistant Professor of Radiology",
                    "department": "Department of Radiology", "institution": "University of New Mexico",
                    "location": "Albuquerque, New Mexico", "note": "joint appointment" }],
-  // Leaves of absence and military service go here too, so the chronology has no gaps:
-  // { "start": "2017-01", "end": "2017-04", "title": "Parental leave" }
+  // Location only when the source gives it.
 
   "honors": [{ "date": "2021", "title": "Fellow", "organization": "American Society of Neuroradiology" }],
   // Grants are NOT honors (an "RSNA Research Scholar Grant" goes in grants). Patents,
@@ -80,8 +84,9 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
   "media":             [{ "date": "2024-05", "text": "Expert interview, ... (KGUN 9 News, Tucson)" }],
 
   "presentations": [{
-    "type": "invited | submitted | abstract",    // always set; ask or flag if the source doesn't say
-    "scope": "international | national | regional",
+    "type": "invited | submitted | abstract",    // invited ONLY if the source says invited, keynote, plenary or
+                                                 // visiting professor; "Oral"/"podium" = submitted; unknown = leave out
+    "scope": "international | national | regional",   // if not stated, infer from the meeting and flag it
     "date": "2025-11", "title": "...", "meeting": "Radiological Society of North America Annual Meeting",
     "location": "Chicago, Illinois", "role": "Invited refresher course"
   }],
@@ -94,7 +99,8 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     "pi": "(name of the PI, only when the candidate is not the PI)",
     "role": "Principal Investigator",
     "percent_effort": 30,                        // or "person_months": 1.2 if that is what the source gives
-    "co_pis": ["Tanaka H"],                      // [] if none; leave out only if the CV doesn't say
+    "co_pis": ["Tanaka H"],                      // names from the source; "none" ONLY if the source says none;
+                                                 // otherwise leave out ([] also counts as unknown)
     "start": "2021-09", "end": "2026-08", "submitted_date": "2026-04",
     "total_amount": 3100000, "direct_amount": 2000000, "indirect_amount": 1100000,
     "ua_amount": 3100000, "department_amount": 2500000   // only if the source gives them
@@ -126,7 +132,8 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
 |---|---|
 | Degrees, residency, fellowship, internship, postdoc | `education` |
 | Board certification, medical license | `certifications` |
-| Faculty and staff jobs, joint/shared UA appointments, leaves, military service | `employment` |
+| Faculty and staff jobs, joint/shared UA appointments | `employment` |
+| Leaves of absence, military service | `education` (official headings put them in the education chronology) |
 | Awards, Fellow (FACR, FASNR...), visiting professorships, named lectureships, patents, teaching awards, AOA | `honors` |
 | Grants of any kind (even ones called "award" or "scholar grant"), contracts, clinical trial agreements | `grants` |
 | Department/college/university committees | `service` with that category |

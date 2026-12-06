@@ -1,17 +1,19 @@
 # Review report: Priya S. Natarajan, PhD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)
-- **Generated:** 2026-12-06 by build_cv.py 1.1.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.2.0 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Medical Imaging since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
-## Must fix before submission (7)
+## Must fix before submission (9)
 
 - **Awarded Grants:** Category (Federal/State/Industry/Private Foundation) missing; internal UA funding has no official category, so ask Faculty Affairs: Breast MRI radiomics pilot
+- **Awarded Grants:** Co-PIs not stated (list them, or write None): U01 EB000002 Multi-site harmonization of quantitative MRI
 - **Awarded Grants:** Missing total amount, direct amount, indirect amount: U01 EB000002 Multi-site harmonization of quantitative MRI
+- **Awarded Grants:** Co-PIs not stated (list them, or write None): Breast MRI radiomics pilot
 - **Awarded Grants:** Missing total amount, indirect amount: Breast MRI radiomics pilot
 - **Submitted Grants:** Co-PIs not stated (list them, or write None): R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Missing direct amount, indirect amount: R21 Low-dose contrast MRI with diffusion priors
@@ -55,7 +57,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Collaborators:** 3 people have initials only; add first names: Feld, Lopez, Tanaka
 - **Collaborators:** 3 people have no institution: Feld J, Lopez C, Tanaka H
 
-## Left off the CV: outside the time-in-rank window (1)
+## Left off the CV: outside the time limit (1)
 
 - **Presentations:** Symposium talk – Center for Artificial Intelligence in Medicine and Imaging Symposium, Stanford University
 
@@ -81,6 +83,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 
 ## Notes
 
+- Publications are numbered once through all subsections, in the order the official headings list them, oldest to newest within each subsection. This is intended; do not renumber by hand.
 - Collaborator table: 7 people (3 derived automatically from publications/grants).
 - Signed statement: Copied word for word from the UA CV headings document. The 2026-27 career-track guide says the attestation is specific to the candidate's track but gives no other wording. Check the template your department sends you.
 

@@ -1,0 +1,30 @@
+BIOGRAPHICAL SKETCH
+
+NAME: Ines Ferreira
+eRA COMMONS USER NAME: FERREIRA1
+POSITION TITLE: Research Associate Professor, Career Track
+
+A. Personal Statement
+I am a immunobiology faculty member focused on T cell exhaustion.
+
+B. Positions, Scientific Appointments and Honors
+2015-2016  Assistant Professor, Emory University
+2016-2022  Assistant Professor, Career Track, University of Arizona College of Medicine – Tucson
+2022-pres  Research Associate Professor, Career Track, University of Arizona College of Medicine – Tucson
+2020  Outstanding Reviewer Award, American Association of Immunologists
+2015  Visiting Professor, University of Arizona
+2019  Fellow, American Association of Immunologists
+2022  Early Career Investigator Award, University of Arizona
+
+C. Contributions to Science
+1. Selected publications:
+   Ferreira I, Tanaka AJ, Whitlock LA, Whitlock BM, Ibarra AM, Castellano CM. Cost of tumor microenvironment compared with mucosal immunity among Spanish-speaking families. Journal of Immunology. 2025;182(9):210-983. doi:10.0000/imm.1212.0. PMID: 99120000.
+   Uribe PM, Tanaka KJ, Fontaine LJ, Ferreira I, Whitlock LA. IL-21 signaling: a retrospective analysis of tumor microenvironment in an academic emergency department. Nature Immunology. 2018;89(3):813-916. doi:10.0000/imm.1212.1. PMID: 99120001.
+   Esposito EA, Zielinski BM, Petrakis C, Castellano CM, Gunawardena S, Ferreira I, Dube AJ, Uribe PM, Dube FJ. Validation of a IL-21 signaling score for mucosal immunity in a decade-long cohort. Frontiers in Immunology. 2025;86(11):678-951. doi:10.0000/imm.1212.2. PMID: 99120002.
+   Ferreira I, Petrakis C, Larsen CJ, Kowalczyk R, Whitlock NA. Association of single-cell profiling with germinal centers outcomes in a prospective validation. Nature Immunology. 2020;174(2):282-933. doi:10.0000/imm.1212.3. PMID: 99120003.
+   Ferreira I, Varga C, Abernathy GA, Fontaine LJ, Larsen CJ, Rasmussen BM, Xu EM. Validation of a mucosal immunity score for tumor microenvironment among night-shift clinicians. Journal of Immunology. 2012;320(11):885-909. doi:10.0000/imm.1212.4. PMID: 99120004.
+
+D. Research Support
+K08 CA144844 Tumor microenvironment to improve germinal centers (Agency for Healthcare Research and Quality) 2018-01 to 2019-06. Role: Co-Investigator
+T cell exhaustion to improve tumor microenvironment (Medtronic) 2024-07 to 2025-12. Role: Co-Investigator
+R01 HS144846 Il-21 signaling to improve mucosal immunity (National Institutes of Health / National Cancer Institute) 2023-07 to 2028-12. Role: Co-Investigator

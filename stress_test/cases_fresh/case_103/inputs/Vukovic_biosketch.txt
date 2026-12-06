@@ -1,0 +1,36 @@
+BIOGRAPHICAL SKETCH
+
+NAME: Tomasz Vukovic
+eRA COMMONS USER NAME: VUKOVIC1
+POSITION TITLE: Associate Professor of Medical Imaging (Clinical)
+
+A. Personal Statement
+I am a medical imaging faculty member focused on stroke.
+
+B. Positions, Scientific Appointments and Honors
+2010-2014  Assistant Professor, University of New Mexico
+2014-2021  Assistant Professor, Clinical Scholar Track, University of Arizona College of Medicine – Tucson
+2021-pres  Associate Professor, Clinical Scholar Track, University of Arizona College of Medicine – Tucson
+2017  Excellence in Patient Care Award, University of Arizona
+2020  Young Investigator Award, American Society of Neuroradiology
+2008  Alpha Omega Alpha Honor Medical Society, University of Arizona
+2012  Outstanding Reviewer Award, American Society of Neuroradiology
+
+C. Contributions to Science
+1. Selected publications:
+   Achebe TM, Vukovic TJ, Esposito RA, Uribe DJ, Uribe CM, Szabo F, Haddad PM. Trends in head CT and diffusion imaging, 2010 to 2020 in border communities. Academic Radiology. 2019;85(4):109-999. doi:10.0000/rad.10403.0. PMID: 99030000.
+   Vukovic TJ, Uribe CM, Uribe J, Haddad RA, Holm MM, Gunawardena H, Uribe DJ, Esposito RA, Achebe TM, Delacroix T. Deep learning triage: a retrospective analysis of spine imaging with simulation training. Journal of the American College of Radiology. Accepted.
+   Xu SM, Whitlock J, Iwasaki E, Vukovic TJ, Delacroix T, Achebe SA, Mbeki HJ. Cost of contrast dose compared with MRI in a telehealth program. American Journal of Neuroradiology. 2014;264(12):329-967. doi:10.0000/rad.10403.2. PMID: 99030002.
+   Vukovic TJ, Haddad N, Gunawardena S, Uribe DJ, Okonkwo HA. Deep learning triage and spine imaging in a multicenter cohort after a health system merger. Academic Radiology. 2010;97(12):213-946. doi:10.0000/rad.10403.3. PMID: 99030003.
+   Vukovic TJ, Xu SM, Ferreira P, Haddad RA, Uribe H, Brandt BJ, Zielinski NJ, Szabo F. Deep learning triage and CT perfusion in a multicenter cohort in a stepped-wedge design. Academic Radiology. 2024;272(1):276-954. doi:10.0000/rad.10403.4. PMID: 99030004.
+   Vukovic TJ, Haddad CJ, Uribe J, Xu SM, Achebe PA, Achebe FJ, Gunawardena S, Fontaine A, Petrakis RM. Trends in stroke and glioma, 2010 to 2020 in a national claims database. American Journal of Roentgenology. 2026;43(7):851-966. doi:10.0000/rad.10403.5. PMID: 99030005.
+   Haddad CJ, Vukovic TJ, Whitlock J, Uribe DJ, Mbeki HJ. Cost of stroke compared with contrast dose in a prospective validation. Journal of the American College of Radiology. 2024;107(7):788-940. doi:10.0000/rad.10403.6. PMID: 99030006.
+   Bello K, Whitlock EJ, Vukovic TJ, Haddad N, Zielinski NJ, Okonkwo HA. A randomized trial of CT perfusion for contrast dose during heat waves. American Journal of Roentgenology. 2018;93(10):788-933. doi:10.0000/rad.10403.7. PMID: 99030007.
+   Abernathy HJ, Uribe DJ, Delacroix T, Xu SM, Zielinski NJ, Haddad PM, Vukovic TJ, Bello K. Trends in deep learning triage and head CT, 2010 to 2020 in a decade-long cohort. Journal of the American College of Radiology. 2022;197(11):777-916. doi:10.0000/rad.10403.8. PMID: 99030008.
+   Vukovic TJ, Szabo F, Fontaine A, Abernathy JA. Effect of head CT on glioma in adults in a pragmatic cluster trial. Radiology. 2012;83(8):188-990. doi:10.0000/rad.10403.9. PMID: 99030009.
+   Vukovic TJ, Castellano B. Ct perfusion. In: Esposito RA, ed. Textbook of Diagnostic Radiology. Cham: Springer; 2020:277-340.
+
+D. Research Support
+Glioma to improve contrast dose (Arizona Department of Health Services) 2024-07 to 2024-08. Role: Principal Investigator
+Ct perfusion to improve diffusion imaging (American Heart Association) 2019-07 to 2019-12. Role: Co-Investigator
+R21 HS484913 Glioma to improve deep learning triage (National Institutes of Health / National Institute of Neurological Disorders and Stroke) 2023-07 to 2027-06. Role: Principal Investigator

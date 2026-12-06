@@ -1,0 +1,807 @@
+{
+ "id": 14,
+ "format": "non_clinical",
+ "track": "tenure",
+ "rank_start": "2018-09",
+ "submission": "2027-02",
+ "name_variants": [
+  "Holm T"
+ ],
+ "full_name": "Tobias Holm",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1996-08",
+    "end": "2000-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Mathematics",
+    "institution": "University of Iowa",
+    "location": "Iowa City, Iowa"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2000-08",
+    "end": "2004-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Vanderbilt University",
+    "location": "Nashville, Tennessee",
+    "date_awarded": "2004-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2004-07",
+    "end": "2007-06",
+    "degree": "Residency",
+    "field": "Neurology",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2007-07",
+    "end": "2008-06",
+    "degree": "Fellowship",
+    "field": "Vascular Neurology",
+    "institution": "University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-06",
+    "name": "Neurology",
+    "issuer": "American Board of Psychiatry and Neurology",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2018-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-08",
+    "end": "2018-06",
+    "title": "Assistant Professor",
+    "department": "Department of Neurology",
+    "institution": "University of Arizona",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2018-09",
+    "end": null,
+    "title": "Associate Professor, Tenure Track",
+    "department": "Department of Neurology",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon009",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2023",
+    "title": "Distinguished Service Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2006",
+    "title": "Faculty Mentor Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2012",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2024",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc013",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2018",
+    "end": "2022",
+    "role": "Member",
+    "body": "Editorial Board, Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2024",
+    "end": "2026",
+    "role": "Member",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2021",
+    "end": "2025",
+    "role": "Vice chair",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2016",
+    "end": "2018",
+    "role": "Vice chair",
+    "body": "Residency Clinical Competency Committee, Department of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2015",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Quality and Safety Committee, American Academy of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2017",
+    "end": "2019",
+    "role": "Ad hoc reviewer",
+    "body": "Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "university",
+    "start": "2014",
+    "end": "2016",
+    "role": "Member",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub020",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Fontaine HM",
+     "Varga SJ",
+     "Rasmussen KM",
+     "Xu JA"
+    ],
+    "title": "Trends in aphasia recovery and thrombectomy, 2010 to 2020 with simulation training",
+    "journal": "Epilepsia",
+    "year": 2026,
+    "month": 1,
+    "volume": "63",
+    "issue": "8",
+    "pages": "384-940",
+    "pmid": "99140000",
+    "doi": "10.0000/neu.1414.0"
+   },
+   "journal_abbrev": "Epilepsia",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Esposito CA",
+     "Mbeki H",
+     "Esposito CM",
+     "Carvalho MM",
+     "Esposito PJ",
+     "Fontaine L",
+     "Varga SJ",
+     "Eriksen HM",
+     "Kowalczyk M"
+    ],
+    "title": "Cost of small vessel disease compared with thrombectomy using statewide registry data",
+    "journal": "Stroke",
+    "year": 2020,
+    "month": 8,
+    "volume": "307",
+    "issue": "9",
+    "pages": "467-945",
+    "pmid": "99140001",
+    "doi": "10.0000/neu.1414.1"
+   },
+   "journal_abbrev": "Stroke",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Fontaine EJ",
+     "Eriksen HM",
+     "Ibarra G"
+    ],
+    "title": "Migraine improves epilepsy surgery: a quality improvement study among night-shift clinicians",
+    "journal": "Epilepsia",
+    "year": 2012,
+    "month": 4,
+    "volume": "264",
+    "issue": "5",
+    "pages": "135-998",
+    "pmid": "99140002",
+    "doi": "10.0000/neu.1414.2"
+   },
+   "journal_abbrev": "Epilepsia",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Esposito CM",
+     "Mbeki D",
+     "Kowalczyk M",
+     "Esposito CA",
+     "Bello DJ",
+     "Esposito AJ",
+     "Zielinski TJ"
+    ],
+    "title": "Trends in dementia care and tele-stroke, 2010 to 2020 among Spanish-speaking families",
+    "journal": "JAMA Neurology",
+    "year": 2005,
+    "month": 10,
+    "volume": "78",
+    "issue": "11",
+    "pages": "180-934",
+    "pmid": "99140003",
+    "doi": "10.0000/neu.1414.3"
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Mbeki EJ",
+     "Abernathy A",
+     "Mbeki H",
+     "Varga SJ"
+    ],
+    "title": "Epilepsy surgery and small vessel disease in a multicenter cohort in a stepped-wedge design",
+    "journal": "Annals of Neurology",
+    "year": 2007,
+    "month": 1,
+    "volume": "241",
+    "issue": "5",
+    "pages": "662-915",
+    "pmid": "99140004",
+    "doi": "10.0000/neu.1414.4"
+   },
+   "journal_abbrev": "Ann Neurol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Varga SJ",
+     "Dube AJ",
+     "Eriksen HM"
+    ],
+    "title": "Predictors of migraine after dementia care in a desert climate",
+    "journal": "Stroke",
+    "year": 2006,
+    "month": 9,
+    "volume": "278",
+    "issue": "9",
+    "pages": "376-926",
+    "pmid": "99140005",
+    "doi": "10.0000/neu.1414.5"
+   },
+   "journal_abbrev": "Stroke",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Varga SJ",
+     "Fontaine L",
+     "Esposito GM",
+     "Mbeki H",
+     "Holm T",
+     "Fontaine EJ"
+    ],
+    "title": "Epilepsy surgery: a retrospective analysis of dementia care in a national claims database",
+    "journal": "Annals of Neurology",
+    "year": 2021,
+    "month": 1,
+    "volume": "81",
+    "issue": "1",
+    "pages": "733-967",
+    "pmid": "99140006",
+    "doi": "10.0000/neu.1414.6"
+   },
+   "journal_abbrev": "Ann Neurol",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Rasmussen KM",
+     "Bello DJ",
+     "Uribe RA",
+     "Zielinski TJ",
+     "Castellano AM",
+     "Eriksen CA",
+     "Brandt H"
+    ],
+    "title": "Epilepsy surgery: a retrospective analysis of migraine in border communities",
+    "journal": "Epilepsia",
+    "year": 2009,
+    "month": 5,
+    "volume": "57",
+    "issue": "2",
+    "pages": "634-914",
+    "pmid": "99140007",
+    "doi": "10.0000/neu.1414.7"
+   },
+   "journal_abbrev": "Epilepsia",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Dube EM",
+     "Tanaka MM",
+     "Eriksen CA",
+     "Dube AJ",
+     "Kowalczyk M",
+     "Varga SJ",
+     "Fontaine HM",
+     "Mbeki H",
+     "Brandt H"
+    ],
+    "title": "A randomized trial of aphasia recovery for dementia care with genomic data",
+    "journal": "Stroke",
+    "year": 2009,
+    "month": 9,
+    "volume": "175",
+    "issue": "9",
+    "pages": "863-910",
+    "pmid": "99140008",
+    "doi": "10.0000/neu.1414.8"
+   },
+   "journal_abbrev": "Stroke",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Eriksen HM",
+     "Holm T",
+     "Rasmussen KM",
+     "Yilmaz K",
+     "Bello DJ",
+     "Fontaine L",
+     "Brandt H"
+    ],
+    "title": "Trends in tele-stroke and epilepsy surgery, 2010 to 2020 in pregnant patients",
+    "journal": "Neurology",
+    "year": 2016,
+    "month": 4,
+    "volume": "235",
+    "issue": "12",
+    "pages": "346-942",
+    "pmid": "99140009",
+    "doi": "10.0000/neu.1414.9"
+   },
+   "journal_abbrev": "Neurology",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Holm T",
+     "Castellano AA"
+    ],
+    "title": "Migraine",
+    "book_title": "Textbook of Neurology",
+    "editors": [
+     "Eriksen CA"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2022,
+    "pages": "41-311"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal031",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2019-12",
+    "title": "Epilepsy surgery and thrombectomy: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2016-09",
+    "title": "Tele-stroke and thrombectomy: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2024-08",
+    "title": "Aphasia recovery and epilepsy surgery: what we have learned",
+    "meeting": "Visiting lecture, Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2013-06",
+    "title": "Aphasia recovery and tele-stroke: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2015-03",
+    "title": "Thrombectomy and migraine: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2019-01",
+    "title": "Small vessel disease and migraine: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra037",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Epilepsy surgery to improve migraine",
+    "agency": "Arizona Biomedical Research Centre",
+    "role": "Co-Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2022-09",
+    "end": "2023-08",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Epilepsy surgery to improve tele-stroke",
+    "agency": "Flinn Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2017-01",
+    "end": "2018-12",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Dementia care to improve thrombectomy",
+    "agency": "Agency for Healthcare Research and Quality",
+    "role": "Co-Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2017-01",
+    "end": "2022-06",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000,
+    "identifier": "K08 HS152320"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea040",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Small group facilitator, Clinical Reasoning course"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp042",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "1995-07",
+    "end": "1996-06",
+    "title": "Compulsory military service (Zivildienst alternative not taken)",
+    "department": "",
+    "institution": "German Armed Forces (Bundeswehr)",
+    "location": "Germany"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Tobias Holm, MD\nAssociate Professor, Tenure Track\nDepartment of Neurology, University of Arizona College of Medicine – Tucson\nholm@example.edu\n\nEDUCATION AND TRAINING\n08.1996 - 05.2000  Bachelor of Science (BS), Mathematics, University of Iowa, Iowa City, Iowa\n08.2000 - 05.2004  Doctor of Medicine (MD), Medicine, Vanderbilt University, Nashville, Tennessee\n07.2004 - 06.2007  Residency, Neurology, University of New Mexico, Albuquerque, New Mexico\n07.2007 - 06.2008  Fellowship, Vascular Neurology, University of Utah, Salt Lake City, Utah\n\nCERTIFICATION AND LICENSURE\nNeurology, American Board of Psychiatry and Neurology, 06.2008\nArizona Medical License, Arizona Medical Board, 07.2018\n\nAPPOINTMENTS\n07.1995 - 06.1996  Compulsory military service (Zivildienst alternative not taken), , German Armed Forces (Bundeswehr)\n08.2008 - 06.2018  Assistant Professor, Department of Neurology, University of Arizona\n09.2018 - present  Associate Professor, Tenure Track, Department of Neurology, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2006  Faculty Mentor Award, University of Arizona\n2012  Teacher of the Year, University of Arizona\n2023  Distinguished Service Award, University of Arizona\n2024  Excellence in Patient Care Award, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Faculty Senate, University of Arizona, 2014-2016\nVice chair, Quality and Safety Committee, American Academy of Neurology, 2015-present\nVice chair, Residency Clinical Competency Committee, Department of Neurology, 2016-2018\nAd hoc reviewer, Neurology, 2017-2019\nMember, Editorial Board, Neurology, 2018-2022\nVice chair, Board of Directors, Pima County Medical Society, 2021-2025\nMember, Curriculum Committee, College of Medicine – Tucson, 2024-2026\n\nPUBLICATIONS\nHolm T, Esposito CM, Mbeki D, Kowalczyk M, Esposito CA, Bello DJ, Esposito AJ, Zielinski TJ. [German] Trends in dementia care and tele-stroke, 2010 to 2020 among Spanish-speaking families. JAMA Neurology. 2005;78(11):180-934. doi:10.0000/neu.1414.3. PMID: 99140003.\nHolm T, Varga SJ, Dube AJ, Eriksen HM. Predictors of migraine after dementia care in a desert climate. Stroke. 2006;278(9):376-926. doi:10.0000/neu.1414.5. PMID: 99140005.\nHolm T, Mbeki EJ, Abernathy A, Mbeki H, Varga SJ. Epilepsy surgery and small vessel disease in a multicenter cohort in a stepped-wedge design. Annals of Neurology. 2007;241(5):662-915. doi:10.0000/neu.1414.4. PMID: 99140004.\nHolm T, Rasmussen KM, Bello DJ, Uribe RA, Zielinski TJ, Castellano AM, Eriksen CA, Brandt H. Epilepsy surgery: a retrospective analysis of migraine in border communities. Epilepsia. 2009;57(2):634-914. doi:10.0000/neu.1414.7. PMID: 99140007.\nHolm T, Dube EM, Tanaka MM, Eriksen CA, Dube AJ, Kowalczyk M, Varga SJ, Fontaine HM, Mbeki H, Brandt H. A randomized trial of aphasia recovery for dementia care with genomic data. Stroke. 2009;175(9):863-910. doi:10.0000/neu.1414.8. PMID: 99140008.\nHolm T, Fontaine EJ, Eriksen HM, Ibarra G. Migraine improves epilepsy surgery: a quality improvement study among night-shift clinicians. Epilepsia. 2012;264(5):135-998. doi:10.0000/neu.1414.2. PMID: 99140002.\nEriksen HM, Holm T, Rasmussen KM, Yilmaz K, Bello DJ, Fontaine L, Brandt H. Trends in tele-stroke and epilepsy surgery, 2010 to 2020 in pregnant patients. Neurology. 2016;235(12):346-942. doi:10.0000/neu.1414.9. PMID: 99140009.\nHolm T, Esposito CA, Mbeki H, Esposito CM, Carvalho MM, Esposito PJ, Fontaine L, Varga SJ, Eriksen HM, Kowalczyk M. Cost of small vessel disease compared with thrombectomy using statewide registry data. Stroke. 2020;307(9):467-945. doi:10.0000/neu.1414.1. PMID: 99140001.\nVarga SJ, Fontaine L, Esposito GM, Mbeki H, Holm T, Fontaine EJ. Epilepsy surgery: a retrospective analysis of dementia care in a national claims database. Annals of Neurology. 2021;81(1):733-967. doi:10.0000/neu.1414.6. PMID: 99140006.\nHolm T, Castellano AA. Migraine. In: Eriksen CA, ed. Textbook of Neurology. Cham: Springer; 2022:41-311.\nHolm T, Fontaine HM, Varga SJ, Rasmussen KM, Xu JA. Trends in aphasia recovery and thrombectomy, 2010 to 2020 with simulation training. Epilepsia. 2026;63(8):384-940. doi:10.0000/neu.1414.0. PMID: 99140000.\n\nPRESENTATIONS\n06.2013  Invited: \"Aphasia recovery and tele-stroke: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\n03.2015  Invited: \"Thrombectomy and migraine: what we have learned\". Grand Rounds, Banner University Medical Center, Tucson, Arizona\n09.2016  Invited: \"Tele-stroke and thrombectomy: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\n01.2019  Invited: \"Small vessel disease and migraine: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\n12.2019  Invited: \"Epilepsy surgery and thrombectomy: what we have learned\". Joint Statistical Meetings, Portland, Oregon\n08.2024  Invited: \"Aphasia recovery and epilepsy surgery: what we have learned\". Visiting lecture, Tulane University, New Orleans, Louisiana\n\nGRANT SUPPORT\n01.2017 - 12.2018 Epilepsy surgery to improve tele-stroke. Flinn Foundation. Role: Principal Investigator, 15% effort. $25,000 total ($16,000 direct).\n01.2017 - 06.2022 K08 HS152320 Dementia care to improve thrombectomy. Agency for Healthcare Research and Quality. Role: Co-Investigator, 20% effort. $420,000 total ($273,000 direct).\n09.2022 - 08.2023 Epilepsy surgery to improve migraine. Arizona Biomedical Research Centre. Role: Co-Investigator, 25% effort. $420,000 total ($273,000 direct).\n\nTEACHING\nSmall group facilitator, Clinical Reasoning course\nFaculty advisor, student interest group\n"
+}

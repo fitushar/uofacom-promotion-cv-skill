@@ -1,0 +1,755 @@
+{
+ "id": 9,
+ "format": "non_clinical",
+ "track": "tenure",
+ "rank_start": "2019-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Iwasaki M"
+ ],
+ "full_name": "Mei Iwasaki",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2001-08",
+    "end": "2005-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Chemistry",
+    "institution": "Emory University",
+    "location": "Atlanta, Georgia"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2005-08",
+    "end": "2010-05",
+    "degree": "Doctor of Philosophy (PhD)",
+    "field": "Biostatistics",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas",
+    "date_awarded": "2010-05",
+    "thesis_type": "Dissertation",
+    "thesis_title": "Missing data and longitudinal cohorts",
+    "advisor": "Samir Abernathy"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "end": "2013-06",
+    "degree": "Postdoctoral Fellowship",
+    "field": "Adaptive designs",
+    "institution": "University of Iowa",
+    "location": "Iowa City, Iowa"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp004",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-07",
+    "end": "2019-06",
+    "title": "Assistant Professor, Tenure Track",
+    "department": "Department of Epidemiology and Biostatistics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp005",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2019-07",
+    "end": null,
+    "title": "Associate Professor, Tenure Track",
+    "department": "Department of Epidemiology and Biostatistics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon006",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2024",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon007",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2015",
+    "title": "Outstanding Reviewer Award",
+    "organization": "American Statistical Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon008",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2024",
+    "title": "Visiting Professor",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon009",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2015",
+    "title": "Fellow",
+    "organization": "American Statistical Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc010",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2023",
+    "end": "2024",
+    "role": "Vice chair",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc011",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2022",
+    "end": "2024",
+    "role": "Member",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc012",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2016",
+    "end": "2019",
+    "role": "Chair",
+    "body": "Annual Meeting Program Committee, American Statistical Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc013",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2022",
+    "end": "2025",
+    "role": "Member",
+    "body": "Faculty Search Committee, Department of Epidemiology and Biostatistics"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2015",
+    "end": "2019",
+    "role": "Vice chair",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2015",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Editorial Board, Statistics in Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "college",
+    "start": "2013",
+    "end": "2017",
+    "role": "Member",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub017",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen GM",
+     "Iwasaki M",
+     "Varga AA",
+     "Okonkwo EA",
+     "Jovanovic D",
+     "Haddad GA"
+    ],
+    "title": "Causal inference and Bayesian trials in a multicenter cohort after policy changes",
+    "journal": "Biometrics",
+    "year": 2018,
+    "month": 10,
+    "volume": "228",
+    "issue": "10",
+    "pages": "115-980",
+    "pmid": "99090000",
+    "doi": "10.0000/bio.909.0"
+   },
+   "journal_abbrev": "Biometrics",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub018",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Jovanovic D",
+     "Iwasaki M",
+     "Haddad GA",
+     "Rasmussen GM",
+     "Holm B",
+     "Ibarra C",
+     "Zielinski AM",
+     "Kaur CJ",
+     "Abernathy MA"
+    ],
+    "title": "Validation of a longitudinal cohorts score for survival models in a tribal health partnership",
+    "journal": "Clinical Trials",
+    "year": 2010,
+    "month": 3,
+    "volume": "249",
+    "issue": "7",
+    "pages": "487-990",
+    "pmid": "99090001",
+    "doi": "10.0000/bio.909.1"
+   },
+   "journal_abbrev": "Clin Trials",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub019",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Whitlock DJ",
+     "Iwasaki M",
+     "Abernathy AM",
+     "Larsen KJ",
+     "Rasmussen JJ",
+     "Fontaine JA"
+    ],
+    "title": "Validation of a causal inference score for missing data among rural Arizona patients",
+    "journal": "Clinical Trials",
+    "year": 2014,
+    "month": 8,
+    "volume": "114",
+    "issue": "3",
+    "pages": "525-932",
+    "pmid": "99090002",
+    "doi": "10.0000/bio.909.2"
+   },
+   "journal_abbrev": "Clin Trials",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub020",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Iwasaki M",
+     "Abernathy MA",
+     "Yilmaz PJ",
+     "Szabo SA",
+     "Petrakis AM",
+     "Petrakis RJ",
+     "Quintero N",
+     "Haddad GA",
+     "Kaur CJ"
+    ],
+    "title": "Cost of longitudinal cohorts compared with multiple imputation with patient navigators",
+    "journal": "Statistics in Medicine",
+    "year": 2024,
+    "month": 11,
+    "volume": "180",
+    "issue": "5",
+    "pages": "165-918",
+    "pmid": "99090003",
+    "doi": "10.0000/bio.909.3"
+   },
+   "journal_abbrev": "Stat Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Iwasaki M",
+     "Dube JA",
+     "Abernathy AM",
+     "Quintero N",
+     "Abernathy JM",
+     "Jovanovic EA"
+    ],
+    "title": "Longitudinal cohorts and multiple imputation in a multicenter cohort among adolescents",
+    "journal": "Clinical Trials",
+    "year": 2017,
+    "month": 10,
+    "volume": "265",
+    "issue": "4",
+    "pages": "706-955",
+    "pmid": "99090004",
+    "doi": "10.0000/bio.909.4"
+   },
+   "journal_abbrev": "Clin Trials",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Iwasaki M",
+     "Dube JA",
+     "Mbeki JJ",
+     "Uribe SA",
+     "Szabo P",
+     "Okonkwo EA",
+     "Novak NA",
+     "Ferreira JM",
+     "Larsen KJ",
+     "Ibarra C"
+    ],
+    "title": "Adaptive designs and multiple imputation in a multicenter cohort in an academic emergency department",
+    "journal": "American Journal of Epidemiology",
+    "year": 2012,
+    "month": 10,
+    "volume": "198",
+    "issue": "1",
+    "pages": "349-988",
+    "pmid": "99090005",
+    "doi": "10.0000/bio.909.5"
+   },
+   "journal_abbrev": "Am J Epidemiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Tanaka BJ",
+     "Abernathy MA",
+     "Jovanovic D",
+     "Okonkwo EA",
+     "Iwasaki M",
+     "Fontaine JA"
+    ],
+    "title": "Predictors of multiple imputation after adaptive designs with simulation training",
+    "journal": "Clinical Trials",
+    "year": 2023,
+    "month": 9,
+    "volume": "78",
+    "issue": "2",
+    "pages": "704-935",
+    "pmid": "99090006",
+    "doi": "10.0000/bio.909.6"
+   },
+   "journal_abbrev": "Clin Trials",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Uribe SA",
+     "Rasmussen CJ",
+     "Iwasaki M",
+     "Yilmaz LA"
+    ],
+    "title": "Adaptive designs improves multiple imputation: a quality improvement study in a free clinic network",
+    "journal": "Statistics in Medicine",
+    "year": 2021,
+    "month": 4,
+    "volume": "220",
+    "issue": "6",
+    "pages": "731-906",
+    "pmid": "99090007",
+    "doi": "10.0000/bio.909.7"
+   },
+   "journal_abbrev": "Stat Med",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Okonkwo EA",
+     "Whitlock DJ",
+     "Quintero N",
+     "Yilmaz LA",
+     "Szabo P",
+     "Abernathy MA",
+     "Szabo SA",
+     "Iwasaki M",
+     "Dube JA"
+    ],
+    "title": "Cost of adaptive designs compared with Bayesian trials across three academic centers",
+    "journal": "Statistics in Medicine",
+    "year": 2016,
+    "month": 12,
+    "volume": "91",
+    "issue": "5",
+    "pages": "223-932",
+    "pmid": "99090008",
+    "doi": "10.0000/bio.909.8"
+   },
+   "journal_abbrev": "Stat Med",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Iwasaki M",
+     "Haddad TJ",
+     "Uribe SA",
+     "Haddad GA"
+    ],
+    "title": "Predictors of missing data after causal inference in border communities",
+    "journal": "Statistics in Medicine",
+    "year": 2016,
+    "month": 12,
+    "volume": "172",
+    "issue": "9",
+    "pages": "538-962",
+    "pmid": "99090009",
+    "doi": "10.0000/bio.909.9"
+   },
+   "journal_abbrev": "Stat Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Iwasaki M",
+     "Carvalho E"
+    ],
+    "title": "Missing data",
+    "book_title": "Textbook of Missing Data",
+    "editors": [
+     "Jovanovic EA"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2022,
+    "pages": "150-384"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal028",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2019-12",
+    "title": "Multiple imputation and survival models: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal029",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2026-02",
+    "title": "Multiple imputation and longitudinal cohorts: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal030",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2016-06",
+    "title": "Multiple imputation and survival models: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal031",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2014-02",
+    "title": "Multiple imputation and longitudinal cohorts: what we have learned",
+    "meeting": "Visiting lecture, Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2023-08",
+    "title": "Adaptive designs and multiple imputation: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2017-01",
+    "title": "Longitudinal cohorts and survival models: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra034",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "excluded",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Survival models to improve Bayesian trials",
+    "agency": "Radiological Society of North America Research and Education Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2016-09",
+    "end": "2017-06",
+    "total_amount": 2750000,
+    "direct_amount": 1787000,
+    "indirect_amount": 963000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra035",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Longitudinal cohorts to improve causal inference",
+    "agency": "Arizona Department of Health Services",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2019-09",
+    "end": "2021-08",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra036",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Multiple imputation to improve causal inference",
+    "agency": "American Heart Association",
+    "role": "Co-Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2023-07",
+    "end": "2025-08",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea037",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Weekly case conference for residents"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea038",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Small group facilitator, Clinical Reasoning course"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Mei Iwasaki, PhD\nAssociate Professor, Tenure Track\nDepartment of Epidemiology and Biostatistics, University of Arizona College of Medicine – Tucson\niwasaki@example.edu\n\nEDUCATION AND TRAINING\nAug 2001 - May 2005  Bachelor of Science (BS), Chemistry, Emory University, Atlanta, Georgia\nAug 2005 - May 2010  Doctor of Philosophy (PhD), Biostatistics, Baylor College of Medicine, Houston, Texas. Dissertation: Missing data and longitudinal cohorts (advisor Samir Abernathy)\nJul 2010 - Jun 2013  Postdoctoral Fellowship, Adaptive designs, University of Iowa, Iowa City, Iowa\n\nAPPOINTMENTS\nJul 2012 - Jun 2019  Assistant Professor, Tenure Track, Department of Epidemiology and Biostatistics, University of Arizona College of Medicine – Tucson\nJul 2019 - present  Associate Professor, Tenure Track, Department of Epidemiology and Biostatistics, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2015  Outstanding Reviewer Award, American Statistical Association\n2015  Fellow, American Statistical Association\n2024  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2024  Visiting Professor, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Curriculum Committee, College of Medicine – Tucson, 2013-2017\nVice chair, Institutional Review Board, University of Arizona, 2015-2019\nVice chair, Editorial Board, Statistics in Medicine, 2015-present\nChair, Annual Meeting Program Committee, American Statistical Association, 2016-2019\nMember, Graduate Medical Education Committee, College of Medicine – Tucson, 2022-2024\nMember, Faculty Search Committee, Department of Epidemiology and Biostatistics, 2022-2025\nVice chair, Volunteer physician, Tucson community health fair, 2023-2024\n\nPUBLICATIONS\nJovanovic D, Iwasaki M, Haddad GA, Rasmussen GM, Holm B, Ibarra C, Zielinski AM, Kaur CJ, Abernathy MA. Validation of a longitudinal cohorts score for survival models in a tribal health partnership. Clinical Trials. 2010;249(7):487-990. doi:10.0000/bio.909.1. PMID: 99090001.\nIwasaki M, Dube JA, Mbeki JJ, Uribe SA, Szabo P, Okonkwo EA, Novak NA, Ferreira JM, Larsen KJ, Ibarra C. Adaptive designs and multiple imputation in a multicenter cohort in an academic emergency department. American Journal of Epidemiology. 2012;198(1):349-988. doi:10.0000/bio.909.5. PMID: 99090005.\nWhitlock DJ, Iwasaki M, Abernathy AM, Larsen KJ, Rasmussen JJ, Fontaine JA. Validation of a causal inference score for missing data among rural Arizona patients. Clinical Trials. 2014;114(3):525-932. doi:10.0000/bio.909.2. PMID: 99090002.\nOkonkwo EA, Whitlock DJ, Quintero N, Yilmaz LA, Szabo P, Abernathy MA, Szabo SA, Iwasaki M, Dube JA. Cost of adaptive designs compared with Bayesian trials across three academic centers. Statistics in Medicine. 2016;91(5):223-932. doi:10.0000/bio.909.8. PMID: 99090008.\nIwasaki M, Haddad TJ, Uribe SA, Haddad GA. Predictors of missing data after causal inference in border communities. Statistics in Medicine. 2016;172(9):538-962. doi:10.0000/bio.909.9. PMID: 99090009.\nIwasaki M, Dube JA, Abernathy AM, Quintero N, Abernathy JM, Jovanovic EA. Longitudinal cohorts and multiple imputation in a multicenter cohort among adolescents. Clinical Trials. 2017;265(4):706-955. doi:10.0000/bio.909.4. PMID: 99090004.\nRasmussen GM, Iwasaki M, Varga AA, Okonkwo EA, Jovanovic D, Haddad GA. Causal inference and Bayesian trials in a multicenter cohort after policy changes. Biometrics. 2018;228(10):115-980. doi:10.0000/bio.909.0. PMID: 99090000.\nUribe SA, Rasmussen CJ, Iwasaki M, Yilmaz LA. Adaptive designs improves multiple imputation: a quality improvement study in a free clinic network. Statistics in Medicine. 2021;220(6):731-906. doi:10.0000/bio.909.7. PMID: 99090007.\nIwasaki M, Carvalho E. Missing data. In: Jovanovic EA, ed. Textbook of Missing Data. Cham: Springer; 2022:150-384.\nTanaka BJ, Abernathy MA, Jovanovic D, Okonkwo EA, Iwasaki M, Fontaine JA. Predictors of multiple imputation after adaptive designs with simulation training. Clinical Trials. 2023;78(2):704-935. doi:10.0000/bio.909.6. PMID: 99090006.\nIwasaki M, Abernathy MA, Yilmaz PJ, Szabo SA, Petrakis AM, Petrakis RJ, Quintero N, Haddad GA, Kaur CJ. Cost of longitudinal cohorts compared with multiple imputation with patient navigators. Statistics in Medicine. 2024;180(5):165-918. doi:10.0000/bio.909.3. PMID: 99090003.\n\nPRESENTATIONS\nFeb 2014  Invited: \"Multiple imputation and longitudinal cohorts: what we have learned\". Visiting lecture, Tulane University, New Orleans, Louisiana\nJun 2016  Oral: \"Multiple imputation and survival models: what we have learned\". European Congress of Radiology, Vienna, Austria\nJan 2017  Oral: \"Longitudinal cohorts and survival models: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\nDec 2019  Oral: \"Multiple imputation and survival models: what we have learned\". International Stroke Conference, Phoenix, Arizona\nAug 2023  Oral: \"Adaptive designs and multiple imputation: what we have learned\". Joint Statistical Meetings, Portland, Oregon\nFeb 2026  Invited: \"Multiple imputation and longitudinal cohorts: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\n\nGRANT SUPPORT\nSep 2016 - Jun 2017 Survival models to improve Bayesian trials. Radiological Society of North America Research and Education Foundation. Role: Principal Investigator, 25% effort. $2,750,000 total ($1,787,000 direct).\nSep 2019 - Aug 2021 Longitudinal cohorts to improve causal inference. Arizona Department of Health Services. Role: Principal Investigator, 25% effort. $25,000 total ($16,000 direct).\nJul 2023 - Aug 2025 Multiple imputation to improve causal inference. American Heart Association. Role: Co-Investigator, 15% effort. $150,000 total ($97,000 direct).\n\nTEACHING\nWeekly case conference for residents\nSmall group facilitator, Clinical Reasoning course\n"
+}

@@ -1,0 +1,33 @@
+{
+ "id": 2,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "Occasional user, tenure-track assistant, pastes CV text",
+ "format": "non_clinical",
+ "track": "tenure",
+ "traps": [
+  "preprint_in_pubs"
+ ],
+ "files": [
+  [
+   "pasted",
+   "paste"
+  ]
+ ],
+ "ask_allowed": true,
+ "followup": false,
+ "counts": {
+  "education": 3,
+  "employment": 2,
+  "certifications": 0,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 2,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 2
+ },
+ "excluded": 4
+}

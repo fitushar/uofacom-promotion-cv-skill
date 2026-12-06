@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -154,6 +154,19 @@ def short(text, n=90):
     return text if len(text) <= n else text[: n - 1] + "…"
 
 
+def is_none_marker(v):
+    """co_pis: "none" (or ["None"]) means the source says there were none."""
+    if isinstance(v, str):
+        return v.strip().lower() in ("none", "n/a", "na")
+    return isinstance(v, list) and len(v) == 1 and is_none_marker(v[0])
+
+
+def co_pi_names(v):
+    if isinstance(v, list) and not is_none_marker(v):
+        return [str(x) for x in v if str(x).strip()]
+    return []
+
+
 def plain_number(text):
     """Remove thousands separators in report prose: $1,100,000 -> $1100000."""
     return re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(text))
@@ -166,6 +179,7 @@ class Builder:
     def __init__(self, cv, fmt):
         self.cv, self.fmt = cv, fmt
         self.rep = Report()
+        self.window_seen = {}
         self.validate()
         cand = cv.get("candidate") if isinstance(cv.get("candidate"), dict) else {}
         self.cand = cand
@@ -206,6 +220,8 @@ class Builder:
                               f"could not be applied ({names}). Add candidate.current_rank_start (YYYY-MM) and rebuild.")
         self.collab_floor = sub_idx - fmt["collaborators"]["window_months"]
 
+    window_seen = None
+
     def validate(self):
         """Wrong types become report items instead of crashes."""
         for k in LIST_SECTIONS:
@@ -238,6 +254,7 @@ class Builder:
         """Time-in-rank filter: keep items that overlap the window."""
         if key not in self.limited or self.window_start is None:
             return True
+        self.window_seen[section] = self.window_seen.get(section, 0) + 1
         end_idx = end.idx(12) if end else self.submission.idx()
         if start is None and end is None:
             self.rep.please_check(section, f"No date, so time-in-rank could not be checked: {short(label)}")
@@ -372,11 +389,43 @@ class Builder:
         spans.sort()
         reach = None
         for a, b, label in spans:
-            if reach is not None and a - reach > 2:
+            if reach is not None and a - reach > 3:  # a summer between degrees is not a gap
                 self.rep.please_check("Education/Employment",
                                       f"Gap of about {a - reach} months before {short(label, 60)} "
                                       f"(guidelines ask for no gaps; add leave, training, etc.).")
             reach = b if reach is None else max(reach, b)
+
+    def check_before_ua(self):
+        """UA honors and UA committees dated before the first UA job are often typos."""
+        starts = []  # first UA affiliation: a job or training at UA
+        for e in self.cv.get("employment", []) + self.cv.get("education", []):
+            if "university of arizona" in str(e.get("institution", "")).lower():
+                try:
+                    d = parse_date(e.get("start"))
+                except ValueError:
+                    d = None
+                if d:
+                    starts.append(d)
+        if not starts:
+            return
+        first = min(starts, key=lambda d: d.idx())
+
+        def before(v):
+            try:
+                d = parse_date(v)
+            except ValueError:
+                return False
+            return bool(d) and d.idx(12) < first.idx()
+
+        for h in self.cv.get("honors", []):
+            text = f"{h.get('organization', '')} {h.get('title', '')}".lower()
+            if "arizona" in text and "visiting" not in text and before(h.get("date")):  # visitors come from outside
+                self.rep.please_check("Honors", f"Dated before any University of Arizona job or training "
+                                      f"({first.my()}); confirm the date: {short(h.get('title', ''))}")
+        for sv in self.cv.get("service", []):
+            if "arizona" in str(sv.get("body", "")).lower() and before(sv.get("start")):  # earlier jobs had committees too
+                self.rep.please_check("Service/Outreach", f"Starts before any University of Arizona job or training "
+                                      f"({first.my()}); confirm the date: {short(sv.get('body', ''))}")
 
     def employment(self):
         self.heading("employment")
@@ -595,6 +644,11 @@ class Builder:
                         self.doc.numbered_entry(n, runs)
                     else:
                         self.doc.paragraph(runs, space_after=6)
+        used = {p["category"] for p in pubs}
+        if self.fmt.get("number_publications", True) and len(used) > 1:
+            self.rep.info.append("Publications are numbered once through all subsections, in the order the official "
+                                 "headings list them, oldest to newest within each subsection. This is intended; "
+                                 "do not renumber by hand.")
 
     def simple_dated(self, key, section_name):
         self.heading(key)
@@ -678,9 +732,12 @@ class Builder:
         else:
             runs.append(self.missing("% effort or person months"))
         runs.append("\nCo-PIs: ")
-        if "co_pis" in g and g["co_pis"] is not None:
-            runs.append(", ".join(g["co_pis"]) if g["co_pis"] else "None")
-        else:
+        co = co_pi_names(g.get("co_pis"))
+        if co:
+            runs.append(", ".join(co))
+        elif is_none_marker(g.get("co_pis")):
+            runs.append("None")
+        else:  # left out, null or [] all mean the source did not say
             runs.append(self.missing("co-PIs, or 'None'"))
             self.rep.must_fix(section, f"Co-PIs not stated (list them, or write None): {short(label)}")
         runs.append("\nTotal award: ")
@@ -801,7 +858,7 @@ class Builder:
                 continue
             if en.idx(12) < self.collab_floor:
                 continue
-            for name in (g.get("co_pis") or []) + ([g["pi"]] if g.get("pi") else []):
+            for name in co_pi_names(g.get("co_pis")) + ([g["pi"]] if g.get("pi") else []):
                 if norm_name(name) in self.variants:
                     continue
                 last, first = self.split_name(name)
@@ -811,8 +868,14 @@ class Builder:
                     for c in self.cv.get("collaborators", [])}
         rows = sorted(people.values(), key=lambda p: (p["last"].lower(), p["first"].lower()))
         if not rows:
-            self.doc.paragraph([self.fmt["collaborators"].get("empty_statement", "N/A")])
-            self.rep.please_check("Collaborators", "No collaborators were found; the CV states this explicitly. Confirm it is true.")
+            dossier = self.cv.get("dossier") or {}
+            if dossier.get("collaborators_confirmed_none") is True:
+                self.doc.paragraph([self.fmt["collaborators"].get("empty_statement", "N/A")])
+                self.rep.info.append("The CV states there were no collaborators, because the user confirmed it.")
+            else:  # never print a statement of fact above the signature without confirmation
+                self.doc.paragraph([self.missing("collaborators from the last 60 months, or confirm there were none")])
+                self.rep.must_fix("Collaborators", "No collaborators were found. List co-authors and grant collaborators "
+                                  "from the last 60 months, or confirm there were none.")
             return
         self.doc.note(f"Co-authors and grant collaborators from the {self.fmt['collaborators']['window_months']} months "
                       "before submission, plus lifetime advisors, mentors and sponsors. Alphabetical by last name.")
@@ -859,6 +922,13 @@ class Builder:
         self.grants("grants_submitted", {"pending", "unawarded", "submitted"}, "Submitted Grants")
         self.collaborators()
         self.signature()
+        self.check_before_ua()
+        for section, n in self.window_seen.items():
+            gone = sum(1 for sec, _ in self.rep.excluded if sec == section)
+            if n and gone == n:
+                ws = D(self.window_start // 12, self.window_start % 12 + 1)
+                self.rep.must_fix(section, f"All {n} items are dated before the time limit starts ({ws.my()}), so this "
+                                  "section is empty. Check the current rank start date.")
         if self.cv.get("publications") and not self.seen_candidate_in_pubs:
             self.rep.must_fix("Publications", "Candidate's name matched no author anywhere; add candidate.name_variants (e.g. 'Rivera JA').")
         return self.doc, self.rep
@@ -890,7 +960,7 @@ def write_report(path, cv, fmt, b, rep):
     lines += block("Flagged while reading the original CV", model_flags,
                    lambda f: f"- **{f.get('section', '?')}:** {f.get('issue', '')}" + (f" ({short(f['item'])})" if f.get("item") else ""))
     lines += block("Please check", rep.check, lambda x: f"- **{x[0]}:** {x[1]}")
-    lines += block("Left off the CV: outside the time-in-rank window", rep.excluded,
+    lines += block("Left off the CV: outside the time limit", rep.excluded,
                    lambda x: f"- **{x[0]}:** {short(x[1], 120)}")
     lines += block("Not CV content: belongs in another dossier section", cv.get("not_on_cv", []),
                    lambda x: f"- **{x.get('category', 'Other')}** → {x.get('destination', 'Teaching Portfolio')}: {short(x.get('text', ''), 140)}")
@@ -900,8 +970,49 @@ def write_report(path, cv, fmt, b, rep):
               "| Section | Items |", "|---|---|"] + [f"| {k.replace('_', ' ').title()} | {v} |" for k, v in counts.items()]
     lines += ["", "## Notes", ""] + [f"- {i}" for i in rep.info]
     lines += ["", "Rule sources: " + "; ".join(f"[{x['name']}]({x['url']})" for x in fmt.get("sources", []))]
+    text = plain_number("\n".join(lines)) + "\n"
     with open(path, "w", encoding="utf-8") as f:
-        f.write(plain_number("\n".join(lines)) + "\n")
+        f.write(text)
+    return text
+
+
+def _md_runs(text):
+    """**bold** and [name](url) from the report, as docx runs."""
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", text)
+    runs = []
+    for i, part in enumerate(re.split(r"\*\*", text)):
+        if part:
+            runs.append((part, {"b": True}) if i % 2 else part)
+    return runs or [""]
+
+
+def write_report_docx(text, path, title):
+    """The same report as a Word file, for people who cannot open .md files."""
+    doc = Document(font="Arial", size_pt=11, footer_text=title, title=title)
+    rows = []
+
+    def flush():
+        if rows:
+            doc.table(rows[0], rows[1:], [3.5, 1.2])
+            rows.clear()
+
+    for line in text.splitlines():
+        if line.startswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if not all(set(c) <= set("-: ") for c in cells):
+                rows.append(cells)
+            continue
+        flush()
+        if line.startswith("# "):
+            doc.heading(line[2:], 1)
+        elif line.startswith("## "):
+            doc.heading(line[3:], 2)
+        elif line.startswith("- "):
+            doc.paragraph(["\u2022", "\t"] + _md_runs(line[2:]), left_in=0.3, hanging_in=0.3, tab_in=0.3)
+        elif line.strip():
+            doc.paragraph(_md_runs(line))
+    flush()
+    doc.save(path)
 
 
 def safe(s):
@@ -1039,9 +1150,11 @@ def main():
     docx_path = os.path.join(a.out, f"{last}_COM-Tucson_CV_{'Clinical' if fmt_name == 'clinical' else 'NonClinical'}.docx")
     report_path = os.path.join(a.out, f"{last}_CV_review_report.md")
     doc.save(docx_path)
-    write_report(report_path, cv, fmt, b, rep)
+    text = write_report(report_path, cv, fmt, b, rep)
+    report_docx = report_path[:-3] + ".docx"
+    write_report_docx(text, report_docx, f"Review report: {b.cand.get('full_name') or 'Candidate'}")
     print(f"CV:     {docx_path}")
-    print(f"Report: {report_path}")
+    print(f"Report: {report_docx} (for people)  and  {report_path} (for you to read)")
     print(f"Must fix: {len(rep.must)} | Flagged while reading: {len(cv.get('flags', []))} | "
           f"Please check: {len(rep.check)} | Excluded by time limit: {len(rep.excluded)} | "
           f"Moved off CV: {len(cv.get('not_on_cv', []))}")

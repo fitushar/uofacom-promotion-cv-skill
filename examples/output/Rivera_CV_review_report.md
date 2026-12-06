@@ -1,7 +1,7 @@
 # Review report: Jordan A. Rivera, MD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Clinical faculty: Clinical Scholar and Clinician Educator series)
-- **Generated:** 2026-12-06 by build_cv.py 1.1.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.2.0 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Associate Professor, Clinical Scholar Track, Department of Medical Imaging since 07/2020
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations include items from 07/2020 onward. Limited to time in current rank (Clinical Dossier Appendix B, for Service/Outreach and Presentations). No fixed number of years.
@@ -48,7 +48,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Collaborators:** 7 people have initials only; add first names: Brooks, Chen, Gomez, Lindqvist, Okafor, Patel, Shah
 - **Collaborators:** 7 people have no institution: Brooks M, Chen L, Gomez T, Lindqvist E, Okafor N, Patel R, Shah K
 
-## Left off the CV: outside the time-in-rank window (2)
+## Left off the CV: outside the time limit (2)
 
 - **Service:** Member, Radiology Residency Selection Committee, University of New Mexico
 - **Presentations:** – Grand Rounds, Department of Neurology, University of New Mexico
@@ -75,6 +75,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 
 ## Notes
 
+- Publications are numbered once through all subsections, in the order the official headings list them, oldest to newest within each subsection. This is intended; do not renumber by hand.
 - Collaborator table: 7 people (5 derived automatically from publications/grants).
 - Signed statement: Copied word for word from the 2020/2021 clinical dossier (Section 4 page). Appendix B of the same document says "tenure and promotion" instead of "promotion and tenure". Check the template your department sends you.
 

@@ -1,0 +1,803 @@
+{
+ "id": 103,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2021-09",
+ "submission": "2027-02",
+ "name_variants": [
+  "Vukovic TJ"
+ ],
+ "full_name": "Tomasz Vukovic",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1998-08",
+    "end": "2002-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Mathematics",
+    "institution": "University of Washington",
+    "location": "Seattle, Washington"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2002-08",
+    "end": "2006-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado",
+    "date_awarded": "2006-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2006-07",
+    "end": "2009-06",
+    "degree": "Residency",
+    "field": "Diagnostic Radiology",
+    "institution": "Oregon Health & Science University",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2009-07",
+    "end": "2010-06",
+    "degree": "Fellowship",
+    "field": "Neuroradiology",
+    "institution": "Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-09",
+    "name": "Diagnostic Radiology",
+    "issuer": "American Board of Radiology",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-08",
+    "end": "2014-06",
+    "title": "Assistant Professor",
+    "department": "Department of Radiology",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "end": "2021-08",
+    "title": "Assistant Professor, Clinical Scholar Track",
+    "department": "Department of Medical Imaging",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2021-09",
+    "end": null,
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Medical Imaging",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2017",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Young Investigator Award",
+    "organization": "American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2008",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2012",
+    "title": "Outstanding Reviewer Award",
+    "organization": "American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2024",
+    "end": "2024",
+    "role": "Ad hoc reviewer",
+    "body": "Radiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2024",
+    "end": "2026",
+    "role": "Vice chair",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2017",
+    "end": null,
+    "role": "Member",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2018",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2025",
+    "end": "2026",
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2021",
+    "end": null,
+    "role": "Member",
+    "body": "Faculty Search Committee, Department of Medical Imaging"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2025",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe TM",
+     "Vukovic TJ",
+     "Esposito RA",
+     "Uribe DJ",
+     "Uribe CM",
+     "Szabo F",
+     "Haddad PM"
+    ],
+    "title": "Trends in head CT and diffusion imaging, 2010 to 2020 in border communities",
+    "journal": "Academic Radiology",
+    "year": 2019,
+    "month": 3,
+    "volume": "85",
+    "issue": "4",
+    "pages": "109-999",
+    "pmid": "99030000",
+    "doi": "10.0000/rad.10403.0"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "accepted",
+    "authors": [
+     "Vukovic TJ",
+     "Uribe CM",
+     "Uribe J",
+     "Haddad RA",
+     "Holm MM",
+     "Gunawardena H",
+     "Uribe DJ",
+     "Esposito RA",
+     "Achebe TM",
+     "Delacroix T"
+    ],
+    "title": "Deep learning triage: a retrospective analysis of spine imaging with simulation training",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2026
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Xu SM",
+     "Whitlock J",
+     "Iwasaki E",
+     "Vukovic TJ",
+     "Delacroix T",
+     "Achebe SA",
+     "Mbeki HJ"
+    ],
+    "title": "Cost of contrast dose compared with MRI in a telehealth program",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2014,
+    "month": 4,
+    "volume": "264",
+    "issue": "12",
+    "pages": "329-967",
+    "pmid": "99030002",
+    "doi": "10.0000/rad.10403.2"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Vukovic TJ",
+     "Haddad N",
+     "Gunawardena S",
+     "Uribe DJ",
+     "Okonkwo HA"
+    ],
+    "title": "Deep learning triage and spine imaging in a multicenter cohort after a health system merger",
+    "journal": "Academic Radiology",
+    "year": 2010,
+    "month": 3,
+    "volume": "97",
+    "issue": "12",
+    "pages": "213-946",
+    "pmid": "99030003",
+    "doi": "10.0000/rad.10403.3"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Vukovic TJ",
+     "Xu SM",
+     "Ferreira P",
+     "Haddad RA",
+     "Uribe H",
+     "Brandt BJ",
+     "Zielinski NJ",
+     "Szabo F"
+    ],
+    "title": "Deep learning triage and CT perfusion in a multicenter cohort in a stepped-wedge design",
+    "journal": "Academic Radiology",
+    "year": 2024,
+    "month": 9,
+    "volume": "272",
+    "issue": "1",
+    "pages": "276-954",
+    "pmid": "99030004",
+    "doi": "10.0000/rad.10403.4"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Vukovic TJ",
+     "Haddad CJ",
+     "Uribe J",
+     "Xu SM",
+     "Achebe PA",
+     "Achebe FJ",
+     "Gunawardena S",
+     "Fontaine A",
+     "Petrakis RM"
+    ],
+    "title": "Trends in stroke and glioma, 2010 to 2020 in a national claims database",
+    "journal": "American Journal of Roentgenology",
+    "year": 2026,
+    "month": 2,
+    "volume": "43",
+    "issue": "7",
+    "pages": "851-966",
+    "pmid": "99030005",
+    "doi": "10.0000/rad.10403.5"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad CJ",
+     "Vukovic TJ",
+     "Whitlock J",
+     "Uribe DJ",
+     "Mbeki HJ"
+    ],
+    "title": "Cost of stroke compared with contrast dose in a prospective validation",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2024,
+    "month": 2,
+    "volume": "107",
+    "issue": "7",
+    "pages": "788-940",
+    "pmid": "99030006",
+    "doi": "10.0000/rad.10403.6"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bello K",
+     "Whitlock EJ",
+     "Vukovic TJ",
+     "Haddad N",
+     "Zielinski NJ",
+     "Okonkwo HA"
+    ],
+    "title": "A randomized trial of CT perfusion for contrast dose during heat waves",
+    "journal": "American Journal of Roentgenology",
+    "year": 2018,
+    "month": 12,
+    "volume": "93",
+    "issue": "10",
+    "pages": "788-933",
+    "pmid": "99030007",
+    "doi": "10.0000/rad.10403.7"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Abernathy HJ",
+     "Uribe DJ",
+     "Delacroix T",
+     "Xu SM",
+     "Zielinski NJ",
+     "Haddad PM",
+     "Vukovic TJ",
+     "Bello K"
+    ],
+    "title": "Trends in deep learning triage and head CT, 2010 to 2020 in a decade-long cohort",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2022,
+    "month": 1,
+    "volume": "197",
+    "issue": "11",
+    "pages": "777-916",
+    "pmid": "99030008",
+    "doi": "10.0000/rad.10403.8"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 6,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Vukovic TJ",
+     "Szabo F",
+     "Fontaine A",
+     "Abernathy JA"
+    ],
+    "title": "Effect of head CT on glioma in adults in a pragmatic cluster trial",
+    "journal": "Radiology",
+    "year": 2012,
+    "month": 7,
+    "volume": "83",
+    "issue": "8",
+    "pages": "188-990",
+    "pmid": "99030009",
+    "doi": "10.0000/rad.10403.9"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Vukovic TJ",
+     "Castellano B"
+    ],
+    "title": "Ct perfusion",
+    "book_title": "Textbook of Diagnostic Radiology",
+    "editors": [
+     "Esposito RA"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2020,
+    "pages": "277-340"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2023-03",
+    "title": "Glioma and deep learning triage: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2024-03",
+    "title": "Spine imaging and diffusion imaging: what we have learned",
+    "meeting": "Research Seminar, University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2019-01",
+    "title": "Mri and diffusion imaging: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2026-03",
+    "title": "Ct perfusion and MRI: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2022-08",
+    "title": "Deep learning triage and spine imaging: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2026-02",
+    "title": "Head ct and CT perfusion: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Glioma to improve contrast dose",
+    "agency": "Arizona Department of Health Services",
+    "role": "Principal Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2023-07",
+    "end": "2024-08",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Ct perfusion to improve diffusion imaging",
+    "agency": "American Heart Association",
+    "role": "Co-Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2018-07",
+    "end": "2019-12",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra040",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Glioma to improve deep learning triage",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2022-07",
+    "end": "2027-06",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000,
+    "identifier": "R21 HS484913"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (stroke), 6 hours per year"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Tomasz J Vukovic, MD\nAssociate Professor, Clinical Scholar Track\nDepartment of Medical Imaging, University of Arizona College of Medicine – Tucson\nvukovic@example.edu\n\nEDUCATION AND TRAINING\nAug 1998 - May 2002  Bachelor of Science (BS), Mathematics, University of Washington, Seattle, Washington\nAug 2002 - May 2006  Doctor of Medicine (MD), Medicine, University of Colorado, Aurora, Colorado\nJul 2006 - Jun 2009  Residency, Diagnostic Radiology, Oregon Health & Science University, Portland, Oregon\nJul 2009 - Jun 2010  Fellowship, Neuroradiology, Tulane University, New Orleans, Louisiana\n\nCERTIFICATION AND LICENSURE\nDiagnostic Radiology, American Board of Radiology, Sep 2010\nArizona Medical License, Arizona Medical Board, Jul 2014\n\nAPPOINTMENTS\nAug 2010 - Jun 2014  Assistant Professor, Department of Radiology, University of New Mexico\nJul 2014 - Aug 2021  Assistant Professor, Clinical Scholar Track, Department of Medical Imaging, University of Arizona College of Medicine – Tucson\nSep 2021 - present  Associate Professor, Clinical Scholar Track, Department of Medical Imaging, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2008  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2012  Outstanding Reviewer Award, American Society of Neuroradiology\n2017  Excellence in Patient Care Award, University of Arizona\n2020  Young Investigator Award, American Society of Neuroradiology\n\nCOMMITTEES AND SERVICE\nMember, Volunteer physician, Tucson community health fair, 2017-present\nVice chair, Graduate Medical Education Committee, College of Medicine – Tucson, 2018-present\nMember, Faculty Search Committee, Department of Medical Imaging, 2021-present\nAd hoc reviewer, Radiology, 2024-2024\nVice chair, Faculty Senate, University of Arizona, 2024-2026\nMember, Annual Meeting Program Committee, American Society of Neuroradiology, 2025-2026\nVice chair, Institutional Review Board, University of Arizona, 2025-present\n\nPUBLICATIONS\nVukovic TJ, Haddad N, Gunawardena S, Uribe DJ, Okonkwo HA. Deep learning triage and spine imaging in a multicenter cohort after a health system merger. Academic Radiology. 2010;97(12):213-946. doi:10.0000/rad.10403.3. PMID: 99030003.\nVukovic TJ, Szabo F, Fontaine A, Abernathy JA. Effect of head CT on glioma in adults in a pragmatic cluster trial. Radiology. 2012;83(8):188-990. doi:10.0000/rad.10403.9. PMID: 99030009.\nXu SM, Whitlock J, Iwasaki E, Vukovic TJ, Delacroix T, Achebe SA, Mbeki HJ. Cost of contrast dose compared with MRI in a telehealth program. American Journal of Neuroradiology. 2014;264(12):329-967. doi:10.0000/rad.10403.2. PMID: 99030002.\nBello K, Whitlock EJ, Vukovic TJ, Haddad N, Zielinski NJ, Okonkwo HA. A randomized trial of CT perfusion for contrast dose during heat waves. American Journal of Roentgenology. 2018;93(10):788-933. doi:10.0000/rad.10403.7. PMID: 99030007.\nAchebe TM, Vukovic TJ, Esposito RA, Uribe DJ, Uribe CM, Szabo F, Haddad PM. Trends in head CT and diffusion imaging, 2010 to 2020 in border communities. Academic Radiology. 2019;85(4):109-999. doi:10.0000/rad.10403.0. PMID: 99030000.\nVukovic TJ, Castellano B. Ct perfusion. In: Esposito RA, ed. Textbook of Diagnostic Radiology. Cham: Springer; 2020:277-340.\nAbernathy HJ, Uribe DJ, Delacroix T, Xu SM, Zielinski NJ, Haddad PM, Vukovic TJ, Bello K. Trends in deep learning triage and head CT, 2010 to 2020 in a decade-long cohort. Journal of the American College of Radiology. 2022;197(11):777-916. doi:10.0000/rad.10403.8. PMID: 99030008.\nVukovic TJ, Xu SM, Ferreira P, Haddad RA, Uribe H, Brandt BJ, Zielinski NJ, Szabo F. Deep learning triage and CT perfusion in a multicenter cohort in a stepped-wedge design. Academic Radiology. 2024;272(1):276-954. doi:10.0000/rad.10403.4. PMID: 99030004.\nHaddad CJ, Vukovic TJ, Whitlock J, Uribe DJ, Mbeki HJ. Cost of stroke compared with contrast dose in a prospective validation. Journal of the American College of Radiology. 2024;107(7):788-940. doi:10.0000/rad.10403.6. PMID: 99030006.\nVukovic TJ, Uribe CM, Uribe J, Haddad RA, Holm MM, Gunawardena H, Uribe DJ, Esposito RA, Achebe TM, Delacroix T. Deep learning triage: a retrospective analysis of spine imaging with simulation training. Journal of the American College of Radiology. Accepted.\nVukovic TJ, Haddad CJ, Uribe J, Xu SM, Achebe PA, Achebe FJ, Gunawardena S, Fontaine A, Petrakis RM. Trends in stroke and glioma, 2010 to 2020 in a national claims database. American Journal of Roentgenology. 2026;43(7):851-966. doi:10.0000/rad.10403.5. PMID: 99030005.\n\nPRESENTATIONS\nJan 2019  Oral: \"Mri and diffusion imaging: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nAug 2022  Oral: \"Deep learning triage and spine imaging: what we have learned\". International Stroke Conference, Phoenix, Arizona\nMar 2023  Invited: \"Glioma and deep learning triage: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nMar 2024  Invited: \"Spine imaging and diffusion imaging: what we have learned\". Research Seminar, University of Colorado, Aurora, Colorado\nFeb 2026  Invited: \"Head ct and CT perfusion: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nMar 2026  Oral: \"Ct perfusion and MRI: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\n\nGRANT SUPPORT\nJul 2018 - Dec 2019 Ct perfusion to improve diffusion imaging. American Heart Association. Role: Co-Investigator, 10% effort. $150,000 total ($97,000 direct).\nJul 2022 - Jun 2027 R21 HS484913 Glioma to improve deep learning triage. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Principal Investigator, 25% effort. $25,000 total ($16,000 direct).\nJul 2023 - Aug 2024 Glioma to improve contrast dose. Arizona Department of Health Services. Role: Principal Investigator, 10% effort. $25,000 total ($16,000 direct).\n\nTEACHING\nFaculty advisor, student interest group\nLecturer, second-year medical student course (stroke), 6 hours per year\n"
+}

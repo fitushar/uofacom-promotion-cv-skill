@@ -1,0 +1,31 @@
+{
+ "id": 11,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "Department chair with a long senior CV who wants everything in",
+ "format": "non_clinical",
+ "track": "tenure",
+ "traps": [],
+ "files": [
+  [
+   "Haddad_CV_full.docx",
+   "docx"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 8,
+  "service": 14,
+  "publications": 71,
+  "presentations": 30,
+  "grants": 10,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 22
+}

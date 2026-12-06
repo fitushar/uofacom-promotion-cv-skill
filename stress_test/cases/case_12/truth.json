@@ -1,0 +1,769 @@
+{
+ "id": 12,
+ "format": "non_clinical",
+ "track": "career",
+ "rank_start": "2022-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Ferreira I"
+ ],
+ "full_name": "Ines Ferreira",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2003-08",
+    "end": "2007-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Chemistry",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2007-08",
+    "end": "2012-05",
+    "degree": "Doctor of Philosophy (PhD)",
+    "field": "T Cell Exhaustion",
+    "institution": "University of Washington",
+    "location": "Seattle, Washington",
+    "date_awarded": "2012-05",
+    "thesis_type": "Dissertation",
+    "thesis_title": "Single-cell profiling and B cell memory",
+    "advisor": "Yusuf Kaur"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-07",
+    "end": "2015-06",
+    "degree": "Postdoctoral Fellowship",
+    "field": "Single-cell profiling",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp004",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2015-08",
+    "end": "2016-06",
+    "title": "Assistant Professor",
+    "department": "Department of Immunobiology",
+    "institution": "Emory University",
+    "location": "Atlanta, Georgia"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp005",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2016-07",
+    "end": "2022-06",
+    "title": "Assistant Professor, Career Track",
+    "department": "Department of Immunobiology",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp006",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2022-07",
+    "end": null,
+    "title": "Research Associate Professor, Career Track",
+    "department": "Department of Immunobiology",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon007",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Outstanding Reviewer Award",
+    "organization": "American Association of Immunologists"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon008",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2015",
+    "title": "Visiting Professor",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon009",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2019",
+    "title": "Fellow",
+    "organization": "American Association of Immunologists"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2022",
+    "title": "Early Career Investigator Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc011",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2018",
+    "end": null,
+    "role": "Member",
+    "body": "Faculty Search Committee, Department of Immunobiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc012",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2023",
+    "end": "2025",
+    "role": "Vice chair",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc013",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2025",
+    "end": null,
+    "role": "Member",
+    "body": "Editorial Board, Journal of Immunology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2023",
+    "end": "2025",
+    "role": "Vice chair",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2024",
+    "end": "2025",
+    "role": "Vice chair",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2020",
+    "end": null,
+    "role": "Member",
+    "body": "Residency Clinical Competency Committee, Department of Immunobiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2019",
+    "end": "2022",
+    "role": "Vice chair",
+    "body": "Quality and Safety Committee, American Association of Immunologists"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub018",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ferreira I",
+     "Tanaka AJ",
+     "Whitlock LA",
+     "Whitlock BM",
+     "Ibarra AM",
+     "Castellano CM"
+    ],
+    "title": "Cost of tumor microenvironment compared with mucosal immunity among Spanish-speaking families",
+    "journal": "Journal of Immunology",
+    "year": 2025,
+    "month": 9,
+    "volume": "182",
+    "issue": "9",
+    "pages": "210-983",
+    "pmid": "99120000",
+    "doi": "10.0000/imm.1212.0"
+   },
+   "journal_abbrev": "J Immunol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub019",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Uribe PM",
+     "Tanaka KJ",
+     "Fontaine LJ",
+     "Ferreira I",
+     "Whitlock LA"
+    ],
+    "title": "IL-21 signaling: a retrospective analysis of tumor microenvironment in an academic emergency department",
+    "journal": "Nature Immunology",
+    "year": 2018,
+    "month": 7,
+    "volume": "89",
+    "issue": "3",
+    "pages": "813-916",
+    "pmid": "99120001",
+    "doi": "10.0000/imm.1212.1"
+   },
+   "journal_abbrev": "Nat Immunol",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub020",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Esposito EA",
+     "Zielinski BM",
+     "Petrakis C",
+     "Castellano CM",
+     "Gunawardena S",
+     "Ferreira I",
+     "Dube AJ",
+     "Uribe PM",
+     "Dube FJ"
+    ],
+    "title": "Validation of a IL-21 signaling score for mucosal immunity in a decade-long cohort",
+    "journal": "Frontiers in Immunology",
+    "year": 2025,
+    "month": 5,
+    "volume": "86",
+    "issue": "11",
+    "pages": "678-951",
+    "pmid": "99120002",
+    "doi": "10.0000/imm.1212.2"
+   },
+   "journal_abbrev": "Front Immunol",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ferreira I",
+     "Petrakis C",
+     "Larsen CJ",
+     "Kowalczyk R",
+     "Whitlock NA"
+    ],
+    "title": "Association of single-cell profiling with germinal centers outcomes in a prospective validation",
+    "journal": "Nature Immunology",
+    "year": 2020,
+    "month": 2,
+    "volume": "174",
+    "issue": "2",
+    "pages": "282-933",
+    "pmid": "99120003",
+    "doi": "10.0000/imm.1212.3"
+   },
+   "journal_abbrev": "Nat Immunol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ferreira I",
+     "Varga C",
+     "Abernathy GA",
+     "Fontaine LJ",
+     "Larsen CJ",
+     "Rasmussen BM",
+     "Xu EM"
+    ],
+    "title": "Validation of a mucosal immunity score for tumor microenvironment among night-shift clinicians",
+    "journal": "Journal of Immunology",
+    "year": 2012,
+    "month": 6,
+    "volume": "320",
+    "issue": "11",
+    "pages": "885-909",
+    "pmid": "99120004",
+    "doi": "10.0000/imm.1212.4"
+   },
+   "journal_abbrev": "J Immunol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ferreira I",
+     "Castellano AA",
+     "Whitlock BM",
+     "Iwasaki D"
+    ],
+    "title": "Cost of T cell exhaustion compared with IL-21 signaling in a quality collaborative",
+    "journal": "Journal of Experimental Medicine",
+    "year": 2020,
+    "month": 8,
+    "volume": "165",
+    "issue": "11",
+    "pages": "315-922",
+    "pmid": "99120005",
+    "doi": "10.0000/imm.1212.5"
+   },
+   "journal_abbrev": "J Exp Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Whitlock LA",
+     "Abernathy GA",
+     "Rasmussen BM",
+     "Ibarra AM",
+     "Jovanovic TA",
+     "Jovanovic J",
+     "Yilmaz NA",
+     "Ferreira I",
+     "Haddad PA"
+    ],
+    "title": "Trends in mucosal immunity and IL-21 signaling, 2010 to 2020 using statewide registry data",
+    "journal": "Frontiers in Immunology",
+    "year": 2017,
+    "month": 5,
+    "volume": "164",
+    "issue": "1",
+    "pages": "106-978",
+    "pmid": "99120006",
+    "doi": "10.0000/imm.1212.6"
+   },
+   "journal_abbrev": "Front Immunol",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Castellano AA",
+     "Ferreira I",
+     "Xu EM",
+     "Tanaka AJ",
+     "Bello HM",
+     "Whitlock LA"
+    ],
+    "title": "Effect of B cell memory on single-cell profiling in adults with wearable sensors",
+    "journal": "Frontiers in Immunology",
+    "year": 2017,
+    "month": 7,
+    "volume": "121",
+    "issue": "10",
+    "pages": "692-991",
+    "pmid": "99120007",
+    "doi": "10.0000/imm.1212.7"
+   },
+   "journal_abbrev": "Front Immunol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ferreira I",
+     "Whitlock NA",
+     "Jovanovic TA",
+     "Fontaine LJ",
+     "Uribe PM",
+     "Haddad PA",
+     "Dube FJ",
+     "Varga PM"
+    ],
+    "title": "Validation of a single-cell profiling score for germinal centers with machine learning",
+    "journal": "Journal of Immunology",
+    "year": 2021,
+    "month": 1,
+    "volume": "309",
+    "issue": "9",
+    "pages": "809-952",
+    "pmid": "99120008",
+    "doi": "10.0000/imm.1212.8"
+   },
+   "journal_abbrev": "J Immunol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Tanaka KJ",
+     "Ferreira I",
+     "Whitlock LA",
+     "Varga AJ",
+     "Castellano AA",
+     "Delacroix AA",
+     "Esposito EA"
+    ],
+    "title": "Association of single-cell profiling with B cell memory outcomes at community hospitals",
+    "journal": "Nature Immunology",
+    "year": 2023,
+    "month": 5,
+    "volume": "215",
+    "issue": "10",
+    "pages": "625-952",
+    "pmid": "99120009",
+    "doi": "10.0000/imm.1212.9"
+   },
+   "journal_abbrev": "Nat Immunol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Ferreira I",
+     "Varga C"
+    ],
+    "title": "T cell exhaustion",
+    "book_title": "Textbook of T Cell Exhaustion",
+    "editors": [
+     "Tanaka AJ"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2025,
+    "pages": "235-336"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal029",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2022-01",
+    "title": "Single-cell profiling and IL-21 signaling: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal030",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2026-01",
+    "title": "T cell exhaustion and germinal centers: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal031",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2022-06",
+    "title": "Germinal centers and tumor microenvironment: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2021-01",
+    "title": "B cell memory and T cell exhaustion: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2021-11",
+    "title": "Tumor microenvironment and germinal centers: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2024-05",
+    "title": "Tumor microenvironment and single-cell profiling: what we have learned",
+    "meeting": "Pediatric Academic Societies Meeting",
+    "location": "Toronto, Canada"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra035",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "excluded",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Tumor microenvironment to improve germinal centers",
+    "agency": "Agency for Healthcare Research and Quality",
+    "role": "Co-Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2018-01",
+    "end": "2019-06",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000,
+    "identifier": "K08 CA144844"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra036",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "T cell exhaustion to improve tumor microenvironment",
+    "agency": "Medtronic",
+    "role": "Co-Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2024-07",
+    "end": "2025-12",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra037",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Il-21 signaling to improve mucosal immunity",
+    "agency": "National Institutes of Health / National Cancer Institute",
+    "role": "Co-Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2023-07",
+    "end": "2028-12",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000,
+    "identifier": "R01 HS144846"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea038",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (T cell exhaustion), 6 hours per year"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea039",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Ines Ferreira, PhD\nResearch Associate Professor, Career Track\nDepartment of Immunobiology, University of Arizona College of Medicine – Tucson\nferreira@example.edu\n\nEDUCATION AND TRAINING\nAug 2003 - May 2007  Bachelor of Science (BS), Chemistry, University of Colorado, Aurora, Colorado\nAug 2007 - May 2012  Doctor of Philosophy (PhD), T Cell Exhaustion, University of Washington, Seattle, Washington. Dissertation: Single-cell profiling and B cell memory (advisor Yusuf Kaur)\nJul 2012 - Jun 2015  Postdoctoral Fellowship, Single-cell profiling, Baylor College of Medicine, Houston, Texas\n\nAPPOINTMENTS\nAug 2015 - Jun 2016  Assistant Professor, Department of Immunobiology, Emory University\nJul 2016 - Jun 2022  Assistant Professor, Career Track, Department of Immunobiology, University of Arizona College of Medicine – Tucson\nJul 2022 - present  Research Associate Professor, Career Track, Department of Immunobiology, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2015  Visiting Professor, University of Arizona\n2019  Fellow, American Association of Immunologists\n2020  Outstanding Reviewer Award, American Association of Immunologists\n2022  Early Career Investigator Award, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Faculty Search Committee, Department of Immunobiology, 2018-present\nVice chair, Quality and Safety Committee, American Association of Immunologists, 2019-2022\nMember, Residency Clinical Competency Committee, Department of Immunobiology, 2020-present\nVice chair, Institutional Review Board, University of Arizona, 2023-2025\nVice chair, Curriculum Committee, College of Medicine – Tucson, 2023-2025\nVice chair, Board of Directors, Pima County Medical Society, 2024-2025\nMember, Editorial Board, Journal of Immunology, 2025-present\n\nPUBLICATIONS\nFerreira I, Varga C, Abernathy GA, Fontaine LJ, Larsen CJ, Rasmussen BM, Xu EM. Validation of a mucosal immunity score for tumor microenvironment among night-shift clinicians. Journal of Immunology. 2012;320(11):885-909. doi:10.0000/imm.1212.4. PMID: 99120004.\nWhitlock LA, Abernathy GA, Rasmussen BM, Ibarra AM, Jovanovic TA, Jovanovic J, Yilmaz NA, Ferreira I, Haddad PA. Trends in mucosal immunity and IL-21 signaling, 2010 to 2020 using statewide registry data. Frontiers in Immunology. 2017;164(1):106-978. doi:10.0000/imm.1212.6. PMID: 99120006.\nCastellano AA, Ferreira I, Xu EM, Tanaka AJ, Bello HM, Whitlock LA. Effect of B cell memory on single-cell profiling in adults with wearable sensors. Frontiers in Immunology. 2017;121(10):692-991. doi:10.0000/imm.1212.7. PMID: 99120007.\nUribe PM, Tanaka KJ, Fontaine LJ, Ferreira I, Whitlock LA. IL-21 signaling: a retrospective analysis of tumor microenvironment in an academic emergency department. Nature Immunology. 2018;89(3):813-916. doi:10.0000/imm.1212.1. PMID: 99120001.\nFerreira I, Petrakis C, Larsen CJ, Kowalczyk R, Whitlock NA. Association of single-cell profiling with germinal centers outcomes in a prospective validation. Nature Immunology. 2020;174(2):282-933. doi:10.0000/imm.1212.3. PMID: 99120003.\nFerreira I, Castellano AA, Whitlock BM, Iwasaki D. Cost of T cell exhaustion compared with IL-21 signaling in a quality collaborative. Journal of Experimental Medicine. 2020;165(11):315-922. doi:10.0000/imm.1212.5. PMID: 99120005.\nFerreira I, Whitlock NA, Jovanovic TA, Fontaine LJ, Uribe PM, Haddad PA, Dube FJ, Varga PM. Validation of a single-cell profiling score for germinal centers with machine learning. Journal of Immunology. 2021;309(9):809-952. doi:10.0000/imm.1212.8. PMID: 99120008.\nTanaka KJ, Ferreira I, Whitlock LA, Varga AJ, Castellano AA, Delacroix AA, Esposito EA. Association of single-cell profiling with B cell memory outcomes at community hospitals. Nature Immunology. 2023;215(10):625-952. doi:10.0000/imm.1212.9. PMID: 99120009.\nFerreira I, Tanaka AJ, Whitlock LA, Whitlock BM, Ibarra AM, Castellano CM. Cost of tumor microenvironment compared with mucosal immunity among Spanish-speaking families. Journal of Immunology. 2025;182(9):210-983. doi:10.0000/imm.1212.0. PMID: 99120000.\nEsposito EA, Zielinski BM, Petrakis C, Castellano CM, Gunawardena S, Ferreira I, Dube AJ, Uribe PM, Dube FJ. Validation of a IL-21 signaling score for mucosal immunity in a decade-long cohort. Frontiers in Immunology. 2025;86(11):678-951. doi:10.0000/imm.1212.2. PMID: 99120002.\nFerreira I, Varga C. T cell exhaustion. In: Tanaka AJ, ed. Textbook of T Cell Exhaustion. Cham: Springer; 2025:235-336.\n\nPRESENTATIONS\nJan 2021  Invited: \"B cell memory and T cell exhaustion: what we have learned\". International Stroke Conference, Phoenix, Arizona\nNov 2021  Invited: \"Tumor microenvironment and germinal centers: what we have learned\". Grand Rounds, Banner University Medical Center, Tucson, Arizona\nJan 2022  Oral: \"Single-cell profiling and IL-21 signaling: what we have learned\". International Stroke Conference, Phoenix, Arizona\nJun 2022  Oral: \"Germinal centers and tumor microenvironment: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nMay 2024  Invited: \"Tumor microenvironment and single-cell profiling: what we have learned\". Pediatric Academic Societies Meeting, Toronto, Canada\nJan 2026  Oral: \"T cell exhaustion and germinal centers: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\n\nGRANT SUPPORT\nJan 2018 - Jun 2019 K08 CA144844 Tumor microenvironment to improve germinal centers. Agency for Healthcare Research and Quality. Role: Co-Investigator, 10% effort. $1,250,000 total ($812,000 direct).\nJul 2023 - Dec 2028 R01 HS144846 Il-21 signaling to improve mucosal immunity. National Institutes of Health / National Cancer Institute. Role: Co-Investigator, 10% effort. $1,250,000 total ($812,000 direct).\nJul 2024 - Dec 2025 T cell exhaustion to improve tumor microenvironment. Medtronic. Role: Co-Investigator, 5% effort. $150,000 total ($97,000 direct).\n\nTEACHING\nLecturer, second-year medical student course (T cell exhaustion), 6 hours per year\nCourse director, resident noon conference series\n"
+}

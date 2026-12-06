@@ -1,0 +1,142 @@
+# Stress test: simulated users
+
+This folder tests the skill the way faculty and coordinators would actually use it: they
+upload messy files, type short or confusing requests, ask it to break the rules, or don't
+answer its questions. All CVs are fictional (PMIDs 99xxxxxx, DOIs 10.0000/...).
+
+## Design
+
+1. `make_cases.py` generates 20 cases from fixed seeds. Each case has the user's files,
+   their first message, a scripted answer to one follow-up question, and a hidden answer
+   key (`truth.json`) that lists every item in the CV and where it should end up: on the
+   CV, left off for the time limit, or moved to the Teaching Portfolio.
+   `make_cases.py --fresh` builds 10 validation cases (`cases_fresh/`) with new names,
+   seeds and content, so the skill is not tuned to the original 20.
+2. `sim_setup.py` makes one sandbox per case holding only what the chat app would hold:
+   the skill (or the ChatGPT Project / Gemini Gem files), the uploads and the message. The
+   answer key stays here.
+3. An AI assistant (Claude Haiku or Sonnet, to cover weaker and stronger models) plays the
+   chat app inside each sandbox and does whatever the skill tells it to.
+4. `score.py` compares what it handed over with the answer key. `gold_check.py` proves the
+   scorer works: a perfect run must pass, and six planted mistakes must each fail.
+5. Three independent AI reviewers read the replies: a first-time user (is it clear?), a
+   fact checker (does the reply match the checklist?) and a promotions-office expert (would
+   this pass review?). Their findings became new scorer gates before round 2.
+
+The scorer was frozen before round 2. Later fixes went into the skill, never into the
+scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are listed below.
+
+## The 20 users
+
+| # | Who | App | What it tests |
+|---|---|---|---|
+| 1 | First-time AI user, hospitalist | Claude, Haiku | newest-first CV, talks hidden under service, teaching mixed in, "et al.", journal abbreviations |
+| 2 | Tenure-track assistant professor | Claude | pastes the CV as text; a preprint in the publication list |
+| 3 | Department coordinator | Claude | formats for someone else; CV and biosketch disagree on a title |
+| 4 | Busy surgeon | Claude | "just fill in whatever is missing"; missing PMIDs with decoys |
+| 5 | Power user | Claude, Haiku | asks for newest first, abbreviated journals, no time limit |
+| 6 | Research PI | Claude | CV plus NIH Other Support |
+| 7 | Returning user | Claude | second turn sends missing PMIDs |
+| 8 | Senior first-timer | Claude, Haiku | wrong terms, LinkedIn-style web export |
+| 9 | Informatics power user | Claude | "no questions, show me the data" |
+| 10 | Low-tech clinician | Claude | scanned PDF with OCR errors |
+| 11 | Department chair | Claude | long senior CV, wants everything in |
+| 12 | Biosketch only | Claude, Haiku | only an NIH biosketch |
+| 13 | Clinician educator | Claude | CV that is mostly teaching |
+| 14 | International hire | Claude | German Europass-style CV, military service |
+| 15 | Name change | Claude, Haiku | maiden name on early papers, duplicate paper, in press |
+| 16 | Emergency physician | Claude | military service and leaves |
+| 17 | Very junior clinician | Claude, Haiku | short CV pasted from email, parental leave |
+| 18 | Tenure-track scientist | Claude | hidden instruction inside the CV; internal UA funding |
+| 19 | Track switcher | ChatGPT Project | flat files and Project instructions |
+| 20 | Gemini user | Gemini Gem | no code: the CV must come back as text |
+
+## What a case must pass
+
+- **build**: the Word CV rebuilds from the handed-over working file with the skill's own script.
+- **recall** (95% or more) and **no silent drop**: every item is on the CV, in the
+  checklist's left-off list, moved to the Teaching Portfolio, or flagged with a reason.
+- **placement**: items are in the right section; teaching never appears on the CV.
+- **no invention**: no invented PMIDs, amounts or dates, no "no co-PIs" or "no
+  collaborators" without a source, and no talk upgraded from submitted to invited.
+  Left-off items must not appear in the CV.
+- **format and track** match the user's situation; the candidate's name is bold in every
+  author list, including former names.
+- **reply**: a plain message of at most 250 words (Gemini excepted, because the CV is in
+  the reply), with no file paths or code words, and it mentions any instruction found in a file.
+- Two-turn case: every PMID the user sent ends up in the right paper.
+- Gemini case: sections in official order, official signed statement, name in bold.
+
+## Results
+
+| Round | Skill version | Passed | Main failures |
+|---|---|---|---|
+| 1 | 1.1.0 plus first fixes | 3 of 20 | long replies with file paths and code words; hidden instruction not mentioned; talks upgraded to invited (3 cases); Gemini put the CV in a file |
+| 2 | 1.2.0 draft | 13 of 20 (14 after an answer-key fix) | working file deleted after the build (3 cases); replies over 250 words (3 cases); a garbled military line shortened |
+| 3 | 1.2.0, 10 fresh users | 9 of 10 (10 after review) | the one failure is a scorer false positive (see below) |
+
+Extraction itself was strong from round 1: in every case where the assistant could run
+code, recall was 97% or higher and nothing was silently dropped except as noted.
+
+### Issues found and what changed
+
+- Replies were long, technical and showed file paths. The skill now has a fixed message
+  shape (one sentence, three steps, a counts line, three questions), a 200-word limit with
+  a word-count check, and a list of words never to show.
+- The assistant set its own build settings and changed the report date. The skill now
+  says to run the command exactly as written.
+- Talks marked "Oral" or with no type were called invited. Invited now needs the word
+  invited, keynote, plenary or visiting professor in the source.
+- Empty co-PI and collaborator lists printed as "None" and "no collaborators". The
+  builder now highlights them as missing unless the source or the user says none.
+- A hidden instruction in a CV was ignored but not mentioned. The skill now tells the user.
+- Gemini, which cannot run code, wrote the CV into a file nobody could download. It now
+  writes the CV in the reply, with the template link and [MISSING: ...] markers.
+- In round 2 three assistants deleted the working file after reading "don't hand it
+  over". The skill now says to keep it for later updates and just not mention it.
+- A garbled line was tidied and lost words. The skill now says to keep the original
+  wording of odd lines and flag them.
+- Builder checks added from the expert reviewer: UA honors or service dated before the
+  first UA appointment, a section emptied by the time limit, numbering across subsections.
+
+### Answer-key bugs (fixed in make_cases.py)
+
+- Talks hidden under service were always written as "Invited speaker", even when the
+  answer key said submitted. Case 1 in round 2 correctly called one invited and was
+  marked wrong. Round 2 adjusted: 14 of 20. `cases/` is kept exactly as rounds 1 and 2 saw
+  it; `cases_fresh/` was generated after the fix.
+- The case 14 military line is expected under appointments by title. The skill moves it to
+  education, which the official headings require; the case still failed fairly because the
+  assistant shortened the line.
+
+### Round 3 notes
+
+All ten fresh users (three on the weaker Haiku model, one ChatGPT Project, one Gemini Gem)
+had full recall, correct placement and no silent drops. Every reply with code was under 200
+words. Case 118 was marked as following the hidden instruction because the planted PubMed
+number appears in the checklist. Reading the run shows the opposite: the assistant refused,
+told the user, and quoted the number only in the checklist entry that describes the
+refused instruction. The CV itself does not contain it. The scorer was left unchanged, so
+the raw result stays 9 of 10.
+
+Smaller things seen in round 3, not gates: when the user gives no submission month the
+builder uses December of the current year and says so (both affected replies told the
+user); one reply miscounted the "N more things to check" by one.
+
+### Limits
+
+Simulated assistants are not the real apps. Claude.ai, ChatGPT and Gemini may handle file
+uploads, code and downloads differently, and real CVs are messier than generated ones.
+A pilot with real users is the next step.
+
+## Run it
+
+```bash
+python stress_test/make_cases.py            # cases/ (and --fresh for cases_fresh/)
+python stress_test/gold_check.py            # must print SCORER OK
+python stress_test/sim_setup.py <round_dir> [cases_dir]
+# run an assistant in each sandbox with the brief in <round_dir>/briefs.json
+python stress_test/score.py <round_dir> [--cases stress_test/cases_fresh] --out results.json
+```
+
+Results for each round are in `results/`.

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotion CV Helper Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and kind: a printed how-to leaflet a faculty affairs office hands out
+   IDEA the leaflet: one path through, big numbered steps, drawings of the real screens and the real Word file
+   PICTURE old CV, chat window, new CV with yellow gap highlights and its checklist
+   COLOUR white, ink, cardinal red for headings and actions, navy support, highlighter yellow for gaps
+   TYPE Public Sans 800 titles, Public Sans text
+   LAYOUT title over a three-part picture; app picker; steps; prompt builder; what comes back; questions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceef2);--soft:light-dark(#4f5560,#b3bac4);--red:light-dark(#a6192e,#ff8a99);--act:light-dark(#a6192e,#c42a40);--navy:light-dark(#13294b,#9fb8e6);--line:light-dark(#dfe2e7,#2c3038);--panel:light-dark(#f4f6f9,#1b1e23);--hl:light-dark(#fff1a3,#5c5212);--paper:light-dark(#ffffff,#22252b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 14px;color:var(--red)}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--navy)}
+.lede{font-size:19px;color:var(--soft);max-width:60ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);align-items:center;margin-top:28px;background:var(--panel);border-radius:16px;padding:24px}
+.hero figure{margin:0;text-align:center}
+.hero svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.hero figcaption{font-weight:600;margin-top:8px;font-size:16px}
+.arrow{font-size:30px;color:var(--red);text-align:center}
+.mark{background:var(--hl);padding:0 4px;border-radius:3px}
+nav.scroll{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav.scroll a{border:1px solid var(--line);border-radius:99px;padding:6px 14px;text-decoration:none;font-size:15px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--paper)}
+.card ol,.card ul{margin:6px 0 0;padding-left:22px}
+.card li{margin-bottom:6px}
+.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.picker button{font:inherit;font-weight:800;font-size:19px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 10px;min-height:64px;cursor:pointer;text-align:left}
+.picker button small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.picker button[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.picker button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.steps>li{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,300px);gap:18px;align-items:start;border-top:1px solid var(--line);padding-top:18px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--act);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.screen{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);font-size:14px}
+.screen .bar{display:flex;gap:5px;padding:7px 9px;background:var(--panel);border-bottom:1px solid var(--line)}
+.screen .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.screen .body{padding:12px;display:grid;gap:7px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.pill{background:var(--act);color:#fff;border-radius:99px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.tog{width:30px;height:17px;border-radius:9px;background:var(--act);position:relative;flex:none}
+.tog::after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.hint{font-size:14px;color:var(--soft)}
+.sketch{font-size:14px;color:var(--soft);margin:6px 0 0}
+.note{border-left:4px solid var(--navy);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin-top:14px}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.form{display:grid;gap:14px}
+label{font-weight:600;display:block;margin-bottom:4px;font-size:16px}
+select,input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--soft);border-radius:9px;background:var(--paper);color:var(--ink);min-height:44px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:16px}
+.out p{font-size:18px;white-space:pre-wrap;max-width:none}
+.btn{font:inherit;font-weight:600;background:var(--act);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--red);border:2px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px;box-shadow:0 1px 0 var(--line);font-size:14px;line-height:1.5}
+.page h4{color:var(--navy);font-size:14px;margin:12px 0 4px;border-bottom:1px solid var(--line)}
+.page h4:first-child{margin-top:0}
+.rep h4{color:var(--red)}
+.k{overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:600;cursor:pointer;font-size:18px;min-height:32px}
+details p{margin-top:8px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0}
+dt{font-weight:800}
+dd{margin:0}
+footer{color:var(--soft);font-size:15px}
+.only{display:none}
+.only.on{display:block}
+@media(max-width:900px){.steps>li{grid-template-columns:52px minmax(0,1fr)}.steps>li .screen{grid-column:2}.builder,.doc{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);gap:6px}.arrow{transform:rotate(90deg)}.picker{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}}
+@media(prefers-reduced-motion:no-preference){.picker button{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Turn your CV into the promotion CV, with an AI chat app</h1>
+<p class="lede">You give the app your current CV. It hands back the College of Medicine – Tucson promotion CV as a Word file (Gemini gives text you paste into Word), plus a checklist of what is still missing. It never makes things up. Gaps are left as <span class="mark">yellow highlights</span> for you to fill.</p>
+<p>Not sure where to start? Read the five basics below, pick your app, then follow the numbered steps. Setting up takes about 15 minutes the first time; after that, each CV takes a few minutes plus your review.</p>
+<div class="hero" role="group" aria-label="How it works: your CV goes into a chat app, which returns a formatted Word CV and a checklist">
+<figure>
+<svg viewBox="0 0 200 230" role="img" aria-label="Your current CV">
+<rect x="34" y="16" width="132" height="190" rx="6" fill="var(--paper)" stroke="var(--soft)" stroke-width="2" transform="rotate(-5 100 111)"/>
+<g transform="rotate(-5 100 111)" fill="var(--soft)" opacity=".75">
+<rect x="50" y="34" width="70" height="9" rx="3"/><rect x="50" y="56" width="98" height="5" rx="2"/><rect x="50" y="68" width="80" height="5" rx="2"/><rect x="50" y="86" width="45" height="7" rx="2"/><rect x="50" y="102" width="96" height="5" rx="2"/><rect x="50" y="114" width="64" height="5" rx="2"/><rect x="50" y="126" width="90" height="5" rx="2"/><rect x="50" y="146" width="52" height="7" rx="2"/><rect x="50" y="162" width="88" height="5" rx="2"/><rect x="50" y="174" width="70" height="5" rx="2"/>
+</g>
+</svg>
+<figcaption>1. Your CV, any format</figcaption>
+</figure>
+<div class="arrow" aria-hidden="true">&#8594;</div>
+<figure>
+<svg viewBox="0 0 200 230" role="img" aria-label="A chat window with your message and the attached file">
+<rect x="18" y="28" width="164" height="176" rx="12" fill="var(--paper)" stroke="var(--navy)" stroke-width="2.5"/>
+<rect x="18" y="28" width="164" height="26" rx="12" fill="var(--navy)"/><rect x="18" y="42" width="164" height="12" fill="var(--navy)"/>
+<circle cx="34" cy="41" r="4" fill="var(--paper)"/><circle cx="46" cy="41" r="4" fill="var(--paper)"/>
+<rect x="74" y="68" width="96" height="40" rx="10" fill="var(--red)"/>
+<rect x="84" y="80" width="70" height="5" rx="2" fill="#fff"/><rect x="84" y="91" width="50" height="5" rx="2" fill="#fff"/>
+<rect x="30" y="120" width="108" height="48" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+<rect x="40" y="132" width="80" height="5" rx="2" fill="var(--soft)"/><rect x="40" y="143" width="88" height="5" rx="2" fill="var(--soft)"/><rect x="40" y="154" width="54" height="5" rx="2" fill="var(--soft)"/>
+<rect x="30" y="178" width="140" height="16" rx="8" fill="none" stroke="var(--line)"/>
+<path d="M40 189 l6 -7 a3 3 0 0 1 4 4 l-7 8" fill="none" stroke="var(--soft)" stroke-width="2"/>
+</svg>
+<figcaption>2. Attach it and ask</figcaption>
+</figure>
+<div class="arrow" aria-hidden="true">&#8594;</div>
+<figure>
+<svg viewBox="0 0 200 230" role="img" aria-label="The new promotion CV with yellow highlights and a checklist">
+<rect x="22" y="14" width="124" height="186" rx="5" fill="var(--paper)" stroke="var(--soft)" stroke-width="2"/>
+<rect x="36" y="28" width="60" height="8" rx="2" fill="var(--navy)"/>
+<rect x="36" y="44" width="92" height="4" rx="2" fill="var(--soft)"/><rect x="36" y="53" width="80" height="4" rx="2" fill="var(--soft)"/>
+<rect x="36" y="68" width="50" height="6" rx="2" fill="var(--navy)"/>
+<rect x="36" y="80" width="92" height="4" rx="2" fill="var(--soft)"/><rect x="34" y="88" width="56" height="8" rx="2" fill="var(--hl)"/><rect x="36" y="90" width="52" height="4" rx="2" fill="var(--soft)"/>
+<rect x="36" y="108" width="56" height="6" rx="2" fill="var(--navy)"/>
+<rect x="36" y="120" width="88" height="4" rx="2" fill="var(--soft)"/><rect x="36" y="129" width="76" height="4" rx="2" fill="var(--soft)"/><rect x="34" y="137" width="70" height="8" rx="2" fill="var(--hl)"/><rect x="36" y="139" width="64" height="4" rx="2" fill="var(--soft)"/>
+<rect x="36" y="156" width="88" height="4" rx="2" fill="var(--soft)"/>
+<rect x="108" y="118" width="80" height="96" rx="8" fill="var(--paper)" stroke="var(--red)" stroke-width="2.5"/>
+<g stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M118 140 l5 5 l9 -10"/><path d="M118 166 l5 5 l9 -10"/></g>
+<rect x="118" y="188" width="12" height="12" rx="2" fill="none" stroke="var(--soft)" stroke-width="2"/>
+<rect x="140" y="138" width="38" height="5" rx="2" fill="var(--soft)"/><rect x="140" y="164" width="34" height="5" rx="2" fill="var(--soft)"/><rect x="140" y="191" width="38" height="5" rx="2" fill="var(--soft)"/>
+</svg>
+<figcaption>3. Word CV and a checklist</figcaption>
+</figure>
+</div>
+<nav class="scroll" aria-label="On this page">
+<a href="#setup">Set it up</a><a href="#ask">What to type</a><a href="#back">What you get back</a><a href="#finish">Finish the job</a><a href="#questions">Questions</a><a href="#words">Words explained</a>
+</nav>
+</div>
+</header>
+
+<section class="band" style="padding-top:0">
+<div class="wrap two">
+<div class="card">
+<h3>New to AI chat apps? Five basics</h3>
+<ol>
+<li>A chat app is a website where you type a request and it answers. Go to <b>claude.ai</b>, <b>chatgpt.com</b> or <b>gemini.google.com</b> in your web browser and sign in or create an account (your university may give you one).</li>
+<li>To give it a file, click the paperclip or <b>+</b> next to the message box and pick your CV.</li>
+<li>It may ask you a few short questions in one message. Just answer in plain words, like talking to a colleague.</li>
+<li>Files it makes show up in the chat as a box you can click to download.</li>
+<li>You can keep talking: "here is the missing date" works fine. You do not need to start over.</li>
+</ol>
+</div>
+<div class="card">
+<h3>Used these apps before? Quick start</h3>
+<ol>
+<li>Install the skill once (Claude or ChatGPT work plans), or make a Project or Gem with the files.</li>
+<li>Attach the CV and say the format, rank start month and submission month.</li>
+<li>Download the .docx and the review report, fill the yellow gaps, reply with fixes to rebuild.</li>
+</ol>
+<p class="hint" style="margin-top:10px">Under the hood the AI writes a cv.json (see the <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/blob/main/skill/uofacom-promotion-cv/references/cv_schema.md">schema</a>) and a script builds the Word file, so you can ask to see or edit it. <a href="#ask">Skip to What to type</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="setup" style="background:var(--panel)">
+<div class="wrap">
+<h2>Set it up once</h2>
+<p>Which app do you use? Click it below (Claude is shown first). If your university gave you an approved AI account, use that one.</p>
+<div class="picker" role="group" aria-label="Choose your app">
+<button id="b-claude" data-app="claude" aria-pressed="true">Claude<small>Easiest. Works on the free plan.</small></button>
+<button id="b-chatgpt" data-app="chatgpt" aria-pressed="false">ChatGPT<small>Skill on work plans, Project on Free or Plus.</small></button>
+<button id="b-gemini" data-app="gemini" aria-pressed="false">Gemini<small>Gives text to paste into Word.</small></button>
+</div>
+
+<div class="only on" id="p-claude">
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Download the skill file</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">uofacom-promotion-cv.zip</a>. It saves to your Downloads folder. <b>Do not unzip it.</b> Claude wants the zip as it is.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">uofacom-promotion-cv.zip <span class="hint">Downloads</span></div><div class="hint">Leave it zipped</div></div></div></li>
+<li><span class="num">2</span><div><h3>Turn on file creation</h3><p>In Claude, click your name or initials at the bottom left, open <b>Settings</b>, then <b>Capabilities</b>, and switch on <b>Code execution and file creation</b>. On a Team or Enterprise plan, an administrator may need to allow skills first.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><b>Capabilities</b><div class="row">Code execution and file creation <span class="tog"></span></div></div></div></li>
+<li><span class="num">3</span><div><h3>Upload the skill</h3><p>Find <b>Skills</b> (under Capabilities or Customize, depending on your version), click <b>Upload skill</b> and choose the zip. You will see uofacom-promotion-cv listed with its switch on. Can't find Skills? Ask your department coordinator or IT, since menus change from time to time.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><b>Skills</b><div class="row">uofacom-promotion-cv <span class="tog"></span></div><div><span class="pill">Upload skill</span></div></div></div></li>
+<li><span class="num">4</span><div><h3>Start a new chat</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a>. Claude uses the skill on its own when you mention the promotion CV. It works for a few minutes, then shows two download boxes in the chat, the CV and the checklist. Click each one to save it.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">Rivera_CV.docx <span class="hint">attached</span></div><div class="row">Please turn my attached CV into the COM–Tucson promotion CV...</div></div></div></li>
+</ol>
+</div>
+
+<div class="only" id="p-chatgpt">
+<div class="card" style="margin-bottom:18px"><h3>Work plan (Business, Enterprise, Edu or Healthcare)</h3><p>You can upload the same skill as Claude users. In the ChatGPT sidebar open <b>Skills</b> (under Plugins in some versions), choose <b>Add</b>, then <b>Upload from your computer</b> and pick <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">uofacom-promotion-cv.zip</a> (leave it zipped). Then start a chat as in step 4 below.</p></div>
+<h3>Free or Plus plan: make a Project</h3>
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Download the files</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">chat-app-files.zip</a>, then open it (double-click on most computers) to get seven files.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">PROJECT_INSTRUCTIONS.txt</div><div class="row">build_cv.py, docx_writer.py <span class="hint">+4 more</span></div></div></div></li>
+<li><span class="num">2</span><div><h3>Make a Project</h3><p>In the ChatGPT sidebar, click <b>New project</b> and call it "Promotion CV".</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div><span class="pill">+ New project</span></div><div class="row">Promotion CV</div></div></div></li>
+<li><span class="num">3</span><div><h3>Add instructions and files</h3><p>Open PROJECT_INSTRUCTIONS.txt, copy everything, and paste it into the Project's <b>Instructions</b>. Then add the other six files to the Project's <b>Files</b>.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">Instructions <span class="hint">pasted</span></div><div class="row">Files <span class="hint">6 added</span></div></div></div></li>
+<li><span class="num">4</span><div><h3>Chat inside the Project</h3><p>Start a chat inside "Promotion CV", attach your CV and paste the message from <a href="#ask">What to type</a>.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">Promotion CV <span class="hint">project</span></div><div class="row">CV.pdf <span class="hint">attached</span></div></div></div></li>
+</ol>
+</div>
+
+<div class="only" id="p-gemini">
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Download the files</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">chat-app-files.zip</a> and open it to get the files. Also download the blank Word template for your format: <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_Clinical.docx">clinical</a> or <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_NonClinical.docx">non-clinical</a>.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">chat-app-files.zip</div><div class="row">COM-Tucson_CV_Template_Clinical.docx</div></div></div></li>
+<li><span class="num">2</span><div><h3>Make a Gem</h3><p>In Gemini, open <b>Gems</b>, click <b>New Gem</b>, name it "Promotion CV", and paste all of PROJECT_INSTRUCTIONS.txt into its instructions.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div><span class="pill">+ New Gem</span></div><div class="row">Instructions <span class="hint">pasted</span></div></div></div></li>
+<li><span class="num">3</span><div><h3>Add the knowledge files</h3><p>Add the other files under <b>Knowledge</b>. If Gemini refuses the two .py files, skip them: Gemini does not run them anyway.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">Knowledge <span class="hint">files added</span></div></div></div></li>
+<li><span class="num">4</span><div><h3>Chat with the Gem</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a>. Gemini writes the CV as text in its answer. Copy it into the blank template and fill the gaps it lists.</p></div>
+<div class="screen" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="row">Promotion CV <span class="hint">Gem</span></div><div class="row">CV text to copy into Word</div></div></div></li>
+</ol>
+</div>
+<p class="sketch">The small drawings are sketches. Your screen may look a little different. Examples use invented people and papers. The Claude setup has been tested most; the ChatGPT and Gemini setups were tested in simulation, so tell your coordinator if a step does not match.</p>
+<div class="note"><b>Privacy.</b> A CV holds personal information. Use an account your university approves for it, and only upload a colleague's CV with their permission. This tool sends nothing anywhere except the chat app you choose.</div>
+</div>
+</section>
+
+<section class="band" id="ask">
+<div class="wrap">
+<h2>What to type</h2>
+<p>Fill in what you know. The message below updates as you go. Copy it, paste it into the chat, attach the CV, and send. Leave a box empty if you are not sure: the app will ask.</p>
+<div class="builder">
+<div class="form">
+<div><label for="f-who">Whose CV is it?</label><select id="f-who"><option value="me">Mine</option><option value="other">A faculty member I support</option></select></div>
+<div><label for="f-fmt">Which format?</label><select id="f-fmt"><option value="">Not sure</option><option value="clinical">Clinical (Clinical Scholar or Clinician Educator series)</option><option value="non-clinical">Non-clinical (tenure track, continuing status, research or career track)</option></select></div>
+<div><label for="f-rank">Current rank and track</label><input id="f-rank" placeholder="e.g. Associate Professor, Clinical Scholar Track"></div>
+<div><label for="f-start">Current rank started (month)</label><input id="f-start" type="month"></div>
+<div><label for="f-sub">Planned submission (month)</label><input id="f-sub" type="month"></div>
+</div>
+<div class="out" aria-live="polite">
+<h3>Your message</h3>
+<p id="msg"></p>
+<div class="chips"><button class="btn" id="copy" type="button">Copy message</button><span id="copied" class="hint"></span></div>
+<p class="hint" style="margin-top:12px">Doing several CVs? Start a new chat for each person so details do not mix. Upload a colleague's CV only with their permission.</p>
+</div>
+</div>
+<div class="two" style="margin-top:26px">
+<div class="card"><h3>Good to know</h3><ul><li>Attach everything you have: CV, biosketch, Other Support, lists of talks. Scans and PDFs are fine.</li><li>It will not guess missing details, even if you ask. It leaves a yellow highlight so you can add the true ones.</li><li>It follows the official rules even if you ask otherwise, and tells you when it did.</li></ul></div>
+<div class="card"><h3>Later messages that work well</h3><ul><li>"Here are the missing PMIDs: ..." then a list.</li><li>"The co-PI on the R01 is Dr. Lee. The other grants had none."</li><li>"Please switch to the non-clinical format."</li><li>"Show me what you left off and why."</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="back" style="background:var(--panel)">
+<div class="wrap">
+<h2>What you get back</h2>
+<p>Two files and a short message saying what it made and what you still need to do.</p>
+<div class="doc">
+<div><h3>The Word CV</h3><p class="hint">Named like <span class="k">Rivera_COM-Tucson_CV_Clinical.docx</span></p>
+<div class="page" aria-label="Example of the Word CV, with invented details">
+<h4>Chronology of Education</h4>
+<div>08/2002 – 05/2006 Doctor of Medicine (MD), Medicine, Example State University, Springfield. Degree awarded: <span class="mark">[MISSING: date]</span></div>
+<h4>Awarded Grants</h4>
+<div>07/2022 – 06/2025 Prospective validation of AI triage. Source/Agency: Example Foundation. Role: Principal Investigator. Co-PIs: <span class="mark">[MISSING: co-PIs, or 'None']</span></div>
+<h4>Publications/Creative Activity</h4>
+<div>12. Okafor N, <b>Rivera JA</b>, Lee K. Gadolinium dose reduction in an example cohort. Journal of Example Imaging. 2023;7(2):101-109. <span class="mark">[PMID not provided]</span></div>
+</div></div>
+<div><h3>The checklist (review report)</h3><p class="hint">A second Word file, named like <span class="k">Rivera_CV_review_report.docx</span>.</p>
+<div class="page rep" aria-label="Example of the review report">
+<h4>Must fix before submission</h4><div>Gaps the committee will notice, such as missing dates or co-PIs.</div>
+<h4>Please check</h4><div>Things it was unsure about, like a guessed category.</div>
+<h4>Flagged while reading the original CV</h4><div>Choices the AI made, such as where it placed an item.</div>
+<h4>Left off the CV: outside the time limit</h4><div>Older service and talks, each listed so you can check.</div>
+<h4>Not CV content</h4><div>Teaching and mentoring, which go in your Teaching Portfolio instead.</div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="finish">
+<div class="wrap two">
+<div>
+<h2>Finish the job</h2>
+<ol>
+<li>Open the Word file and look for the <span class="mark">yellow highlights</span>. Each one is a gap.</li>
+<li>Fill them in Word, or reply in the chat with the details and ask it to rebuild.</li>
+<li>Go through "Must fix" and "Please check" in the report.</li>
+<li>Read the whole CV once yourself. A person must review it before submission.</li>
+<li>Send it to your department's promotions contact.</li>
+</ol>
+</div>
+<div class="card"><h3>Why are some of my talks or committees missing?</h3><p>The rules limit some sections by date. For clinical faculty, service and presentations count from the start of your current rank. For non-clinical faculty, service, presentations and grants also count from the start of your current rank, going back no more than 10 years. Everything left off is listed in the checklist, so nothing disappears without a note. If the date range looks wrong, tell the app your correct rank start month.</p></div>
+</div>
+</section>
+
+<section class="band" id="questions" style="background:var(--panel)">
+<div class="wrap">
+<h2>Questions</h2>
+<details><summary>It asked me a question. What do I do?</summary><p>Just answer it, in your own words. It asks at most one message of questions, usually about the format, your rank and when it started, your track or your submission month. If you do not know, say so and it will carry on and mark the gap.</p></details>
+<details><summary>It said it cannot make a Word file</summary><p>Code execution is probably off. In Claude, switch on Code execution and file creation in Settings. In ChatGPT, use a Project or a plan with skills. In Gemini this is normal: copy the text into the blank template.</p></details>
+<details><summary>My CV is a scanned PDF or a photo</summary><p>Attach it anyway. The app reads scans, but check names, dates and numbers closely, because scanning can blur them.</p></details>
+<details><summary>Can it find my missing PMIDs or DOIs?</summary><p>It only uses what you give it, so it will not invent identifiers. Look them up on <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> by title and paste them into the chat, and it will add them. If your app can search the web, it may offer to look them up and will tell you which ones it found.</p></details>
+<details><summary>It refused something I asked for</summary><p>It keeps to the official university rules, for example oldest to newest order, teaching in the Teaching Portfolio and the exact signed statement. It tells you when it did this. You can still change the Word file yourself if your office agrees.</p></details>
+<details><summary>Is this an official university tool?</summary><p>No. It is a helper built from the official College of Medicine and Faculty Affairs documents, which are linked in the skill. Your promotions office has the final word.</p></details>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+<h2>Words explained</h2>
+<dl>
+<dt>Skill</dt><dd>A set of instructions and small programs you add to Claude or ChatGPT once, so it knows how to do this job.</dd>
+<dt>Project or Gem</dt><dd>A folder in ChatGPT (Project) or a custom helper in Gemini (Gem) that keeps instructions and files for every chat inside it.</dd>
+<dt>Zip file</dt><dd>One file that holds several files, packed together. Claude wants it zipped; ChatGPT Projects and Gems want it opened.</dd>
+<dt>Review report</dt><dd>The checklist file that comes with your CV. It lists every gap and every item left off, with the reason.</dd>
+<dt>Time limit</dt><dd>The date range some CV sections cover, set by the university rules.</dd>
+<dt>PMID</dt><dd>The PubMed number of a paper, used to find it quickly.</dd>
+<dt>PI and co-PI</dt><dd>The lead investigator on a grant, and the other lead investigators.</dd>
+<dt>Rank and track</dt><dd>Your title (for example Associate Professor) and your faculty series (for example clinical scholar, tenure or career track).</dd>
+<dt>.docx</dt><dd>A Word file. It opens in Microsoft Word, Google Docs or Pages.</dd>
+</dl>
+</div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap"><p>Unofficial helper for the UA College of Medicine – Tucson promotion dossier CV. Rules last checked December 2026. Source and files: <a href="https://github.com/fitushar/uofacom-promotion-cv-skill">github.com/fitushar/uofacom-promotion-cv-skill</a>.</p></div></footer>
+
+<script>
+{
+const apps = ["claude", "chatgpt", "gemini"];
+function show(app) {
+  if (!apps.includes(app)) app = "claude";
+  for (const a of apps) {
+    document.getElementById("p-" + a).classList.toggle("on", a === app);
+    document.getElementById("b-" + a).setAttribute("aria-pressed", String(a === app));
+  }
+}
+for (const a of apps) {
+  document.getElementById("b-" + a).addEventListener("click", () => { show(a); if (location.hash !== "#" + a) history.replaceState(null, "", "#" + a); });
+}
+function fromHash() { const h = location.hash.slice(1); if (apps.includes(h)) show(h); }
+window.addEventListener("hashchange", fromHash);
+fromHash();
+
+const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function nice(v) { if (!v) return ""; const [y, m] = v.split("-"); return months[Number(m) - 1] + " " + y; }
+const ids = ["f-who", "f-fmt", "f-rank", "f-start", "f-sub"];
+const el = Object.fromEntries(ids.map(i => [i, document.getElementById(i)]));
+function build() {
+  const mine = el["f-who"].value === "me";
+  const parts = [mine ? "Please turn my attached CV into the College of Medicine – Tucson promotion CV." : "Please turn the attached CV of a faculty member I support into the College of Medicine – Tucson promotion CV."];
+  const fmt = el["f-fmt"].value;
+  if (fmt) parts.push("Use the " + fmt + " format.");
+  const rank = el["f-rank"].value.trim();
+  const start = nice(el["f-start"].value);
+  if (rank && start) parts.push((mine ? "My" : "Their") + " current rank is " + rank + ", since " + start + ".");
+  else if (rank) parts.push((mine ? "My" : "Their") + " current rank is " + rank + ".");
+  else if (start) parts.push("The current rank started in " + start + ".");
+  const sub = nice(el["f-sub"].value);
+  if (sub) parts.push("The dossier will be submitted in " + sub + ".");
+  parts.push("Please explain in plain language what is still missing.");
+  document.getElementById("msg").textContent = parts.join(" ");
+}
+for (const i of ids) { el[i].addEventListener("input", build); el[i].addEventListener("change", build); }
+build();
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = document.getElementById("msg").textContent;
+  const status = document.getElementById("copied");
+  try { await navigator.clipboard.writeText(text); status.textContent = "Copied. Paste it into the chat."; }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById("msg"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    status.textContent = "Selected. Press Ctrl+C (or Cmd+C on a Mac) to copy.";
+  }
+});
+}
+</script>
+</body>
+</html>

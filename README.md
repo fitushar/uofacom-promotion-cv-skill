@@ -1,41 +1,60 @@
 # UA COM–Tucson Promotion CV Formatter (AI skill)
 
-Reformats a faculty member's existing CV, NIH biosketch or activity lists into the
-**University of Arizona College of Medicine – Tucson promotion dossier CV**, for both
-the **clinical** and **non-clinical** dossiers. You get a Word file and a review
-report listing everything a person still needs to check.
+This skill turns a faculty member's existing CV, NIH biosketch or activity lists into the
+University of Arizona College of Medicine – Tucson promotion dossier CV, in the clinical
+or the non-clinical format. You get the CV as a Word file and a checklist (the review
+report) of everything a person still needs to fill in or confirm.
 
-It runs inside the chat apps faculty already use: **Claude, ChatGPT or Gemini**. There
-is nothing to install and no server to host.
+It runs inside the chat apps faculty already use (Claude, ChatGPT or Gemini). There is
+nothing to install and no server to host.
 
-> ⚠️ **Status: pilot.** The rules come from the public COM–Tucson Faculty Affairs
-> documents (checked 2026-12-06). A person must review every CV before submission.
+Status: pilot. The rules come from the public College of Medicine and Faculty Affairs
+documents, checked on 2026-12-06. A person must review every CV before submission.
 
----
+**New here? Open the [visual user guide](https://fitushar.github.io/uofacom-promotion-cv-skill/user-guide.html)**
+([source](docs/user-guide.html)). It walks through setup in each app, writes your first
+message for you, and shows what comes back.
 
-## For faculty and staff: three steps
+## Three steps
 
-1. **Set it up once** in your chat app: see [`chat-app-setup/`](chat-app-setup/README.md).
-   For Claude, upload [`dist/uofacom-promotion-cv.zip`](dist/uofacom-promotion-cv.zip) under *Customize → Skills*.
-2. **Upload your current CV** (Word, PDF or pasted text; a biosketch or Other Support helps too)
-   and ask: *"Format my CV for the COM–Tucson promotion dossier."*
-3. **Review** the Word file (yellow = something to fill in) and the report. Reply with any
-   missing details and the AI rebuilds the CV.
+1. Set it up once in your chat app. For Claude, download
+   [uofacom-promotion-cv.zip](dist/uofacom-promotion-cv.zip) and upload it under Skills.
+   ChatGPT and Gemini steps are in [chat-app-setup](chat-app-setup/README.md).
+2. Attach your current CV (Word, PDF, scan or pasted text; a biosketch or Other Support
+   helps too) and ask: "Please turn my attached CV into the College of Medicine – Tucson
+   promotion CV."
+3. Open the Word file. Yellow highlights mark gaps. Go through the checklist, then reply in
+   the chat with any missing details and the CV is rebuilt.
 
 Prefer to type it yourself? Use the blank templates:
-[`Clinical`](templates/COM-Tucson_CV_Template_Clinical.docx) ·
-[`Non-clinical`](templates/COM-Tucson_CV_Template_NonClinical.docx).
+[clinical](templates/COM-Tucson_CV_Template_Clinical.docx) or
+[non-clinical](templates/COM-Tucson_CV_Template_NonClinical.docx).
 
-## What it does automatically
+## What it does
 
-- Puts every section in the required order and sorts entries **oldest to newest**, with dates at the left margin
-- Applies the **time-in-rank limit** (Service and Presentations; Grants too for non-clinical), and lists what it left off
-- **Bolds the candidate's name** in every author list; adds `*` for graduate-student work and superscript `o` for mentee co-authors
-- Formats grants in NIH Other Support style and **flags missing effort, co-PIs, and direct/indirect amounts**
-- Splits presentations into invited and submitted, and by international, national and regional scope
-- **Builds the collaborator table** from the last 60 months of co-authors and grant collaborators, plus lifetime advisors
-- Moves teaching and mentoring **off the CV** (they belong in the Teaching Portfolio)
-- Never invents missing information. Gaps are highlighted and listed in the report.
+- Puts every section in the required order, oldest to newest, with dates at the left margin.
+- Applies the time limit. Service and presentations count from the start of the current
+  rank (non-clinical also caps them, and grants, at 10 years). Everything left off is listed.
+- Bolds the candidate's name in every author list, including former names, and adds the
+  graduate-student and mentee marks.
+- Formats grants in NIH Other Support style and flags missing effort, co-PIs and amounts.
+- Splits presentations into invited and submitted, then by scope.
+- Builds the collaborator table from the last 60 months of co-authors and grant
+  collaborators, plus lifetime advisors.
+- Moves teaching and mentoring off the CV, because they belong in the Teaching Portfolio.
+- Uses the official signed statement word for word.
+- Never invents missing information. A gap stays highlighted until someone fills it,
+  and statements of fact (such as "no co-PIs" or "no collaborators") appear only when the
+  source or the user says so.
+
+## How it was tested
+
+Beyond 23 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
+validation users) who prompt it the way real people do: novices, coordinators, power users
+who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
+instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
+automatically against a hidden answer key, and three independent reviewers judged the
+replies. Design and results are in [stress_test/README.md](stress_test/README.md).
 
 ## See it work (fictional examples)
 
@@ -44,7 +63,7 @@ Prefer to type it yourself? Use the blank templates:
 | Before | [original CV](examples/input/Rivera_CV_original.docx) | [original CV](examples/input/Natarajan_CV_original.docx) |
 | What the AI extracts | [rivera.json](examples/extracted/rivera.json) | [natarajan.json](examples/extracted/natarajan.json) |
 | After | [formatted CV](examples/output/Rivera_COM-Tucson_CV_Clinical.docx) | [formatted CV](examples/output/Natarajan_COM-Tucson_CV_NonClinical.docx) |
-| Review report | [report](examples/output/Rivera_CV_review_report.md) | [report](examples/output/Natarajan_CV_review_report.md) |
+| Checklist | [Word](examples/output/Rivera_CV_review_report.docx) or [text](examples/output/Rivera_CV_review_report.md) | [Word](examples/output/Natarajan_CV_review_report.docx) or [text](examples/output/Natarajan_CV_review_report.md) |
 
 All people, papers, grants and identifiers in the examples are invented.
 
@@ -52,42 +71,48 @@ All people, papers, grants and identifiers in the examples are invented.
 
 ```
  Your CV (any format)
-        │   AI reads it and sorts each item  →  cv.json   (judgment: placement, flags)
-        ▼
- scripts/build_cv.py  +  formats/<clinical|non_clinical>.json        (exact, repeatable rules)
-        ▼
- Formatted .docx   +   review report (must-fix / please-check / removed / moved)
+        |   the AI reads it and sorts each item into cv.json (placement, flags)
+        v
+ scripts/build_cv.py + formats/<clinical|non_clinical>.json   (exact, repeatable rules)
+        v
+ Word CV  +  checklist (must fix, please check, left off, moved)
 ```
 
-The AI only does the reading and sorting. A plain-Python script (no extra packages)
-does every formatting rule, so the result is the same in every chat app.
+The AI only reads and sorts. A plain Python script with no extra packages applies every
+formatting rule, so the result is the same in every chat app.
 
-## Keeping the rules current (for Faculty Affairs / admins)
+## Keeping the rules current (Faculty Affairs and admins)
 
 The rules live in two editable files, not in the code:
-[`formats/non_clinical.json`](skill/uofacom-promotion-cv/formats/non_clinical.json) and
-[`formats/clinical.json`](skill/uofacom-promotion-cv/formats/clinical.json). They hold the
-section titles and order, time limits (`max_years`), required grant fields and
-signed-statement text. After editing, run `python tools/package_skill.py` to rebuild
-the ZIPs, templates and examples.
+[formats/non_clinical.json](skill/uofacom-promotion-cv/formats/non_clinical.json) and
+[formats/clinical.json](skill/uofacom-promotion-cv/formats/clinical.json). They hold the
+section titles and order, time limits, required grant fields and the signed statement.
+After editing, run `python tools/package_skill.py` to rebuild the ZIPs, templates and
+examples, and `python -m unittest discover -s tests` to check them.
 
-**Still to confirm with Faculty Affairs:**
-- [ ] Clinical time limit. The clinical dossier says "limited to time in current rank", so no cap is set (`max_years: null`). Older guides used five years.
-- [ ] How internal UA funding (for example Cancer Center pilots) should be categorized.
-- [ ] Whether the # open access mark applies to clinical dossiers.
+Still to confirm with Faculty Affairs:
+- The clinical time limit. The clinical dossier says "limited to time in current rank",
+  so no cap is set. Older guides used five years and the 2026-27 career-track guide says 10.
+- How internal UA funding (for example Cancer Center pilots) should be categorized.
+- Whether the # open access mark applies to clinical dossiers.
+- Whether career-track faculty use the same signed statement as tenure-track faculty
+  (the official CV headings give one sentence for all non-clinical tracks).
 
 ## Repository layout
 
 ```
-skill/uofacom-promotion-cv/     the skill (what gets zipped and uploaded)
+skill/uofacom-promotion-cv/   the skill (what gets zipped and uploaded)
   SKILL.md                    instructions the AI follows
-  references/                 extraction schema + rules summary
+  references/                 extraction schema and rules summary
   formats/                    clinical.json, non_clinical.json (editable rules)
-  scripts/                    build_cv.py, docx_writer.py (standard-library Python)
-chat-app-setup/               setup guides for Claude, ChatGPT, Gemini
+  scripts/                    build_cv.py, docx_writer.py (standard library Python)
+chat-app-setup/               setup for Claude, ChatGPT and Gemini
+docs/                         visual user guide
 dist/                         ready-to-upload ZIPs
-templates/                    blank Word templates (clinical, non-clinical)
-examples/                     fictional before / extracted / after / report
+templates/                    blank Word templates
+examples/                     fictional before, extracted, after and checklist
+stress_test/                  simulated-user test set, scorer and results
+tests/                        unit tests (run in GitHub Actions)
 tools/                        packaging and example generators
 ```
 
@@ -100,18 +125,18 @@ python skill/uofacom-promotion-cv/scripts/build_cv.py --template clinical --out 
 
 ## Privacy
 
-CVs contain personal information. Use an AI account approved by the University for
-this kind of data. This tool doesn't store or send anything itself; the chat app you
-choose processes the CV.
+CVs contain personal information. Use an AI account the University approves for this
+kind of data, and upload a colleague's CV only with their permission. The tool itself
+stores and sends nothing; the chat app you choose processes the CV.
 
 ## Roadmap
 
-1. Pilot with the Department of Medical Imaging promotion team (5–10 CVs): measure time saved and accuracy.
-2. Optional PubMed/ORCID lookup for missing PMIDs.
-3. More formats (NIH biosketch, other UA colleges) as additional `formats/*.json` files.
-4. A web front end for staff, if the pilot shows demand.
+1. Pilot with the Department of Medical Imaging promotion team (5 to 10 CVs) to measure
+   time saved and accuracy.
+2. Optional PubMed or ORCID lookup for missing PMIDs, confirmed by the user.
+3. More formats (NIH biosketch, other UA colleges) as additional formats files.
 
-## Credits & license
+## Credits and license
 
 Developed by the [Tushar Lab](https://tusharlabratory.github.io/), University of Arizona,
 with the Department of Medical Imaging. MIT License. This is not an official College of

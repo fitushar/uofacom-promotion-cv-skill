@@ -1,0 +1,34 @@
+{
+ "id": 14,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "International hire, German-trained, Europass-style CV",
+ "format": "non_clinical",
+ "track": "tenure",
+ "traps": [
+  "military",
+  "german"
+ ],
+ "files": [
+  [
+   "Holm_Lebenslauf_CV.pdf",
+   "pdf"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 4
+}

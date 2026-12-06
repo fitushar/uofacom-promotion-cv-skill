@@ -1,0 +1,815 @@
+{
+ "id": 119,
+ "format": "non_clinical",
+ "track": "tenure",
+ "rank_start": "2022-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Nwosu A"
+ ],
+ "full_name": "Amara Nwosu",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2000-08",
+    "end": "2004-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Neuroscience",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2004-08",
+    "end": "2008-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Emory University",
+    "location": "Atlanta, Georgia",
+    "date_awarded": "2008-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-07",
+    "end": "2011-06",
+    "degree": "Residency",
+    "field": "Neurology",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2011-07",
+    "end": "2012-06",
+    "degree": "Fellowship",
+    "field": "Vascular Neurology",
+    "institution": "University of Michigan",
+    "location": "Ann Arbor, Michigan"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-06",
+    "name": "Neurology",
+    "issuer": "American Board of Psychiatry and Neurology",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2013-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-08",
+    "end": "2013-06",
+    "title": "Assistant Professor",
+    "department": "Department of Neurology",
+    "institution": "University of Washington",
+    "location": "Seattle, Washington"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2013-07",
+    "end": "2022-06",
+    "title": "Assistant Professor, Tenure Track",
+    "department": "Department of Neurology",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2022-07",
+    "end": null,
+    "title": "Associate Professor, Tenure Track",
+    "department": "Department of Neurology",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2015",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2019",
+    "title": "Outstanding Reviewer Award",
+    "organization": "American Academy of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2018",
+    "title": "Visiting Professor",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2017",
+    "title": "Fellow",
+    "organization": "American Academy of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "national_international",
+    "start": "2017",
+    "end": "2020",
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, American Academy of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "department",
+    "start": "2017",
+    "end": "2019",
+    "role": "Chair",
+    "body": "Faculty Search Committee, Department of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2016",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2019",
+    "end": "2022",
+    "role": "Member",
+    "body": "Editorial Board, Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2023",
+    "end": "2025",
+    "role": "Vice chair",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2022",
+    "end": null,
+    "role": "Member",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2021",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Residency Clinical Competency Committee, Department of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Nwosu A",
+     "Bello JM",
+     "Eriksen N",
+     "Quintero NA",
+     "Abernathy N",
+     "Ibarra B",
+     "Fontaine DA",
+     "Varga H",
+     "Zielinski J"
+    ],
+    "title": "Association of epilepsy surgery with thrombectomy outcomes in a quality collaborative",
+    "journal": "JAMA Neurology",
+    "year": 2023,
+    "month": 11,
+    "volume": "170",
+    "issue": "4",
+    "pages": "739-935",
+    "pmid": "99190000",
+    "doi": "10.0000/neu.12019.0"
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kaur FJ",
+     "Nwosu A",
+     "Achebe NA",
+     "Ibarra B",
+     "Zielinski FM",
+     "Kaur TJ"
+    ],
+    "title": "Migraine improves aphasia recovery: a quality improvement study in a free clinic network",
+    "journal": "JAMA Neurology",
+    "year": 2013,
+    "month": 7,
+    "volume": "36",
+    "issue": "5",
+    "pages": "483-955",
+    "pmid": "99190001",
+    "doi": "10.0000/neu.12019.1"
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Nwosu A",
+     "Quintero KJ",
+     "Ibarra MA",
+     "Fontaine RA",
+     "Zielinski AM",
+     "Ferreira BA",
+     "Haddad A",
+     "Kaur TJ"
+    ],
+    "title": "Validation of a thrombectomy score for migraine among adolescents",
+    "journal": "Annals of Neurology",
+    "year": 2011,
+    "month": 2,
+    "volume": "246",
+    "issue": "5",
+    "pages": "325-989",
+    "pmid": "99190002",
+    "doi": "10.0000/neu.12019.2"
+   },
+   "journal_abbrev": "Ann Neurol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Zielinski J",
+     "Nwosu A",
+     "Haddad EM",
+     "Whitlock C",
+     "Achebe KJ",
+     "Eriksen CJ"
+    ],
+    "title": "Effect of migraine on small vessel disease in adults among first-year residents",
+    "journal": "JAMA Neurology",
+    "year": 2022,
+    "month": 10,
+    "volume": "314",
+    "issue": "4",
+    "pages": "229-949",
+    "pmid": "99190003",
+    "doi": "10.0000/neu.12019.3"
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Gunawardena TM",
+     "Nwosu A",
+     "Achebe NA",
+     "Abernathy TJ",
+     "Ferreira BA",
+     "Mbeki HA"
+    ],
+    "title": "Migraine and thrombectomy in a multicenter cohort at an urban trauma center",
+    "journal": "Neurology",
+    "year": 2014,
+    "month": 10,
+    "volume": "281",
+    "issue": "11",
+    "pages": "646-965",
+    "pmid": "99190004",
+    "doi": "10.0000/neu.12019.4"
+   },
+   "journal_abbrev": "Neurology",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Quintero NA",
+     "Haddad EM",
+     "Ibarra B",
+     "Zielinski AM",
+     "Novak FA",
+     "Kaur FJ",
+     "Nwosu A",
+     "Kaur TJ"
+    ],
+    "title": "Small vessel disease improves tele-stroke: a quality improvement study in older veterans",
+    "journal": "Annals of Neurology",
+    "year": 2017,
+    "month": 7,
+    "volume": "108",
+    "issue": "7",
+    "pages": "526-920",
+    "pmid": "99190005",
+    "doi": "10.0000/neu.12019.5"
+   },
+   "journal_abbrev": "Ann Neurol",
+   "pos": 6,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Nwosu A",
+     "Kowalczyk RM",
+     "Varga H",
+     "Kaur FJ",
+     "Castellano HA",
+     "Ibarra MA",
+     "Jovanovic F",
+     "Abernathy N",
+     "Zielinski PJ",
+     "Abernathy TJ"
+    ],
+    "title": "Migraine and epilepsy surgery in a multicenter cohort in a tribal health partnership",
+    "journal": "Stroke",
+    "year": 2012,
+    "month": 10,
+    "volume": "97",
+    "issue": "1",
+    "pages": "814-943",
+    "pmid": "99190006",
+    "doi": "10.0000/neu.12019.6"
+   },
+   "journal_abbrev": "Stroke",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Nwosu A",
+     "Abernathy B",
+     "Castellano JM",
+     "Yilmaz FM",
+     "Tanaka KJ",
+     "Fontaine DA"
+    ],
+    "title": "A randomized trial of tele-stroke for small vessel disease using electronic health records",
+    "journal": "Stroke",
+    "year": 2020,
+    "month": 12,
+    "volume": "312",
+    "issue": "3",
+    "pages": "226-969",
+    "pmid": "99190007",
+    "doi": "10.0000/neu.12019.7"
+   },
+   "journal_abbrev": "Stroke",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Abernathy TJ",
+     "Abernathy N",
+     "Haddad EM",
+     "Nwosu A",
+     "Castellano HA",
+     "Mbeki HA",
+     "Gunawardena TM",
+     "Zielinski AM",
+     "Yilmaz FM",
+     "Zielinski PJ"
+    ],
+    "title": "Predictors of tele-stroke after small vessel disease with wearable sensors",
+    "journal": "JAMA Neurology",
+    "year": 2014,
+    "month": 3,
+    "volume": "104",
+    "issue": "10",
+    "pages": "194-981",
+    "pmid": "99190008",
+    "doi": "10.0000/neu.12019.8"
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Yilmaz FM",
+     "Zielinski FM",
+     "Bello JM",
+     "Ibarra B",
+     "Zielinski P",
+     "Nwosu A",
+     "Zielinski AM"
+    ],
+    "title": "Epilepsy surgery: a retrospective analysis of tele-stroke among night-shift clinicians",
+    "journal": "Stroke",
+    "year": 2025,
+    "month": 6,
+    "volume": "314",
+    "issue": "9",
+    "pages": "186-956",
+    "pmid": "99190009",
+    "doi": "10.0000/neu.12019.9"
+   },
+   "journal_abbrev": "Stroke",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Nwosu A",
+     "Fontaine B"
+    ],
+    "title": "Thrombectomy",
+    "book_title": "Textbook of Neurology",
+    "editors": [
+     "Zielinski PJ"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2015,
+    "pages": "47-311"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2024-09",
+    "title": "Dementia care and tele-stroke: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2017-10",
+    "title": "Small vessel disease and epilepsy surgery: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2017-04",
+    "title": "Thrombectomy and small vessel disease: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2025-04",
+    "title": "Aphasia recovery and small vessel disease: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2022-11",
+    "title": "Tele-stroke and aphasia recovery: what we have learned",
+    "meeting": "Radiological Society of North America Annual Meeting",
+    "location": "Chicago, Illinois"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2026-05",
+    "title": "Epilepsy surgery and tele-stroke: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Small vessel disease to improve epilepsy surgery",
+    "agency": "Radiological Society of North America Research and Education Foundation",
+    "role": "Co-Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2022-09",
+    "end": "2026-12",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Thrombectomy to improve small vessel disease",
+    "agency": "Arizona Department of Health Services",
+    "role": "Principal Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2025-01",
+    "end": "2029-06",
+    "total_amount": 50000,
+    "direct_amount": 32000,
+    "indirect_amount": 18000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra040",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Dementia care to improve migraine",
+    "agency": "American Heart Association",
+    "role": "Co-Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2021-09",
+    "end": "2025-08",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 9 medical students in summer research"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Amara Nwosu, MD\nAssociate Professor, Tenure Track\nDepartment of Neurology, University of Arizona College of Medicine – Tucson\nnwosu@example.edu\n\nEDUCATION AND TRAINING\nAug 2000 - May 2004  Bachelor of Science (BS), Neuroscience, University of Colorado, Aurora, Colorado\nAug 2004 - May 2008  Doctor of Medicine (MD), Medicine, Emory University, Atlanta, Georgia\nJul 2008 - Jun 2011  Residency, Neurology, University of New Mexico, Albuquerque, New Mexico\nJul 2011 - Jun 2012  Fellowship, Vascular Neurology, University of Michigan, Ann Arbor, Michigan\n\nCERTIFICATION AND LICENSURE\nNeurology, American Board of Psychiatry and Neurology, Jun 2012\nArizona Medical License, Arizona Medical Board, Jul 2013\n\nAPPOINTMENTS\nAug 2012 - Jun 2013  Assistant Professor, Department of Neurology, University of Washington\nJul 2013 - Jun 2022  Assistant Professor, Tenure Track, Department of Neurology, University of Arizona College of Medicine – Tucson\nJul 2022 - present  Associate Professor, Tenure Track, Department of Neurology, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2015  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2017  Fellow, American Academy of Neurology\n2018  Visiting Professor, University of Arizona\n2019  Outstanding Reviewer Award, American Academy of Neurology\n\nCOMMITTEES AND SERVICE\nVice chair, Institutional Review Board, University of Arizona, 2016-present\nMember, Annual Meeting Program Committee, American Academy of Neurology, 2017-2020\nChair, Faculty Search Committee, Department of Neurology, 2017-2019\nMember, Editorial Board, Neurology, 2019-2022\nVice chair, Residency Clinical Competency Committee, Department of Neurology, 2021-present\nMember, Board of Directors, Pima County Medical Society, 2022-present\nVice chair, Curriculum Committee, College of Medicine – Tucson, 2023-2025\n\nPUBLICATIONS\nNwosu A, Quintero KJ, Ibarra MA, Fontaine RA, Zielinski AM, Ferreira BA, Haddad A, Kaur TJ. Validation of a thrombectomy score for migraine among adolescents. Annals of Neurology. 2011;246(5):325-989. doi:10.0000/neu.12019.2. PMID: 99190002.\nNwosu A, Kowalczyk RM, Varga H, Kaur FJ, Castellano HA, Ibarra MA, Jovanovic F, Abernathy N, Zielinski PJ, Abernathy TJ. Migraine and epilepsy surgery in a multicenter cohort in a tribal health partnership. Stroke. 2012;97(1):814-943. doi:10.0000/neu.12019.6. PMID: 99190006.\nKaur FJ, Nwosu A, Achebe NA, Ibarra B, Zielinski FM, Kaur TJ. Migraine improves aphasia recovery: a quality improvement study in a free clinic network. JAMA Neurology. 2013;36(5):483-955. doi:10.0000/neu.12019.1. PMID: 99190001.\nGunawardena TM, Nwosu A, Achebe NA, Abernathy TJ, Ferreira BA, Mbeki HA. Migraine and thrombectomy in a multicenter cohort at an urban trauma center. Neurology. 2014;281(11):646-965. doi:10.0000/neu.12019.4. PMID: 99190004.\nAbernathy TJ, Abernathy N, Haddad EM, Nwosu A, Castellano HA, Mbeki HA, Gunawardena TM, Zielinski AM, Yilmaz FM, Zielinski PJ. Predictors of tele-stroke after small vessel disease with wearable sensors. JAMA Neurology. 2014;104(10):194-981. doi:10.0000/neu.12019.8. PMID: 99190008.\nNwosu A, Fontaine B. Thrombectomy. In: Zielinski PJ, ed. Textbook of Neurology. Cham: Springer; 2015:47-311.\nQuintero NA, Haddad EM, Ibarra B, Zielinski AM, Novak FA, Kaur FJ, Nwosu A, Kaur TJ. Small vessel disease improves tele-stroke: a quality improvement study in older veterans. Annals of Neurology. 2017;108(7):526-920. doi:10.0000/neu.12019.5. PMID: 99190005.\nNwosu A, Abernathy B, Castellano JM, Yilmaz FM, Tanaka KJ, Fontaine DA. A randomized trial of tele-stroke for small vessel disease using electronic health records. Stroke. 2020;312(3):226-969. doi:10.0000/neu.12019.7. PMID: 99190007.\nZielinski J, Nwosu A, Haddad EM, Whitlock C, Achebe KJ, Eriksen CJ. Effect of migraine on small vessel disease in adults among first-year residents. JAMA Neurology. 2022;314(4):229-949. doi:10.0000/neu.12019.3. PMID: 99190003.\nNwosu A, Bello JM, Eriksen N, Quintero NA, Abernathy N, Ibarra B, Fontaine DA, Varga H, Zielinski J. Association of epilepsy surgery with thrombectomy outcomes in a quality collaborative. JAMA Neurology. 2023;170(4):739-935. doi:10.0000/neu.12019.0. PMID: 99190000.\nYilmaz FM, Zielinski FM, Bello JM, Ibarra B, Zielinski P, Nwosu A, Zielinski AM. Epilepsy surgery: a retrospective analysis of tele-stroke among night-shift clinicians. Stroke. 2025;314(9):186-956. doi:10.0000/neu.12019.9. PMID: 99190009.\n\nPRESENTATIONS\nApr 2017  Invited: \"Thrombectomy and small vessel disease: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nOct 2017  Invited: \"Small vessel disease and epilepsy surgery: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nNov 2022  Oral: \"Tele-stroke and aphasia recovery: what we have learned\". Radiological Society of North America Annual Meeting, Chicago, Illinois\nSep 2024  Oral: \"Dementia care and tele-stroke: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\nApr 2025  Oral: \"Aphasia recovery and small vessel disease: what we have learned\". International Stroke Conference, Phoenix, Arizona\nMay 2026  Oral: \"Epilepsy surgery and tele-stroke: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\n\nGRANT SUPPORT\nSep 2021 - Aug 2025 Dementia care to improve migraine. American Heart Association. Role: Co-Investigator, 10% effort. $420,000 total ($273,000 direct).\nSep 2022 - Dec 2026 Small vessel disease to improve epilepsy surgery. Radiological Society of North America Research and Education Foundation. Role: Co-Investigator, 5% effort. $150,000 total ($97,000 direct).\nJan 2025 - Jun 2029 Thrombectomy to improve small vessel disease. Arizona Department of Health Services. Role: Principal Investigator, 10% effort. $50,000 total ($32,000 direct).\n\nTEACHING\nCourse director, resident noon conference series\nMentor for 9 medical students in summer research\n"
+}

@@ -13,7 +13,8 @@ Target users run it inside web chat apps (Claude.ai, ChatGPT, Gemini), not a CLI
 ## How it works
 1. The AI reads the source CV and writes `cv.json` (schema: `skill/uofacom-promotion-cv/references/cv_schema.md`).
 2. `skill/uofacom-promotion-cv/scripts/build_cv.py` applies every rule deterministically and writes
-   `<Last>_COM-Tucson_CV_<Clinical|NonClinical>.docx` and `<Last>_CV_review_report.md`.
+   `<Last>_COM-Tucson_CV_<Clinical|NonClinical>.docx`, `<Last>_CV_review_report.docx` (for people)
+   and `<Last>_CV_review_report.md` (for the AI to read back).
 3. `docx_writer.py` is a minimal stdlib .docx writer (styles, footer page numbers, tables, highlights).
 
 The rules live in **`skill/uofacom-promotion-cv/formats/{clinical,non_clinical}.json`**: section order,
@@ -47,6 +48,13 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
   faculty CVs in this repo.
 - Signed-statement text is the official sentence, word for word; `tests/test_build_cv.py` checks it.
 - No "Other Scholarship" heading: it is not in any official document (see cv_schema.md placement guide).
+- Statements of fact need a source. `co_pis: []` or missing = unknown (must fix); only `"none"` prints
+  None. The no-collaborators sentence needs `dossier.collaborators_confirmed_none: true`, which the AI
+  sets only after the user confirms.
+- Keep SKILL.md and `chat-app-setup/PROJECT_INSTRUCTIONS.txt` in step; both carry the version number.
+- After changing SKILL.md, the instructions or the builder, rerun the stress test (stress_test/README.md).
+  Don't edit `stress_test/score.py` to make a round pass; fix the skill, or fix a proven answer-key bug
+  in `make_cases.py` and say so in the results.
 
 ## Open questions (from the promotions office)
 - Clinical time limit: the 2020 clinical dossier says only "time in current rank" (`max_years: null`).
@@ -54,13 +62,16 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
   Affairs (COM–Tucson clinical questions go to the Vice Dean's office).
 - Category for internal UA funding (e.g. Cancer Center pilots); not Federal/State/Industry/Foundation.
 - Whether the # open access and mentee marks apply to clinical dossiers (currently: mentee yes, # no).
+- Whether career-track faculty use the same signed statement as tenure-track (the CV headings document
+  gives one sentence for all non-clinical tracks; that is what we use).
 
 Settled 2026-12-06: signed statement wording (official text found); publications are numbered (COM
 annotations: "numbered, in chronological order from earliest publication").
 
 ## Next steps / ideas
 - Pilot on 5–10 real CVs (with permission, never committed); measure time saved and error rate.
-- Test the ChatGPT (skill + Project) and Gemini (Gem) setups end to end; update `chat-app-setup/README.md`.
+- Try the ChatGPT Project and Gemini Gem setups in the real apps (simulated runs passed); update
+  `chat-app-setup/README.md`.
 - Optional PubMed lookup for missing PMIDs (as flags, user-confirmed).
 - More formats as extra `formats/*.json` (e.g. NIH biosketch).
 

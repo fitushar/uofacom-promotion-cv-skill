@@ -1,0 +1,55 @@
+OTHER SUPPORT
+
+Wen Xu
+
+ACTIVE
+Title: Bayesian trials to improve missing data
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: N/A
+Name of PD/PI: Wen Xu
+Source of Support: Medtronic
+Project/Proposal Start and End Date: 2023/09 - 2028/06
+Total Award Amount (including Indirect Costs): $150,000
+Person Months (Calendar/Academic/Summer) per budget period: 1.8 calendar
+
+Title: Adaptive designs to improve survival models
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: R01 NS122423
+Name of PD/PI: Wen Xu
+Source of Support: National Institutes of Health / National Cancer Institute
+Project/Proposal Start and End Date: 2020/09 - 2021/12
+Total Award Amount (including Indirect Costs): $50,000
+Person Months (Calendar/Academic/Summer) per budget period: 2.4 calendar
+
+Title: Bayesian trials to improve adaptive designs
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: N/A
+Name of PD/PI: Lindqvist K
+Source of Support: Arizona Biomedical Research Centre
+Project/Proposal Start and End Date: 2016/07 - 2019/08
+Total Award Amount (including Indirect Costs): $420,000
+Person Months (Calendar/Academic/Summer) per budget period: 1.2 calendar
+
+Title: Longitudinal cohorts to improve causal inference
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: N/A
+Name of PD/PI: Wen Xu
+Source of Support: Flinn Foundation
+Project/Proposal Start and End Date: 2023/09 - 2026/06
+Total Award Amount (including Indirect Costs): $420,000
+Person Months (Calendar/Academic/Summer) per budget period: 0.6 calendar
+
+Title: Survival models to improve adaptive designs
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: K08 NS122426
+Name of PD/PI: Wen Xu
+Source of Support: Agency for Healthcare Research and Quality
+Project/Proposal Start and End Date: 2018/09 - 2021/08
+Total Award Amount (including Indirect Costs): $150,000
+Person Months (Calendar/Academic/Summer) per budget period: 2.4 calendar
+

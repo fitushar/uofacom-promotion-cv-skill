@@ -1,0 +1,814 @@
+{
+ "id": 6,
+ "format": "non_clinical",
+ "track": "career",
+ "rank_start": "2019-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Xu W"
+ ],
+ "full_name": "Wen Xu",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1999-08",
+    "end": "2003-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Neuroscience",
+    "institution": "University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2003-08",
+    "end": "2008-05",
+    "degree": "Doctor of Philosophy (PhD)",
+    "field": "Biostatistics",
+    "institution": "University of Washington",
+    "location": "Seattle, Washington",
+    "date_awarded": "2008-05",
+    "thesis_type": "Dissertation",
+    "thesis_title": "Adaptive designs and causal inference",
+    "advisor": "Sofia Brandt"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-07",
+    "end": "2011-06",
+    "degree": "Postdoctoral Fellowship",
+    "field": "Multiple imputation",
+    "institution": "Emory University",
+    "location": "Atlanta, Georgia"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp004",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2011-08",
+    "end": "2013-06",
+    "title": "Assistant Professor",
+    "department": "Department of Epidemiology and Biostatistics",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp005",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2013-07",
+    "end": "2019-06",
+    "title": "Research Assistant Professor, Career Track",
+    "department": "Department of Epidemiology and Biostatistics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp006",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2019-07",
+    "end": null,
+    "title": "Research Associate Professor, Career Track",
+    "department": "Department of Epidemiology and Biostatistics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon007",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2021",
+    "title": "Young Investigator Award",
+    "organization": "American Statistical Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon008",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2016",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon009",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2025",
+    "title": "Outstanding Reviewer Award",
+    "organization": "American Statistical Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2021",
+    "title": "Visiting Professor",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc011",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "national_international",
+    "start": "2016",
+    "end": "2017",
+    "role": "Member",
+    "body": "Quality and Safety Committee, American Statistical Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc012",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2017",
+    "end": "2021",
+    "role": "Ad hoc reviewer",
+    "body": "Statistics in Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc013",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2019",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "local_state",
+    "start": "2013",
+    "end": "2013",
+    "role": "Chair",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2019",
+    "end": "2023",
+    "role": "Chair",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2020",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Annual Meeting Program Committee, American Statistical Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2021",
+    "end": null,
+    "role": "Member",
+    "body": "Faculty Search Committee, Department of Epidemiology and Biostatistics"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub018",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm PM",
+     "Esposito RA",
+     "Delacroix F",
+     "Xu W",
+     "Novak T",
+     "Gunawardena P",
+     "Kaur RJ",
+     "Holm NA",
+     "Holm D",
+     "Eriksen FJ"
+    ],
+    "title": "Validation of a multiple imputation score for survival models in border communities",
+    "journal": "American Journal of Epidemiology",
+    "year": 2024,
+    "month": 9,
+    "volume": "217",
+    "issue": "8",
+    "pages": "543-965",
+    "pmid": "99060000",
+    "doi": "10.0000/bio.606.0"
+   },
+   "journal_abbrev": "Am J Epidemiol",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub019",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Carvalho T",
+     "Xu W",
+     "Whitlock HJ",
+     "Castellano AA",
+     "Gallagher N",
+     "Dube TM"
+    ],
+    "title": "Predictors of Bayesian trials after survival models with machine learning",
+    "journal": "Clinical Trials",
+    "year": 2023,
+    "month": 7,
+    "volume": "297",
+    "issue": "5",
+    "pages": "250-934",
+    "pmid": "99060001",
+    "doi": "10.0000/bio.606.1"
+   },
+   "journal_abbrev": "Clin Trials",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub020",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Castellano AA",
+     "Xu W",
+     "Delacroix F",
+     "Ibarra P"
+    ],
+    "title": "Adaptive designs and Bayesian trials in a multicenter cohort among first-year residents",
+    "journal": "Biometrics",
+    "year": 2024,
+    "month": 11,
+    "volume": "285",
+    "issue": "7",
+    "pages": "627-975",
+    "pmid": "99060002",
+    "doi": "10.0000/bio.606.2"
+   },
+   "journal_abbrev": "Biometrics",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad MM",
+     "Xu W",
+     "Gallagher N",
+     "Dube LM",
+     "Kaur GA",
+     "Whitlock HJ"
+    ],
+    "title": "Effect of adaptive designs on causal inference in adults in a free clinic network",
+    "journal": "Biometrics",
+    "year": 2019,
+    "month": 11,
+    "volume": "241",
+    "issue": "2",
+    "pages": "261-938",
+    "pmid": "99060003",
+    "doi": "10.0000/bio.606.3"
+   },
+   "journal_abbrev": "Biometrics",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Dube RA",
+     "Xu W",
+     "Holm FJ",
+     "Kaur GA",
+     "Eriksen GM",
+     "Kaur RJ",
+     "Carvalho T",
+     "Holm PM",
+     "Ibarra P",
+     "Bello B"
+    ],
+    "title": "Validation of a missing data score for longitudinal cohorts in high-altitude settings",
+    "journal": "Statistics in Medicine",
+    "year": 2022,
+    "month": 3,
+    "volume": "119",
+    "issue": "1",
+    "pages": "890-939",
+    "pmid": "99060004",
+    "doi": "10.0000/bio.606.4"
+   },
+   "journal_abbrev": "Stat Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Xu W",
+     "Esposito RA",
+     "Holm NA",
+     "Okonkwo LM",
+     "Fontaine M"
+    ],
+    "title": "Missing data: a retrospective analysis of adaptive designs among Spanish-speaking families",
+    "journal": "Biometrics",
+    "year": 2020,
+    "month": 12,
+    "volume": "265",
+    "issue": "5",
+    "pages": "432-930",
+    "pmid": "99060005",
+    "doi": "10.0000/bio.606.5"
+   },
+   "journal_abbrev": "Biometrics",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Xu W",
+     "Holm NA",
+     "Dube TM",
+     "Holm FJ",
+     "Brandt PM",
+     "Petrakis P",
+     "Larsen GJ"
+    ],
+    "title": "Missing data and survival models in a multicenter cohort among rural Arizona patients",
+    "journal": "American Journal of Epidemiology",
+    "year": 2009,
+    "month": 10,
+    "volume": "205",
+    "issue": "4",
+    "pages": "854-984",
+    "pmid": "99060006",
+    "doi": "10.0000/bio.606.6"
+   },
+   "journal_abbrev": "Am J Epidemiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Xu W",
+     "Haddad MM",
+     "Carvalho T",
+     "Brandt AA",
+     "Uribe RJ"
+    ],
+    "title": "Trends in causal inference and Bayesian trials, 2010 to 2020 in a prospective validation",
+    "journal": "Biometrics",
+    "year": 2018,
+    "month": 1,
+    "volume": "19",
+    "issue": "8",
+    "pages": "652-939",
+    "pmid": "99060007",
+    "doi": "10.0000/bio.606.7"
+   },
+   "journal_abbrev": "Biometrics",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Whitlock EJ",
+     "Eriksen FJ",
+     "Novak T",
+     "Uribe L",
+     "Xu W",
+     "Haddad MM",
+     "Holm PM",
+     "Eriksen GM"
+    ],
+    "title": "Trends in multiple imputation and adaptive designs, 2010 to 2020 with natural language processing",
+    "journal": "Statistics in Medicine",
+    "year": 2009,
+    "month": 2,
+    "volume": "167",
+    "issue": "1",
+    "pages": "368-943",
+    "pmid": "99060008",
+    "doi": "10.0000/bio.606.8"
+   },
+   "journal_abbrev": "Stat Med",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm NA",
+     "Kaur RJ",
+     "Xu W",
+     "Brandt AA",
+     "Okonkwo SA",
+     "Varga A",
+     "Uribe DJ",
+     "Holm D"
+    ],
+    "title": "Longitudinal cohorts improves missing data: a quality improvement study in a national claims database",
+    "journal": "Biometrics",
+    "year": 2020,
+    "month": 8,
+    "volume": "190",
+    "issue": "4",
+    "pages": "114-960",
+    "pmid": "99060009",
+    "doi": "10.0000/bio.606.9"
+   },
+   "journal_abbrev": "Biometrics",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Xu W",
+     "Whitlock EJ"
+    ],
+    "title": "Multiple imputation",
+    "book_title": "Textbook of Missing Data",
+    "editors": [
+     "Lindqvist K"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2015,
+    "pages": "261-324"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal029",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2018-08",
+    "title": "Survival models and Bayesian trials: what we have learned",
+    "meeting": "Radiological Society of North America Annual Meeting",
+    "location": "Chicago, Illinois"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal030",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2023-06",
+    "title": "Longitudinal cohorts and multiple imputation: what we have learned",
+    "meeting": "Pediatric Academic Societies Meeting",
+    "location": "Toronto, Canada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal031",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2022-03",
+    "title": "Longitudinal cohorts and multiple imputation: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2023-03",
+    "title": "Multiple imputation and causal inference: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2017-08",
+    "title": "Survival models and adaptive designs: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2019-08",
+    "title": "Causal inference and longitudinal cohorts: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra035",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Bayesian trials to improve missing data",
+    "agency": "Medtronic",
+    "role": "Principal Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2023-09",
+    "end": "2028-06",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra036",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Adaptive designs to improve survival models",
+    "agency": "National Institutes of Health / National Cancer Institute",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2020-09",
+    "end": "2021-12",
+    "total_amount": 50000,
+    "direct_amount": 32000,
+    "indirect_amount": 18000,
+    "identifier": "R01 NS122423"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra037",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Bayesian trials to improve adaptive designs",
+    "agency": "Arizona Biomedical Research Centre",
+    "role": "Co-Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2016-07",
+    "end": "2019-08",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Longitudinal cohorts to improve causal inference",
+    "agency": "Flinn Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2023-09",
+    "end": "2026-06",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Survival models to improve adaptive designs",
+    "agency": "Agency for Healthcare Research and Quality",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2018-09",
+    "end": "2021-08",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000,
+    "identifier": "K08 NS122426"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea040",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (missing data), 6 hours per year"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Wen Xu, PhD\nResearch Associate Professor, Career Track\nDepartment of Epidemiology and Biostatistics, University of Arizona College of Medicine – Tucson\nxu@example.edu\n\nEDUCATION AND TRAINING\nAug 1999 - May 2003  Bachelor of Science (BS), Neuroscience, University of Utah, Salt Lake City, Utah\nAug 2003 - May 2008  Doctor of Philosophy (PhD), Biostatistics, University of Washington, Seattle, Washington. Dissertation: Adaptive designs and causal inference (advisor Sofia Brandt)\nJul 2008 - Jun 2011  Postdoctoral Fellowship, Multiple imputation, Emory University, Atlanta, Georgia\n\nAPPOINTMENTS\nAug 2011 - Jun 2013  Assistant Professor, Department of Epidemiology and Biostatistics, University of New Mexico\nJul 2013 - Jun 2019  Research Assistant Professor, Career Track, Department of Epidemiology and Biostatistics, University of Arizona College of Medicine – Tucson\nJul 2019 - present  Research Associate Professor, Career Track, Department of Epidemiology and Biostatistics, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2016  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2021  Young Investigator Award, American Statistical Association\n2021  Visiting Professor, University of Arizona\n2025  Outstanding Reviewer Award, American Statistical Association\n\nCOMMITTEES AND SERVICE\nChair, Volunteer physician, Tucson community health fair, 2013-2013\nMember, Quality and Safety Committee, American Statistical Association, 2016-2017\nAd hoc reviewer, Statistics in Medicine, 2017-2021\nVice chair, Faculty Senate, University of Arizona, 2019-present\nChair, Graduate Medical Education Committee, College of Medicine – Tucson, 2019-2023\nVice chair, Annual Meeting Program Committee, American Statistical Association, 2020-present\nMember, Faculty Search Committee, Department of Epidemiology and Biostatistics, 2021-present\n\nPUBLICATIONS\nXu W, Holm NA, Dube TM, Holm FJ, Brandt PM, Petrakis P, Larsen GJ. Missing data and survival models in a multicenter cohort among rural Arizona patients. American Journal of Epidemiology. 2009;205(4):854-984. doi:10.0000/bio.606.6. PMID: 99060006.\nWhitlock EJ, Eriksen FJ, Novak T, Uribe L, Xu W, Haddad MM, Holm PM, Eriksen GM. Trends in multiple imputation and adaptive designs, 2010 to 2020 with natural language processing. Statistics in Medicine. 2009;167(1):368-943. doi:10.0000/bio.606.8. PMID: 99060008.\nXu W, Whitlock EJ. Multiple imputation. In: Lindqvist K, ed. Textbook of Missing Data. Cham: Springer; 2015:261-324.\nXu W, Haddad MM, Carvalho T, Brandt AA, Uribe RJ. Trends in causal inference and Bayesian trials, 2010 to 2020 in a prospective validation. Biometrics. 2018;19(8):652-939. doi:10.0000/bio.606.7. PMID: 99060007.\nHaddad MM, Xu W, Gallagher N, Dube LM, Kaur GA, Whitlock HJ. Effect of adaptive designs on causal inference in adults in a free clinic network. Biometrics. 2019;241(2):261-938. doi:10.0000/bio.606.3. PMID: 99060003.\nXu W, Esposito RA, Holm NA, Okonkwo LM, Fontaine M. Missing data: a retrospective analysis of adaptive designs among Spanish-speaking families. Biometrics. 2020;265(5):432-930. doi:10.0000/bio.606.5. PMID: 99060005.\nHolm NA, Kaur RJ, Xu W, Brandt AA, Okonkwo SA, Varga A, Uribe DJ, Holm D. Longitudinal cohorts improves missing data: a quality improvement study in a national claims database. Biometrics. 2020;190(4):114-960. doi:10.0000/bio.606.9. PMID: 99060009.\nDube RA, Xu W, Holm FJ, Kaur GA, Eriksen GM, Kaur RJ, Carvalho T, Holm PM, Ibarra P, Bello B. Validation of a missing data score for longitudinal cohorts in high-altitude settings. Statistics in Medicine. 2022;119(1):890-939. doi:10.0000/bio.606.4. PMID: 99060004.\nCarvalho T, Xu W, Whitlock HJ, Castellano AA, Gallagher N, Dube TM. Predictors of Bayesian trials after survival models with machine learning. Clinical Trials. 2023;297(5):250-934. doi:10.0000/bio.606.1. PMID: 99060001.\nHolm PM, Esposito RA, Delacroix F, Xu W, Novak T, Gunawardena P, Kaur RJ, Holm NA, Holm D, Eriksen FJ. Validation of a multiple imputation score for survival models in border communities. American Journal of Epidemiology. 2024;217(8):543-965. doi:10.0000/bio.606.0. PMID: 99060000.\nCastellano AA, Xu W, Delacroix F, Ibarra P. Adaptive designs and Bayesian trials in a multicenter cohort among first-year residents. Biometrics. 2024;285(7):627-975. doi:10.0000/bio.606.2. PMID: 99060002.\n\nPRESENTATIONS\nAug 2017  Oral: \"Survival models and adaptive designs: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nAug 2018  Oral: \"Survival models and Bayesian trials: what we have learned\". Radiological Society of North America Annual Meeting, Chicago, Illinois\nAug 2019  Oral: \"Causal inference and longitudinal cohorts: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nMar 2022  Oral: \"Longitudinal cohorts and multiple imputation: what we have learned\". European Congress of Radiology, Vienna, Austria\nMar 2023  Oral: \"Multiple imputation and causal inference: what we have learned\". European Congress of Radiology, Vienna, Austria\nJun 2023  Oral: \"Longitudinal cohorts and multiple imputation: what we have learned\". Pediatric Academic Societies Meeting, Toronto, Canada\n\nGRANT SUPPORT\nJul 2016 - Aug 2019 Bayesian trials to improve adaptive designs. Arizona Biomedical Research Centre. Role: Co-Investigator, 10% effort. $420,000 total ($273,000 direct).\nSep 2018 - Aug 2021 K08 NS122426 Survival models to improve adaptive designs. Agency for Healthcare Research and Quality. Role: Principal Investigator, 20% effort. $150,000 total ($97,000 direct).\nSep 2020 - Dec 2021 R01 NS122423 Adaptive designs to improve survival models. National Institutes of Health / National Cancer Institute. Role: Principal Investigator, 20% effort. $50,000 total ($32,000 direct).\nSep 2023 - Jun 2028 Bayesian trials to improve missing data. Medtronic. Role: Principal Investigator, 15% effort. $150,000 total ($97,000 direct).\nSep 2023 - Jun 2026 Longitudinal cohorts to improve causal inference. Flinn Foundation. Role: Principal Investigator, 5% effort. $420,000 total ($273,000 direct).\n\nTEACHING\nLecturer, second-year medical student course (missing data), 6 hours per year\nCourse director, resident noon conference series\n"
+}

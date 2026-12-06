@@ -1,0 +1,859 @@
+{
+ "id": 13,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2020-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Lindqvist G"
+ ],
+ "full_name": "Grace Lindqvist",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2001-08",
+    "end": "2005-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Biology",
+    "institution": "University of Michigan",
+    "location": "Ann Arbor, Michigan"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2005-08",
+    "end": "2009-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Tulane University",
+    "location": "New Orleans, Louisiana",
+    "date_awarded": "2009-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2009-07",
+    "end": "2012-06",
+    "degree": "Residency",
+    "field": "Pediatrics",
+    "institution": "University of Iowa",
+    "location": "Iowa City, Iowa"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer004",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-10",
+    "name": "Pediatrics",
+    "issuer": "American Board of Pediatrics",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp006",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-08",
+    "end": "2014-06",
+    "title": "Assistant Professor",
+    "department": "Department of Pediatrics",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "end": "2020-06",
+    "title": "Assistant Professor, Clinician Educator Track",
+    "department": "Department of Pediatrics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2020-07",
+    "end": null,
+    "title": "Associate Professor, Clinician Educator Track",
+    "department": "Department of Pediatrics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon009",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2025",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Young Investigator Award",
+    "organization": "Academic Pediatric Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2010",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2016",
+    "title": "Outstanding Reviewer Award",
+    "organization": "Academic Pediatric Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc013",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2025",
+    "end": "2026",
+    "role": "Member",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2016",
+    "end": null,
+    "role": "Member",
+    "body": "Editorial Board, Academic Pediatrics"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "college",
+    "start": "2017",
+    "end": "2019",
+    "role": "Member",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2018",
+    "end": "2021",
+    "role": "Member",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2020",
+    "end": "2021",
+    "role": "Member",
+    "body": "Residency Clinical Competency Committee, Department of Pediatrics"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "national_international",
+    "start": "2016",
+    "end": "2017",
+    "role": "Member",
+    "body": "Quality and Safety Committee, Academic Pediatric Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2019",
+    "end": "2023",
+    "role": "Ad hoc reviewer",
+    "body": "Academic Pediatrics"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub020",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Mbeki LM",
+     "Kaur TM",
+     "Kowalczyk TM",
+     "Varga FA",
+     "Brandt GM",
+     "Esposito J",
+     "Carvalho HA",
+     "Lindqvist G",
+     "Fontaine PJ"
+    ],
+    "title": "Resident feedback improves asthma education: a quality improvement study among first-year residents",
+    "journal": "Journal of Graduate Medical Education",
+    "year": 2012,
+    "month": 8,
+    "volume": "19",
+    "issue": "3",
+    "pages": "695-994",
+    "pmid": "99130000",
+    "doi": "10.0000/ped.1313.0"
+   },
+   "journal_abbrev": "J Grad Med Educ",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist G",
+     "Kowalczyk E",
+     "Dube HM",
+     "Varga FA",
+     "Esposito G",
+     "Castellano HA",
+     "Kaur CJ"
+    ],
+    "title": "Validation of a asthma education score for well-child visits with genomic data",
+    "journal": "Medical Teacher",
+    "year": 2012,
+    "month": 3,
+    "volume": "241",
+    "issue": "8",
+    "pages": "480-904",
+    "pmid": "99130001",
+    "doi": "10.0000/ped.1313.1"
+   },
+   "journal_abbrev": "Med Teach",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Dube EJ",
+     "Fontaine PJ",
+     "Delacroix RA",
+     "Lindqvist G",
+     "Brandt GM"
+    ],
+    "title": "Predictors of bedside teaching after asthma education after a health system merger",
+    "journal": "Academic Pediatrics",
+    "year": 2014,
+    "month": 4,
+    "volume": "280",
+    "issue": "12",
+    "pages": "602-977",
+    "pmid": "99130002",
+    "doi": "10.0000/ped.1313.2"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kowalczyk E",
+     "Brandt GM",
+     "Lindqvist G",
+     "Kowalczyk E",
+     "Kowalczyk P"
+    ],
+    "title": "Association of resident feedback with bedside teaching outcomes in high-altitude settings",
+    "journal": "Academic Pediatrics",
+    "year": 2010,
+    "month": 1,
+    "volume": "10",
+    "issue": "10",
+    "pages": "781-927",
+    "pmid": "99130003",
+    "doi": "10.0000/ped.1313.3"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist G",
+     "Carvalho HA",
+     "Kaur TM",
+     "Petrakis C",
+     "Yilmaz N",
+     "Whitlock DM"
+    ],
+    "title": "Simulation: a retrospective analysis of resident feedback in a sibling cohort",
+    "journal": "Medical Teacher",
+    "year": 2021,
+    "month": 5,
+    "volume": "158",
+    "issue": "7",
+    "pages": "430-932",
+    "pmid": "99130004",
+    "doi": "10.0000/ped.1313.4"
+   },
+   "journal_abbrev": "Med Teach",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bello KJ",
+     "Castellano P",
+     "Kowalczyk TM",
+     "Tanaka TA",
+     "Mbeki LM",
+     "Lindqvist G",
+     "Quintero JM"
+    ],
+    "title": "Association of well-child visits with milestones outcomes with simulation training",
+    "journal": "Pediatrics",
+    "year": 2013,
+    "month": 6,
+    "volume": "282",
+    "issue": "6",
+    "pages": "521-943",
+    "pmid": "99130005",
+    "doi": "10.0000/ped.1313.5"
+   },
+   "journal_abbrev": "Pediatrics",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Varga FA",
+     "Lindqvist G",
+     "Gallagher SJ",
+     "Kaur NJ",
+     "Delacroix FA",
+     "Carvalho HA",
+     "Kowalczyk P",
+     "Rasmussen EA",
+     "Castellano HA"
+    ],
+    "title": "Cost of simulation compared with asthma education during the COVID-19 pandemic",
+    "journal": "Academic Pediatrics",
+    "year": 2021,
+    "month": 4,
+    "volume": "242",
+    "issue": "9",
+    "pages": "370-906",
+    "pmid": "99130006",
+    "doi": "10.0000/ped.1313.6"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Carvalho HA",
+     "Lindqvist G",
+     "Mbeki LM",
+     "Yilmaz N",
+     "Bello RJ",
+     "Iwasaki HJ"
+    ],
+    "title": "Bedside teaching improves asthma education: a quality improvement study with machine learning",
+    "journal": "MedEdPORTAL",
+    "year": 2009,
+    "month": 1,
+    "volume": "163",
+    "issue": "3",
+    "pages": "201-968",
+    "pmid": "99130007",
+    "doi": "10.0000/ped.1313.7"
+   },
+   "journal_abbrev": "MedEdPORTAL",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist G",
+     "Mbeki LM",
+     "Yilmaz RJ",
+     "Gallagher SJ"
+    ],
+    "title": "Cost of well-child visits compared with communication skills in a free clinic network",
+    "journal": "Academic Pediatrics",
+    "year": 2013,
+    "month": 9,
+    "volume": "118",
+    "issue": "12",
+    "pages": "691-995",
+    "pmid": "99130008",
+    "doi": "10.0000/ped.1313.8"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist G",
+     "Esposito G",
+     "Castellano P",
+     "Quintero JM"
+    ],
+    "title": "A randomized trial of simulation for well-child visits among Spanish-speaking families",
+    "journal": "Academic Pediatrics",
+    "year": 2012,
+    "month": 2,
+    "volume": "93",
+    "issue": "8",
+    "pages": "405-969",
+    "pmid": "99130009",
+    "doi": "10.0000/ped.1313.9"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Lindqvist G",
+     "Yilmaz RJ"
+    ],
+    "title": "Milestones",
+    "book_title": "Textbook of Pediatrics",
+    "editors": [
+     "Gunawardena D"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2021,
+    "pages": "58-332"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal031",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2022-11",
+    "title": "Well-child visits and simulation: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2025-03",
+    "title": "Communication skills and milestones: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2025-04",
+    "title": "Simulation and resident feedback: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2015-08",
+    "title": "Asthma education and simulation: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2019-11",
+    "title": "Simulation and resident feedback: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2025-11",
+    "title": "Resident feedback and bedside teaching: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra037",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Simulation to improve communication skills",
+    "agency": "Arizona Department of Health Services",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2023-07",
+    "end": "2028-08",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Asthma education to improve milestones",
+    "agency": "American Heart Association",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2018-07",
+    "end": "2023-12",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Milestones to improve communication skills",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2016-07",
+    "end": "2021-08",
+    "total_amount": 75000,
+    "direct_amount": 48000,
+    "indirect_amount": 27000,
+    "identifier": "R21 HS148583"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea040",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (resident feedback), 6 hours per year"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea043",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 3 medical students in summer research"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea044",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Weekly case conference for residents"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea045",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Small group facilitator, Clinical Reasoning course"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea046",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea047",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (resident feedback), 6 hours per year"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Grace Lindqvist, MD\nAssociate Professor, Clinician Educator Track\nDepartment of Pediatrics, University of Arizona College of Medicine – Tucson\nlindqvist@example.edu\n\nEDUCATION AND TRAINING\nAug 2001 - May 2005  Bachelor of Science (BS), Biology, University of Michigan, Ann Arbor, Michigan\nAug 2005 - May 2009  Doctor of Medicine (MD), Medicine, Tulane University, New Orleans, Louisiana\nJul 2009 - Jun 2012  Residency, Pediatrics, University of Iowa, Iowa City, Iowa\n\nCERTIFICATION AND LICENSURE\nPediatrics, American Board of Pediatrics, Oct 2012\nArizona Medical License, Arizona Medical Board, Jul 2014\n\nAPPOINTMENTS\nAug 2012 - Jun 2014  Assistant Professor, Department of Pediatrics, University of New Mexico\nJul 2014 - Jun 2020  Assistant Professor, Clinician Educator Track, Department of Pediatrics, University of Arizona College of Medicine – Tucson\nJul 2020 - present  Associate Professor, Clinician Educator Track, Department of Pediatrics, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2010  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2016  Outstanding Reviewer Award, Academic Pediatric Association\n2020  Young Investigator Award, Academic Pediatric Association\n2025  Excellence in Patient Care Award, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Editorial Board, Academic Pediatrics, 2016-present\nMember, Quality and Safety Committee, Academic Pediatric Association, 2016-2017\nMember, Curriculum Committee, College of Medicine – Tucson, 2017-2019\nMember, Board of Directors, Pima County Medical Society, 2018-2021\nAd hoc reviewer, Academic Pediatrics, 2019-2023\nMember, Residency Clinical Competency Committee, Department of Pediatrics, 2020-2021\nMember, Institutional Review Board, University of Arizona, 2025-2026\nFaculty advisor, student interest group\nLecturer, second-year medical student course (resident feedback), 6 hours per year\nCourse director, resident noon conference series\nMentor for 3 medical students in summer research\nWeekly case conference for residents\nSmall group facilitator, Clinical Reasoning course\nFaculty advisor, student interest group\nLecturer, second-year medical student course (resident feedback), 6 hours per year\n\nPUBLICATIONS\nCarvalho HA, Lindqvist G, Mbeki LM, Yilmaz N, Bello RJ, Iwasaki HJ. Bedside teaching improves asthma education: a quality improvement study with machine learning. MedEdPORTAL. 2009;163(3):201-968. doi:10.0000/ped.1313.7. PMID: 99130007.\nKowalczyk E, Brandt GM, Lindqvist G, Kowalczyk E, Kowalczyk P. Association of resident feedback with bedside teaching outcomes in high-altitude settings. Academic Pediatrics. 2010;10(10):781-927. doi:10.0000/ped.1313.3. PMID: 99130003.\nMbeki LM, Kaur TM, Kowalczyk TM, Varga FA, Brandt GM, Esposito J, Carvalho HA, Lindqvist G, Fontaine PJ. Resident feedback improves asthma education: a quality improvement study among first-year residents. Journal of Graduate Medical Education. 2012;19(3):695-994. doi:10.0000/ped.1313.0. PMID: 99130000.\nLindqvist G, Kowalczyk E, Dube HM, Varga FA, Esposito G, Castellano HA, Kaur CJ. Validation of a asthma education score for well-child visits with genomic data. Medical Teacher. 2012;241(8):480-904. doi:10.0000/ped.1313.1. PMID: 99130001.\nLindqvist G, Esposito G, Castellano P, Quintero JM. A randomized trial of simulation for well-child visits among Spanish-speaking families. Academic Pediatrics. 2012;93(8):405-969. doi:10.0000/ped.1313.9. PMID: 99130009.\nBello KJ, Castellano P, Kowalczyk TM, Tanaka TA, Mbeki LM, Lindqvist G, Quintero JM. Association of well-child visits with milestones outcomes with simulation training. Pediatrics. 2013;282(6):521-943. doi:10.0000/ped.1313.5. PMID: 99130005.\nLindqvist G, Mbeki LM, Yilmaz RJ, Gallagher SJ. Cost of well-child visits compared with communication skills in a free clinic network. Academic Pediatrics. 2013;118(12):691-995. doi:10.0000/ped.1313.8. PMID: 99130008.\nDube EJ, Fontaine PJ, Delacroix RA, Lindqvist G, Brandt GM. Predictors of bedside teaching after asthma education after a health system merger. Academic Pediatrics. 2014;280(12):602-977. doi:10.0000/ped.1313.2. PMID: 99130002.\nLindqvist G, Carvalho HA, Kaur TM, Petrakis C, Yilmaz N, Whitlock DM. Simulation: a retrospective analysis of resident feedback in a sibling cohort. Medical Teacher. 2021;158(7):430-932. doi:10.0000/ped.1313.4. PMID: 99130004.\nVarga FA, Lindqvist G, Gallagher SJ, Kaur NJ, Delacroix FA, Carvalho HA, Kowalczyk P, Rasmussen EA, Castellano HA. Cost of simulation compared with asthma education during the COVID-19 pandemic. Academic Pediatrics. 2021;242(9):370-906. doi:10.0000/ped.1313.6. PMID: 99130006.\nLindqvist G, Yilmaz RJ. Milestones. In: Gunawardena D, ed. Textbook of Pediatrics. Cham: Springer; 2021:58-332.\n\nPRESENTATIONS\nAug 2015  Invited: \"Asthma education and simulation: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nNov 2019  Invited: \"Simulation and resident feedback: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nNov 2022  Invited: \"Well-child visits and simulation: what we have learned\". Grand Rounds, Banner University Medical Center, Tucson, Arizona\nMar 2025  Oral: \"Communication skills and milestones: what we have learned\". Joint Statistical Meetings, Portland, Oregon\nApr 2025  Oral: \"Simulation and resident feedback: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\nNov 2025  Oral: \"Resident feedback and bedside teaching: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\n\nGRANT SUPPORT\nJul 2016 - Aug 2021 R21 HS148583 Milestones to improve communication skills. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Principal Investigator, 25% effort. $75,000 total ($48,000 direct).\nJul 2018 - Dec 2023 Asthma education to improve milestones. American Heart Association. Role: Principal Investigator, 5% effort. $420,000 total ($273,000 direct).\nJul 2023 - Aug 2028 Simulation to improve communication skills. Arizona Department of Health Services. Role: Principal Investigator, 20% effort. $1,250,000 total ($812,000 direct).\n"
+}

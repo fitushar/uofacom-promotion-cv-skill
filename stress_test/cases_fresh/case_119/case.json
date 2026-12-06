@@ -1,0 +1,31 @@
+{
+ "id": 119,
+ "model": "sonnet",
+ "mode": "flat",
+ "persona": "ChatGPT Project user switching from clinical to tenure track",
+ "format": "non_clinical",
+ "track": "tenure",
+ "traps": [],
+ "files": [
+  [
+   "Nwosu_CV.md",
+   "md"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 4
+}

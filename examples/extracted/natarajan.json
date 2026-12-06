@@ -371,7 +371,7 @@
       "agency": "National Institutes of Health / National Cancer Institute",
       "role": "Principal Investigator",
       "percent_effort": 30,
-      "co_pis": [],
+      "co_pis": "none",
       "start": "2021-09",
       "end": "2026-08",
       "total_amount": 3100000,
@@ -387,7 +387,6 @@
       "pi": "Feld J",
       "role": "Co-Investigator",
       "percent_effort": 10,
-      "co_pis": [],
       "start": "2020-04",
       "end": "2025-03"
     },
@@ -398,7 +397,6 @@
       "agency": "University of Arizona Cancer Center (pilot award)",
       "role": "Principal Investigator",
       "percent_effort": 5,
-      "co_pis": [],
       "start": "2019",
       "end": "2020",
       "direct_amount": 50000

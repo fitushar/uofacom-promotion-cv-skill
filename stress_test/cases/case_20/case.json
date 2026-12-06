@@ -1,0 +1,31 @@
+{
+ "id": 20,
+ "model": "sonnet",
+ "mode": "nopython",
+ "persona": "Gemini Gem user where code cannot run",
+ "format": "clinical",
+ "track": "clinical",
+ "traps": [],
+ "files": [
+  [
+   "Petrakis_CV.txt",
+   "txt"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 3,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 7,
+  "presentations": 4,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 4
+}

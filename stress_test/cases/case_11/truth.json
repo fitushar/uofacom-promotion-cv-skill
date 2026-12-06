@@ -1,0 +1,3341 @@
+{
+ "id": 11,
+ "format": "non_clinical",
+ "track": "tenure",
+ "rank_start": "2009-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Haddad SK"
+ ],
+ "full_name": "Samir Haddad",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1985-08",
+    "end": "1989-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Chemistry",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1989-08",
+    "end": "1993-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Vanderbilt University",
+    "location": "Nashville, Tennessee",
+    "date_awarded": "1993-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1993-07",
+    "end": "1996-06",
+    "degree": "Residency",
+    "field": "Diagnostic Radiology",
+    "institution": "University of Michigan",
+    "location": "Ann Arbor, Michigan"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1996-07",
+    "end": "1997-06",
+    "degree": "Fellowship",
+    "field": "Neuroradiology",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "1997-10",
+    "name": "Diagnostic Radiology",
+    "issuer": "American Board of Radiology",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2002-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "1997-08",
+    "end": "2002-06",
+    "title": "Assistant Professor",
+    "department": "Department of Radiology",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2002-07",
+    "end": "2009-06",
+    "title": "Associate Professor, Tenure Track",
+    "department": "Department of Medical Imaging",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2009-07",
+    "end": null,
+    "title": "Professor, Tenure Track",
+    "department": "Department of Medical Imaging",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2000",
+    "title": "Early Career Investigator Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2015",
+    "title": "Distinguished Service Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2018",
+    "title": "Faculty Mentor Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2025",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon014",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2000",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon015",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2012",
+    "title": "Young Investigator Award",
+    "organization": "American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon016",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2001",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon017",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2019",
+    "title": "Outstanding Reviewer Award",
+    "organization": "American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2014",
+    "end": "2018",
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "department",
+    "start": "2011",
+    "end": "2011",
+    "role": "Member",
+    "body": "Faculty Search Committee, Department of Medical Imaging"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2024",
+    "end": null,
+    "role": "Member",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc021",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2022",
+    "end": "2025",
+    "role": "Chair",
+    "body": "Editorial Board, Radiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc022",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2011",
+    "end": null,
+    "role": "Member",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc023",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "local_state",
+    "start": "2015",
+    "end": "2015",
+    "role": "Chair",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc024",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2024",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Residency Clinical Competency Committee, Department of Medical Imaging"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc025",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2023",
+    "end": null,
+    "role": "Chair",
+    "body": "Quality and Safety Committee, American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc026",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2022",
+    "end": null,
+    "role": "Ad hoc reviewer",
+    "body": "Radiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc027",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2009",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc028",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "local_state",
+    "start": "2008",
+    "end": "2011",
+    "role": "Member",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc029",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2020",
+    "end": "2024",
+    "role": "Member",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc030",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2024",
+    "end": null,
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc031",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2021",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Faculty Search Committee, Department of Medical Imaging"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub032",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Petrakis H",
+     "Xu TA",
+     "Ferreira RJ"
+    ],
+    "title": "Trends in CT perfusion and contrast dose, 2010 to 2020 at a safety-net hospital",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2006,
+    "month": 7,
+    "volume": "120",
+    "issue": "1",
+    "pages": "254-951",
+    "pmid": "99110000",
+    "doi": "10.0000/rad.1111.0"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub033",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Eriksen KM",
+     "Yilmaz LA",
+     "Szabo HA",
+     "Ibarra MJ",
+     "Yilmaz JA",
+     "Novak GM"
+    ],
+    "title": "Deep learning triage and CT perfusion in a multicenter cohort in a pragmatic cluster trial",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2017,
+    "month": 12,
+    "volume": "195",
+    "issue": "2",
+    "pages": "772-973",
+    "pmid": "99110001",
+    "doi": "10.0000/rad.1111.1"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub034",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Achebe RA",
+     "Holm RM",
+     "Ibarra AJ",
+     "Kowalczyk JM",
+     "Larsen D"
+    ],
+    "title": "Effect of diffusion imaging on contrast dose in adults after a health system merger",
+    "journal": "Academic Radiology",
+    "year": 2005,
+    "month": 4,
+    "volume": "71",
+    "issue": "10",
+    "pages": "545-942",
+    "pmid": "99110002",
+    "doi": "10.0000/rad.1111.2"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub035",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Yilmaz LA",
+     "Eriksen KM",
+     "Achebe RA",
+     "Yilmaz JA",
+     "Ferreira RJ",
+     "Jovanovic MJ",
+     "Rasmussen BM",
+     "Whitlock TJ",
+     "Larsen D"
+    ],
+    "title": "Association of deep learning triage with stroke outcomes in a learning health system",
+    "journal": "Academic Radiology",
+    "year": 2004,
+    "month": 1,
+    "volume": "16",
+    "issue": "5",
+    "pages": "730-929",
+    "pmid": "99110003",
+    "doi": "10.0000/rad.1111.3"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub036",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Ibarra AJ",
+     "Carvalho EA",
+     "Novak GM",
+     "Xu TA",
+     "Szabo BA",
+     "Lindqvist KA"
+    ],
+    "title": "CT perfusion improves contrast dose: a quality improvement study across three academic centers",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2016,
+    "month": 12,
+    "volume": "75",
+    "issue": "5",
+    "pages": "723-946",
+    "pmid": "99110004",
+    "doi": "10.0000/rad.1111.4"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub037",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Ibarra MJ",
+     "Petrakis H",
+     "Larsen D",
+     "Eriksen KM",
+     "Rasmussen BM",
+     "Carvalho EA",
+     "Esposito KM",
+     "Carvalho H"
+    ],
+    "title": "Effect of glioma on CT perfusion in adults among Spanish-speaking families",
+    "journal": "Journal of the American College of Radiology",
+    "year": 1994,
+    "month": 4,
+    "volume": "208",
+    "issue": "2",
+    "pages": "633-968",
+    "pmid": "99110005",
+    "doi": "10.0000/rad.1111.5"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub038",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ibarra AJ",
+     "Yilmaz KA",
+     "Xu KM",
+     "Ibarra MJ",
+     "Rasmussen DM",
+     "Petrakis EA",
+     "Rasmussen BM",
+     "Eriksen KM",
+     "Haddad SK",
+     "Carvalho H"
+    ],
+    "title": "Effect of CT perfusion on MRI in adults among night-shift clinicians",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2010,
+    "month": 2,
+    "volume": "41",
+    "issue": "4",
+    "pages": "731-918",
+    "pmid": "99110006",
+    "doi": "10.0000/rad.1111.6"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 8,
+   "flags": []
+  },
+  {
+   "id": "pub039",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Gunawardena K",
+     "Ferreira RJ",
+     "Lindqvist KA",
+     "Brandt LA",
+     "Fontaine TA"
+    ],
+    "title": "Validation of a spine imaging score for head CT during heat waves",
+    "journal": "Academic Radiology",
+    "year": 2019,
+    "month": 3,
+    "volume": "289",
+    "issue": "8",
+    "pages": "728-909",
+    "pmid": "99110007",
+    "doi": "10.0000/rad.1111.7"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub040",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Lindqvist HA",
+     "Brandt DJ",
+     "Fontaine TA"
+    ],
+    "title": "Association of head CT with spine imaging outcomes in an academic emergency department",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2012,
+    "month": 2,
+    "volume": "259",
+    "issue": "8",
+    "pages": "419-988",
+    "pmid": "99110008",
+    "doi": "10.0000/rad.1111.8"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub041",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen DJ",
+     "Haddad SK",
+     "Tanaka GA",
+     "Eriksen KM",
+     "Novak GM",
+     "Petrakis H",
+     "Szabo BA",
+     "Achebe RA",
+     "Brandt LA",
+     "Yilmaz KA"
+    ],
+    "title": "Diffusion imaging: a retrospective analysis of CT perfusion with wearable sensors",
+    "journal": "Academic Radiology",
+    "year": 1994,
+    "month": 1,
+    "volume": "91",
+    "issue": "6",
+    "pages": "694-904",
+    "pmid": "99110009",
+    "doi": "10.0000/rad.1111.9"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub042",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "accepted",
+    "authors": [
+     "Holm RM",
+     "Ibarra MJ",
+     "Yilmaz KA",
+     "Haddad SK",
+     "Fontaine L"
+    ],
+    "title": "Validation of a spine imaging score for glioma in a prospective validation",
+    "journal": "Radiology",
+    "year": 2026
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub043",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Jovanovic MJ",
+     "Kowalczyk JM",
+     "Gunawardena K",
+     "Bello FA",
+     "Petrakis FA",
+     "Haddad SK",
+     "Fontaine L"
+    ],
+    "title": "A randomized trial of head CT for stroke using statewide registry data",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2020,
+    "month": 12,
+    "volume": "129",
+    "issue": "1",
+    "pages": "362-949",
+    "pmid": "99110011",
+    "doi": "10.0000/rad.1111.11"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub044",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen BM",
+     "Larsen D",
+     "Petrakis H",
+     "Bello FA",
+     "Gunawardena K",
+     "Kowalczyk JM",
+     "Haddad SK",
+     "Achebe RA"
+    ],
+    "title": "Predictors of stroke after spine imaging in a quality collaborative",
+    "journal": "Radiology",
+    "year": 2013,
+    "month": 12,
+    "volume": "42",
+    "issue": "6",
+    "pages": "582-917",
+    "pmid": "99110012",
+    "doi": "10.0000/rad.1111.12"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 6,
+   "flags": []
+  },
+  {
+   "id": "pub045",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Fontaine TA",
+     "Haddad SK",
+     "Szabo HA",
+     "Gunawardena EA",
+     "Brandt FM",
+     "Carvalho H",
+     "Xu TA",
+     "Tanaka GA",
+     "Larsen D",
+     "Carvalho EA"
+    ],
+    "title": "A randomized trial of diffusion imaging for head CT among first-year residents",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2002,
+    "month": 2,
+    "volume": "205",
+    "issue": "2",
+    "pages": "512-944",
+    "pmid": "99110013",
+    "doi": "10.0000/rad.1111.13"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub046",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Larsen D",
+     "Haddad SK",
+     "Jovanovic MJ",
+     "Petrakis EA",
+     "Ibarra MJ",
+     "Achebe RA",
+     "Xu TA"
+    ],
+    "title": "Effect of stroke on deep learning triage in adults at an urban trauma center",
+    "journal": "Radiology",
+    "year": 1994,
+    "month": 8,
+    "volume": "201",
+    "issue": "2",
+    "pages": "234-973",
+    "pmid": "99110014",
+    "doi": "10.0000/rad.1111.14"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub047",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Gunawardena EA",
+     "Haddad SK",
+     "Petrakis FA",
+     "Fontaine TA",
+     "Lindqvist KA",
+     "Bello FA"
+    ],
+    "title": "Association of contrast dose with stroke outcomes with genomic data",
+    "journal": "American Journal of Neuroradiology",
+    "year": 1999,
+    "month": 1,
+    "volume": "116",
+    "issue": "5",
+    "pages": "302-912",
+    "pmid": "99110015",
+    "doi": "10.0000/rad.1111.15"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub048",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Jovanovic MJ",
+     "Ibarra AJ",
+     "Rasmussen DJ",
+     "Xu KM",
+     "Petrakis FA",
+     "Ferreira RJ",
+     "Petrakis EA"
+    ],
+    "title": "Validation of a diffusion imaging score for deep learning triage during the COVID-19 pandemic",
+    "journal": "Radiology",
+    "year": 2020,
+    "month": 8,
+    "volume": "180",
+    "issue": "10",
+    "pages": "824-917",
+    "pmid": "99110016",
+    "doi": "10.0000/rad.1111.16"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub049",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Uribe NM",
+     "Haddad SK",
+     "Petrakis FA",
+     "Fontaine TM",
+     "Szabo HA"
+    ],
+    "title": "Deep learning triage improves CT perfusion: a quality improvement study with simulation training",
+    "journal": "American Journal of Neuroradiology",
+    "year": 1997,
+    "month": 6,
+    "volume": "109",
+    "issue": "11",
+    "pages": "788-914",
+    "pmid": "99110017",
+    "doi": "10.0000/rad.1111.17"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub050",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe RA",
+     "Haddad SK",
+     "Eriksen KM",
+     "Petrakis EA",
+     "Lindqvist HA",
+     "Ibarra AJ"
+    ],
+    "title": "Stroke improves deep learning triage: a quality improvement study in older veterans",
+    "journal": "American Journal of Neuroradiology",
+    "year": 1997,
+    "month": 6,
+    "volume": "98",
+    "issue": "1",
+    "pages": "370-920",
+    "pmid": "99110018",
+    "doi": "10.0000/rad.1111.18"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub051",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Carvalho H",
+     "Lindqvist KA",
+     "Brandt FM",
+     "Rasmussen DJ"
+    ],
+    "title": "Cost of stroke compared with head CT in a stepped-wedge design",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2006,
+    "month": 10,
+    "volume": "132",
+    "issue": "2",
+    "pages": "141-989",
+    "pmid": "99110019",
+    "doi": "10.0000/rad.1111.19"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub052",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Petrakis EA",
+     "Gunawardena EA",
+     "Ibarra AJ",
+     "Xu TA",
+     "Brandt DJ",
+     "Carvalho EA",
+     "Uribe NM",
+     "Whitlock TJ"
+    ],
+    "title": "Trends in contrast dose and spine imaging, 2010 to 2020 among nurses and physicians",
+    "journal": "Academic Radiology",
+    "year": 2003,
+    "month": 4,
+    "volume": "271",
+    "issue": "11",
+    "pages": "537-917",
+    "pmid": "99110020",
+    "doi": "10.0000/rad.1111.20"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub053",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen DM",
+     "Gunawardena EA",
+     "Szabo BA",
+     "Achebe RA",
+     "Yilmaz LA",
+     "Jovanovic MJ",
+     "Xu TA",
+     "Haddad SK",
+     "Rasmussen BM"
+    ],
+    "title": "Validation of a glioma score for spine imaging in a sibling cohort",
+    "journal": "American Journal of Roentgenology",
+    "year": 2016,
+    "month": 10,
+    "volume": "229",
+    "issue": "5",
+    "pages": "709-965",
+    "pmid": "99110021",
+    "doi": "10.0000/rad.1111.21"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub054",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Gunawardena K",
+     "Haddad SK",
+     "Ferreira RJ",
+     "Petrakis EA",
+     "Whitlock TJ",
+     "Larsen D",
+     "Yilmaz KA"
+    ],
+    "title": "Association of glioma with contrast dose outcomes using electronic health records",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2021,
+    "month": 6,
+    "volume": "247",
+    "issue": "8",
+    "pages": "141-982",
+    "pmid": "99110022",
+    "doi": "10.0000/rad.1111.22"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub055",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Uribe NM",
+     "Szabo HA",
+     "Haddad SK",
+     "Yilmaz KA"
+    ],
+    "title": "Validation of a diffusion imaging score for head CT with machine learning",
+    "journal": "Academic Radiology",
+    "year": 2014,
+    "month": 2,
+    "volume": "229",
+    "issue": "11",
+    "pages": "633-945",
+    "pmid": "99110023",
+    "doi": "10.0000/rad.1111.23"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub056",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Achebe RA",
+     "Petrakis EA",
+     "Xu TA",
+     "Whitlock TJ",
+     "Rasmussen BM",
+     "Rasmussen DJ"
+    ],
+    "title": "Trends in deep learning triage and MRI, 2010 to 2020 in a national claims database",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2002,
+    "month": 12,
+    "volume": "152",
+    "issue": "6",
+    "pages": "559-997",
+    "pmid": "99110024",
+    "doi": "10.0000/rad.1111.24"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub057",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Bello FA",
+     "Xu TA",
+     "Petrakis EA",
+     "Ferreira RJ",
+     "Petrakis FA",
+     "Gunawardena EA",
+     "Tanaka GA"
+    ],
+    "title": "Trends in glioma and deep learning triage, 2010 to 2020 with natural language processing",
+    "journal": "Radiology",
+    "year": 2009,
+    "month": 5,
+    "volume": "84",
+    "issue": "9",
+    "pages": "329-967",
+    "pmid": "99110025",
+    "doi": "10.0000/rad.1111.25"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub058",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Novak GM",
+     "Ibarra MJ",
+     "Carvalho H",
+     "Petrakis EA",
+     "Haddad SK",
+     "Eriksen KM"
+    ],
+    "title": "Trends in deep learning triage and spine imaging, 2010 to 2020 in border communities",
+    "journal": "Radiology",
+    "year": 2002,
+    "month": 5,
+    "volume": "203",
+    "issue": "2",
+    "pages": "395-914",
+    "pmid": "99110026",
+    "doi": "10.0000/rad.1111.26"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub059",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Larsen D",
+     "Brandt DJ",
+     "Lindqvist HA"
+    ],
+    "title": "Cost of stroke compared with head CT among rural Arizona patients",
+    "journal": "Academic Radiology",
+    "year": 2018,
+    "month": 4,
+    "volume": "33",
+    "issue": "6",
+    "pages": "837-910",
+    "pmid": "99110027",
+    "doi": "10.0000/rad.1111.27"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub060",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist HA",
+     "Fontaine TM",
+     "Esposito KM",
+     "Haddad SK",
+     "Szabo BA"
+    ],
+    "title": "Predictors of CT perfusion after diffusion imaging in a desert climate",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2010,
+    "month": 6,
+    "volume": "242",
+    "issue": "12",
+    "pages": "508-928",
+    "pmid": "99110028",
+    "doi": "10.0000/rad.1111.28"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub061",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Yilmaz KA",
+     "Haddad SK",
+     "Rasmussen DJ",
+     "Petrakis H",
+     "Yilmaz JA",
+     "Yilmaz LA",
+     "Ibarra AJ",
+     "Holm RM",
+     "Fontaine TM"
+    ],
+    "title": "A randomized trial of MRI for stroke with patient navigators",
+    "journal": "Radiology",
+    "year": 1998,
+    "month": 3,
+    "volume": "271",
+    "issue": "10",
+    "pages": "879-926",
+    "pmid": "99110029",
+    "doi": "10.0000/rad.1111.29"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub062",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Yilmaz KA",
+     "Rasmussen DJ",
+     "Larsen D",
+     "Gunawardena K"
+    ],
+    "title": "Effect of contrast dose on diffusion imaging in adults in pregnant patients",
+    "journal": "Journal of the American College of Radiology",
+    "year": 1994,
+    "month": 8,
+    "volume": "191",
+    "issue": "11",
+    "pages": "194-996",
+    "pmid": "99110030",
+    "doi": "10.0000/rad.1111.30"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub063",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist KA",
+     "Gunawardena EA",
+     "Szabo BA",
+     "Lindqvist HA",
+     "Whitlock TJ",
+     "Petrakis H",
+     "Brandt DJ",
+     "Ibarra AJ",
+     "Haddad SK",
+     "Xu TA"
+    ],
+    "title": "Spine imaging improves MRI: a quality improvement study in a tribal health partnership",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2018,
+    "month": 5,
+    "volume": "104",
+    "issue": "10",
+    "pages": "184-920",
+    "pmid": "99110031",
+    "doi": "10.0000/rad.1111.31"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 8,
+   "flags": []
+  },
+  {
+   "id": "pub064",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Holm RM",
+     "Esposito KM",
+     "Kowalczyk JM",
+     "Carvalho EA",
+     "Petrakis FA",
+     "Achebe RA"
+    ],
+    "title": "Diffusion imaging improves stroke: a quality improvement study after Medicaid expansion",
+    "journal": "American Journal of Roentgenology",
+    "year": 1997,
+    "month": 11,
+    "volume": "115",
+    "issue": "3",
+    "pages": "848-952",
+    "pmid": "99110032",
+    "doi": "10.0000/rad.1111.32"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub065",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Bello FA",
+     "Lindqvist HA",
+     "Brandt FM",
+     "Esposito KM",
+     "Ferreira RJ",
+     "Uribe NM",
+     "Rasmussen DJ",
+     "Whitlock TJ",
+     "Eriksen KM"
+    ],
+    "title": "Trends in contrast dose and stroke, 2010 to 2020 in a free clinic network",
+    "journal": "Radiology",
+    "year": 2003,
+    "month": 7,
+    "volume": "102",
+    "issue": "6",
+    "pages": "277-960",
+    "pmid": "99110033",
+    "doi": "10.0000/rad.1111.33"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub066",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Ferreira RJ",
+     "Xu TA",
+     "Rasmussen DM",
+     "Achebe RA",
+     "Fontaine L",
+     "Brandt LA",
+     "Holm RM"
+    ],
+    "title": "Deep learning triage improves diffusion imaging: a quality improvement study after policy changes",
+    "journal": "Journal of the American College of Radiology",
+    "year": 1997,
+    "month": 2,
+    "volume": "203",
+    "issue": "9",
+    "pages": "661-903",
+    "pmid": "99110034",
+    "doi": "10.0000/rad.1111.34"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub067",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Carvalho EA",
+     "Esposito KM",
+     "Szabo HA",
+     "Xu TA",
+     "Fontaine TA",
+     "Kowalczyk JM",
+     "Tanaka GA"
+    ],
+    "title": "Effect of spine imaging on glioma in adults at community hospitals",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2020,
+    "month": 7,
+    "volume": "169",
+    "issue": "1",
+    "pages": "256-902",
+    "pmid": "99110035",
+    "doi": "10.0000/rad.1111.35"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub068",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Yilmaz LA",
+     "Xu TA",
+     "Xu KM",
+     "Novak GM",
+     "Eriksen KM",
+     "Petrakis FA",
+     "Ferreira RJ",
+     "Uribe NM"
+    ],
+    "title": "Cost of CT perfusion compared with MRI in a telehealth program",
+    "journal": "Radiology",
+    "year": 1995,
+    "month": 3,
+    "volume": "266",
+    "issue": "3",
+    "pages": "780-938",
+    "pmid": "99110036",
+    "doi": "10.0000/rad.1111.36"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub069",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Fontaine TM",
+     "Yilmaz KA",
+     "Whitlock TJ",
+     "Bello FA",
+     "Haddad SK",
+     "Achebe RA"
+    ],
+    "title": "Head CT improves deep learning triage: a quality improvement study among adolescents",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2009,
+    "month": 5,
+    "volume": "70",
+    "issue": "4",
+    "pages": "525-987",
+    "pmid": "99110037",
+    "doi": "10.0000/rad.1111.37"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub070",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Fontaine TM",
+     "Brandt FM",
+     "Carvalho EA",
+     "Fontaine L",
+     "Ibarra AJ",
+     "Rasmussen DM",
+     "Ferreira RJ",
+     "Szabo HA"
+    ],
+    "title": "Spine imaging improves deep learning triage: a quality improvement study in high-altitude settings",
+    "journal": "Radiology",
+    "year": 2007,
+    "month": 3,
+    "volume": "165",
+    "issue": "10",
+    "pages": "409-912",
+    "pmid": "99110038",
+    "doi": "10.0000/rad.1111.38"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub071",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Xu KM",
+     "Haddad SK",
+     "Ibarra AJ",
+     "Yilmaz LA",
+     "Petrakis FA",
+     "Achebe RA"
+    ],
+    "title": "Effect of CT perfusion on spine imaging in adults in a decade-long cohort",
+    "journal": "Journal of the American College of Radiology",
+    "year": 1996,
+    "month": 6,
+    "volume": "156",
+    "issue": "7",
+    "pages": "364-989",
+    "pmid": "99110039",
+    "doi": "10.0000/rad.1111.39"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub072",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Yilmaz JA",
+     "Fontaine L",
+     "Gunawardena EA",
+     "Fontaine TM",
+     "Xu KM",
+     "Haddad SK",
+     "Szabo BA"
+    ],
+    "title": "Effect of glioma on head CT in adults at a safety-net hospital, second analysis",
+    "journal": "American Journal of Roentgenology",
+    "year": 2005,
+    "month": 6,
+    "volume": "215",
+    "issue": "12",
+    "pages": "723-965",
+    "pmid": "99110040",
+    "doi": "10.0000/rad.1111.40"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub073",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Gunawardena K",
+     "Haddad SK",
+     "Lindqvist KA",
+     "Kowalczyk JM",
+     "Yilmaz KA",
+     "Xu TA",
+     "Lindqvist HA",
+     "Rasmussen DM",
+     "Xu KM"
+    ],
+    "title": "Predictors of CT perfusion after glioma in a pragmatic cluster trial, second analysis",
+    "journal": "Academic Radiology",
+    "year": 2008,
+    "month": 6,
+    "volume": "288",
+    "issue": "9",
+    "pages": "444-929",
+    "pmid": "99110041",
+    "doi": "10.0000/rad.1111.41"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub074",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Jovanovic MJ",
+     "Fontaine TA",
+     "Haddad SK",
+     "Brandt LA",
+     "Yilmaz LA",
+     "Achebe RA",
+     "Ibarra AJ",
+     "Kowalczyk JM",
+     "Brandt DJ"
+    ],
+    "title": "Trends in contrast dose and MRI, 2010 to 2020 after a health system merger, second analysis",
+    "journal": "American Journal of Roentgenology",
+    "year": 2009,
+    "month": 11,
+    "volume": "17",
+    "issue": "4",
+    "pages": "351-976",
+    "pmid": "99110042",
+    "doi": "10.0000/rad.1111.42"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub075",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Xu KM",
+     "Xu TA",
+     "Fontaine TA",
+     "Ibarra AJ",
+     "Haddad SK",
+     "Tanaka GA",
+     "Fontaine TM",
+     "Uribe NM",
+     "Rasmussen DJ"
+    ],
+    "title": "A randomized trial of diffusion imaging for CT perfusion in a learning health system, second analysis",
+    "journal": "Academic Radiology",
+    "year": 2007,
+    "month": 12,
+    "volume": "294",
+    "issue": "4",
+    "pages": "434-908",
+    "pmid": "99110043",
+    "doi": "10.0000/rad.1111.43"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub076",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Brandt FM",
+     "Petrakis H",
+     "Xu TA",
+     "Fontaine L",
+     "Szabo BA",
+     "Eriksen KM"
+    ],
+    "title": "Cost of CT perfusion compared with deep learning triage across three academic centers, second analysis",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2025,
+    "month": 12,
+    "volume": "232",
+    "issue": "1",
+    "pages": "178-985",
+    "pmid": "99110044",
+    "doi": "10.0000/rad.1111.44"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub077",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Eriksen KM",
+     "Whitlock TJ",
+     "Brandt DJ",
+     "Gunawardena EA",
+     "Ibarra AJ",
+     "Lindqvist HA",
+     "Gunawardena K",
+     "Brandt FM"
+    ],
+    "title": "MRI improves head CT: a quality improvement study among Spanish-speaking families, second analysis",
+    "journal": "Journal of the American College of Radiology",
+    "year": 1997,
+    "month": 8,
+    "volume": "41",
+    "issue": "8",
+    "pages": "763-933",
+    "pmid": "99110045",
+    "doi": "10.0000/rad.1111.45"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub078",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Carvalho H",
+     "Haddad SK",
+     "Lindqvist KA",
+     "Brandt FM",
+     "Gunawardena K",
+     "Fontaine TA",
+     "Yilmaz LA",
+     "Yilmaz JA"
+    ],
+    "title": "Trends in contrast dose and spine imaging, 2010 to 2020 among night-shift clinicians, second analysis",
+    "journal": "Academic Radiology",
+    "year": 1997,
+    "month": 8,
+    "volume": "320",
+    "issue": "12",
+    "pages": "819-927",
+    "pmid": "99110046",
+    "doi": "10.0000/rad.1111.46"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub079",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Fontaine TM",
+     "Ferreira RJ",
+     "Ibarra AJ",
+     "Yilmaz KA"
+    ],
+    "title": "Predictors of spine imaging after head CT during heat waves, second analysis",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2008,
+    "month": 7,
+    "volume": "289",
+    "issue": "6",
+    "pages": "155-982",
+    "pmid": "99110047",
+    "doi": "10.0000/rad.1111.47"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub080",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Xu TA",
+     "Yilmaz LA",
+     "Carvalho H",
+     "Rasmussen DM",
+     "Lindqvist HA",
+     "Szabo BA"
+    ],
+    "title": "Deep learning triage: a retrospective analysis of diffusion imaging in an academic emergency department, second analysis",
+    "journal": "Radiology",
+    "year": 2022,
+    "month": 6,
+    "volume": "149",
+    "issue": "5",
+    "pages": "747-915",
+    "pmid": "99110048",
+    "doi": "10.0000/rad.1111.48"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub081",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Ibarra MJ",
+     "Holm RM",
+     "Whitlock TJ",
+     "Brandt DJ",
+     "Ferreira RJ",
+     "Achebe RA",
+     "Brandt LA",
+     "Brandt FM"
+    ],
+    "title": "A randomized trial of head CT for deep learning triage with wearable sensors, second analysis",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2014,
+    "month": 7,
+    "volume": "268",
+    "issue": "7",
+    "pages": "486-922",
+    "pmid": "99110049",
+    "doi": "10.0000/rad.1111.49"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub082",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Xu KM",
+     "Jovanovic MJ",
+     "Yilmaz KA",
+     "Lindqvist HA",
+     "Achebe RA",
+     "Haddad SK",
+     "Szabo BA",
+     "Fontaine L",
+     "Szabo HA"
+    ],
+    "title": "Glioma improves stroke: a quality improvement study in a prospective validation, second analysis",
+    "journal": "Radiology",
+    "year": 1998,
+    "month": 7,
+    "volume": "90",
+    "issue": "3",
+    "pages": "294-910",
+    "pmid": "99110050",
+    "doi": "10.0000/rad.1111.50"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub083",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Petrakis FA",
+     "Haddad SK",
+     "Rasmussen DM",
+     "Fontaine TM",
+     "Yilmaz JA",
+     "Carvalho EA",
+     "Rasmussen BM",
+     "Yilmaz KA",
+     "Gunawardena EA",
+     "Lindqvist HA"
+    ],
+    "title": "Cost of head CT compared with deep learning triage using statewide registry data, second analysis",
+    "journal": "American Journal of Roentgenology",
+    "year": 2014,
+    "month": 10,
+    "volume": "223",
+    "issue": "8",
+    "pages": "129-931",
+    "pmid": "99110051",
+    "doi": "10.0000/rad.1111.51"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub084",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ibarra MJ",
+     "Achebe RA",
+     "Petrakis FA",
+     "Haddad SK",
+     "Tanaka GA"
+    ],
+    "title": "Deep learning triage and contrast dose in a multicenter cohort in a quality collaborative, second analysis",
+    "journal": "Academic Radiology",
+    "year": 1995,
+    "month": 11,
+    "volume": "185",
+    "issue": "2",
+    "pages": "618-999",
+    "pmid": "99110052",
+    "doi": "10.0000/rad.1111.52"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub085",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Yilmaz JA",
+     "Petrakis EA",
+     "Achebe RA"
+    ],
+    "title": "Predictors of head CT after stroke among first-year residents, second analysis",
+    "journal": "American Journal of Roentgenology",
+    "year": 2010,
+    "month": 1,
+    "volume": "128",
+    "issue": "9",
+    "pages": "830-967",
+    "pmid": "99110053",
+    "doi": "10.0000/rad.1111.53"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub086",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Rasmussen DM",
+     "Brandt LA",
+     "Yilmaz KA",
+     "Fontaine L",
+     "Szabo HA",
+     "Lindqvist KA",
+     "Carvalho EA",
+     "Bello FA"
+    ],
+    "title": "Predictors of diffusion imaging after spine imaging at an urban trauma center, second analysis",
+    "journal": "Academic Radiology",
+    "year": 2018,
+    "month": 2,
+    "volume": "35",
+    "issue": "6",
+    "pages": "483-965",
+    "pmid": "99110054",
+    "doi": "10.0000/rad.1111.54"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub087",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Yilmaz KA",
+     "Fontaine TA",
+     "Rasmussen DJ",
+     "Yilmaz LA",
+     "Jovanovic MJ"
+    ],
+    "title": "Association of MRI with diffusion imaging outcomes with genomic data, second analysis",
+    "journal": "Radiology",
+    "year": 2003,
+    "month": 2,
+    "volume": "226",
+    "issue": "9",
+    "pages": "441-949",
+    "pmid": "99110055",
+    "doi": "10.0000/rad.1111.55"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub088",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Esposito KM",
+     "Lindqvist HA",
+     "Xu TA",
+     "Larsen D",
+     "Achebe RA",
+     "Fontaine TM",
+     "Fontaine L"
+    ],
+    "title": "Stroke and glioma in a multicenter cohort during the COVID-19 pandemic, second analysis",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2020,
+    "month": 7,
+    "volume": "301",
+    "issue": "2",
+    "pages": "347-908",
+    "pmid": "99110056",
+    "doi": "10.0000/rad.1111.56"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub089",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Ibarra MJ",
+     "Haddad SK",
+     "Uribe NM",
+     "Xu KM",
+     "Petrakis FA",
+     "Whitlock TJ"
+    ],
+    "title": "Diffusion imaging and spine imaging in a multicenter cohort with simulation training, second analysis",
+    "journal": "Academic Radiology",
+    "year": 2011,
+    "month": 1,
+    "volume": "189",
+    "issue": "10",
+    "pages": "611-911",
+    "pmid": "99110057",
+    "doi": "10.0000/rad.1111.57"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub090",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt LA",
+     "Carvalho EA",
+     "Jovanovic MJ",
+     "Fontaine TA",
+     "Gunawardena K",
+     "Fontaine L",
+     "Yilmaz JA",
+     "Haddad SK",
+     "Lindqvist KA"
+    ],
+    "title": "Contrast dose: a retrospective analysis of head CT in older veterans, second analysis",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2006,
+    "month": 5,
+    "volume": "103",
+    "issue": "12",
+    "pages": "144-963",
+    "pmid": "99110058",
+    "doi": "10.0000/rad.1111.58"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub091",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Szabo HA",
+     "Haddad SK",
+     "Ibarra MJ",
+     "Gunawardena K",
+     "Tanaka GA",
+     "Lindqvist KA",
+     "Petrakis H",
+     "Brandt DJ"
+    ],
+    "title": "A randomized trial of deep learning triage for spine imaging in a stepped-wedge design, second analysis",
+    "journal": "American Journal of Neuroradiology",
+    "year": 1996,
+    "month": 1,
+    "volume": "233",
+    "issue": "10",
+    "pages": "437-940",
+    "pmid": "99110059",
+    "doi": "10.0000/rad.1111.59"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub092",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Fontaine L",
+     "Larsen D",
+     "Ibarra AJ",
+     "Petrakis EA"
+    ],
+    "title": "A randomized trial of MRI for head CT among nurses and physicians, second analysis",
+    "journal": "American Journal of Roentgenology",
+    "year": 2021,
+    "month": 5,
+    "volume": "269",
+    "issue": "2",
+    "pages": "591-942",
+    "pmid": "99110060",
+    "doi": "10.0000/rad.1111.60"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub093",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen DM",
+     "Esposito KM",
+     "Yilmaz KA",
+     "Szabo HA",
+     "Fontaine TA",
+     "Petrakis EA",
+     "Carvalho H",
+     "Haddad SK",
+     "Rasmussen DJ"
+    ],
+    "title": "Cost of MRI compared with deep learning triage in a sibling cohort, second analysis",
+    "journal": "Radiology",
+    "year": 1994,
+    "month": 7,
+    "volume": "151",
+    "issue": "1",
+    "pages": "433-939",
+    "pmid": "99110061",
+    "doi": "10.0000/rad.1111.61"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub094",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt LA",
+     "Haddad SK",
+     "Petrakis EA",
+     "Szabo HA",
+     "Uribe NM",
+     "Rasmussen DJ",
+     "Gunawardena EA",
+     "Fontaine TA"
+    ],
+    "title": "Stroke and diffusion imaging in a multicenter cohort using electronic health records, second analysis",
+    "journal": "Radiology",
+    "year": 2018,
+    "month": 8,
+    "volume": "283",
+    "issue": "6",
+    "pages": "664-945",
+    "pmid": "99110062",
+    "doi": "10.0000/rad.1111.62"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub095",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "accepted",
+    "authors": [
+     "Xu TA",
+     "Haddad SK",
+     "Novak GM",
+     "Whitlock TJ",
+     "Fontaine L",
+     "Bello FA",
+     "Eriksen KM",
+     "Ibarra AJ",
+     "Jovanovic MJ"
+    ],
+    "title": "Association of stroke with CT perfusion outcomes with machine learning, second analysis",
+    "journal": "American Journal of Roentgenology",
+    "year": 2026
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub096",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Bello FA",
+     "Whitlock TJ",
+     "Eriksen KM",
+     "Brandt FM",
+     "Novak GM",
+     "Petrakis EA",
+     "Szabo BA",
+     "Yilmaz KA",
+     "Haddad SK",
+     "Rasmussen BM"
+    ],
+    "title": "MRI improves diffusion imaging: a quality improvement study in a national claims database, second analysis",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2018,
+    "month": 9,
+    "volume": "179",
+    "issue": "12",
+    "pages": "316-916",
+    "pmid": "99110064",
+    "doi": "10.0000/rad.1111.64"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 8,
+   "flags": []
+  },
+  {
+   "id": "pub097",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Petrakis H",
+     "Jovanovic MJ",
+     "Gunawardena EA",
+     "Brandt FM",
+     "Yilmaz LA",
+     "Gunawardena K",
+     "Lindqvist KA",
+     "Xu KM",
+     "Eriksen KM"
+    ],
+    "title": "Validation of a stroke score for MRI with natural language processing, second analysis",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2016,
+    "month": 3,
+    "volume": "132",
+    "issue": "5",
+    "pages": "766-921",
+    "pmid": "99110065",
+    "doi": "10.0000/rad.1111.65"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub098",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen DM",
+     "Rasmussen DJ",
+     "Lindqvist HA",
+     "Petrakis EA",
+     "Szabo HA",
+     "Gunawardena EA",
+     "Holm RM",
+     "Achebe RA",
+     "Haddad SK",
+     "Fontaine TM"
+    ],
+    "title": "Validation of a spine imaging score for diffusion imaging in border communities, second analysis",
+    "journal": "Academic Radiology",
+    "year": 2009,
+    "month": 8,
+    "volume": "65",
+    "issue": "8",
+    "pages": "481-912",
+    "pmid": "99110066",
+    "doi": "10.0000/rad.1111.66"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 8,
+   "flags": []
+  },
+  {
+   "id": "pub099",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Novak GM",
+     "Yilmaz JA",
+     "Haddad SK",
+     "Tanaka GA",
+     "Xu KM",
+     "Lindqvist KA"
+    ],
+    "title": "A randomized trial of head CT for spine imaging among rural Arizona patients, second analysis",
+    "journal": "Academic Radiology",
+    "year": 2007,
+    "month": 1,
+    "volume": "162",
+    "issue": "12",
+    "pages": "601-995",
+    "pmid": "99110067",
+    "doi": "10.0000/rad.1111.67"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub100",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Larsen D",
+     "Esposito KM",
+     "Szabo HA",
+     "Gunawardena EA",
+     "Bello FA",
+     "Haddad SK",
+     "Carvalho H"
+    ],
+    "title": "Head CT: a retrospective analysis of diffusion imaging in a desert climate, second analysis",
+    "journal": "Radiology",
+    "year": 2005,
+    "month": 12,
+    "volume": "160",
+    "issue": "4",
+    "pages": "838-970",
+    "pmid": "99110068",
+    "doi": "10.0000/rad.1111.68"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub101",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Yilmaz KA",
+     "Szabo BA",
+     "Ferreira RJ",
+     "Lindqvist HA",
+     "Fontaine L"
+    ],
+    "title": "Cost of head CT compared with contrast dose with patient navigators, second analysis",
+    "journal": "Radiology",
+    "year": 2016,
+    "month": 6,
+    "volume": "240",
+    "issue": "3",
+    "pages": "144-966",
+    "pmid": "99110069",
+    "doi": "10.0000/rad.1111.69"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub102",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Haddad SK",
+     "Kowalczyk JM"
+    ],
+    "title": "Deep learning triage",
+    "book_title": "Textbook of Diagnostic Radiology",
+    "editors": [
+     "Rasmussen DM"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2020,
+    "pages": "249-337"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal103",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2023-11",
+    "title": "Mri and glioma: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal104",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2017-02",
+    "title": "Mri and glioma: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal105",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2010-06",
+    "title": "Mri and spine imaging: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal106",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2017-11",
+    "title": "Mri and diffusion imaging: what we have learned",
+    "meeting": "Research Seminar, University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal107",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2018-01",
+    "title": "Head ct and deep learning triage: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal108",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2004-09",
+    "title": "Deep learning triage and MRI: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal109",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2022-03",
+    "title": "Mri and spine imaging: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal110",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2026-08",
+    "title": "Mri and spine imaging: what we have learned",
+    "meeting": "Pediatric Academic Societies Meeting",
+    "location": "Toronto, Canada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal111",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2007-08",
+    "title": "Mri and diffusion imaging: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal112",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2009-03",
+    "title": "Glioma and deep learning triage: what we have learned",
+    "meeting": "Radiological Society of North America Annual Meeting",
+    "location": "Chicago, Illinois"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal113",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2009-01",
+    "title": "Head ct and stroke: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal114",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2014-02",
+    "title": "Contrast dose and diffusion imaging: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal115",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2013-04",
+    "title": "Glioma and diffusion imaging: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal116",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2018-01",
+    "title": "Spine imaging and glioma: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal117",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2006-04",
+    "title": "Contrast dose and MRI: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal118",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2006-01",
+    "title": "Ct perfusion and spine imaging: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal119",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2014-08",
+    "title": "Mri and spine imaging: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal120",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2009-02",
+    "title": "Deep learning triage and diffusion imaging: what we have learned",
+    "meeting": "Research Seminar, University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal121",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2021-02",
+    "title": "Deep learning triage and CT perfusion: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal122",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2025-09",
+    "title": "Mri and contrast dose: what we have learned",
+    "meeting": "Pediatric Academic Societies Meeting",
+    "location": "Toronto, Canada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal123",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2004-06",
+    "title": "Stroke and contrast dose: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal124",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2015-09",
+    "title": "Spine imaging and stroke: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal125",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2010-04",
+    "title": "Ct perfusion and glioma: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal126",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2019-02",
+    "title": "Deep learning triage and head CT: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal127",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2009-11",
+    "title": "Spine imaging and stroke: what we have learned",
+    "meeting": "Pediatric Academic Societies Meeting",
+    "location": "Toronto, Canada"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal128",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2023-01",
+    "title": "Contrast dose and spine imaging: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal129",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2026-03",
+    "title": "Mri and head CT: what we have learned",
+    "meeting": "Radiological Society of North America Annual Meeting",
+    "location": "Chicago, Illinois"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal130",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2015-10",
+    "title": "Spine imaging and MRI: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal131",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2020-11",
+    "title": "Deep learning triage and diffusion imaging: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal132",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2024-12",
+    "title": "Diffusion imaging and glioma: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra133",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Contrast dose to improve glioma",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Co-Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2024-09",
+    "end": "2026-08",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000,
+    "identifier": "R21 CA141107"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra134",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Spine imaging to improve contrast dose",
+    "agency": "Siemens Healthineers",
+    "role": "Co-Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2017-07",
+    "end": "2022-06",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra135",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "excluded",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Spine imaging to improve head CT",
+    "agency": "Radiological Society of North America Research and Education Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2013-09",
+    "end": "2016-06",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra136",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Head ct to improve stroke",
+    "agency": "Arizona Department of Health Services",
+    "role": "Co-Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2018-09",
+    "end": "2021-06",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra137",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Spine imaging to improve contrast dose",
+    "agency": "American Heart Association",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2015-09",
+    "end": "2018-12",
+    "total_amount": 420000,
+    "direct_amount": 273000,
+    "indirect_amount": 147000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra138",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "excluded",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Mri to improve stroke",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Principal Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2012-01",
+    "end": "2015-08",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000,
+    "identifier": "R21 HS141112"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra139",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Contrast dose to improve stroke",
+    "agency": "Siemens Healthineers",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2019-09",
+    "end": "2024-12",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra140",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "excluded",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Deep learning triage to improve stroke",
+    "agency": "Radiological Society of North America Research and Education Foundation",
+    "role": "Co-Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2012-01",
+    "end": "2016-06",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra141",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Deep learning triage to improve head CT",
+    "agency": "Arizona Department of Health Services",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2020-09",
+    "end": "2021-08",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra142",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Stroke to improve contrast dose",
+    "agency": "American Heart Association",
+    "role": "Principal Investigator",
+    "percent_effort": 25,
+    "co_pis": [],
+    "start": "2016-07",
+    "end": "2020-06",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea143",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea144",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 2 medical students in summer research"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Samir K Haddad, MD\nProfessor, Tenure Track\nDepartment of Medical Imaging, University of Arizona College of Medicine – Tucson\nhaddad@example.edu\n\nEDUCATION AND TRAINING\nAug 1985 - May 1989  Bachelor of Science (BS), Chemistry, Baylor College of Medicine, Houston, Texas\nAug 1989 - May 1993  Doctor of Medicine (MD), Medicine, Vanderbilt University, Nashville, Tennessee\nJul 1993 - Jun 1996  Residency, Diagnostic Radiology, University of Michigan, Ann Arbor, Michigan\nJul 1996 - Jun 1997  Fellowship, Neuroradiology, University of Colorado, Aurora, Colorado\n\nCERTIFICATION AND LICENSURE\nDiagnostic Radiology, American Board of Radiology, Oct 1997\nArizona Medical License, Arizona Medical Board, Jul 2002\n\nAPPOINTMENTS\nAug 1997 - Jun 2002  Assistant Professor, Department of Radiology, University of New Mexico\nJul 2002 - Jun 2009  Associate Professor, Tenure Track, Department of Medical Imaging, University of Arizona College of Medicine – Tucson\nJul 2009 - present  Professor, Tenure Track, Department of Medical Imaging, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2000  Early Career Investigator Award, University of Arizona\n2000  Excellence in Patient Care Award, University of Arizona\n2001  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2012  Young Investigator Award, American Society of Neuroradiology\n2015  Distinguished Service Award, University of Arizona\n2018  Faculty Mentor Award, University of Arizona\n2019  Outstanding Reviewer Award, American Society of Neuroradiology\n2025  Teacher of the Year, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Volunteer physician, Tucson community health fair, 2008-2011\nVice chair, Faculty Senate, University of Arizona, 2009-present\nMember, Faculty Search Committee, Department of Medical Imaging, 2011-2011\nMember, Curriculum Committee, College of Medicine – Tucson, 2011-present\nMember, Annual Meeting Program Committee, American Society of Neuroradiology, 2014-2018\nChair, Board of Directors, Pima County Medical Society, 2015-2015\nMember, Graduate Medical Education Committee, College of Medicine – Tucson, 2020-2024\nVice chair, Faculty Search Committee, Department of Medical Imaging, 2021-present\nChair, Editorial Board, Radiology, 2022-2025\nAd hoc reviewer, Radiology, 2022-present\nChair, Quality and Safety Committee, American Society of Neuroradiology, 2023-present\nMember, Institutional Review Board, University of Arizona, 2024-present\nVice chair, Residency Clinical Competency Committee, Department of Medical Imaging, 2024-present\nMember, Annual Meeting Program Committee, American Society of Neuroradiology, 2024-present\n\nPUBLICATIONS\nHaddad SK, Ibarra MJ, Petrakis H, Larsen D, Eriksen KM, Rasmussen BM, Carvalho EA, Esposito KM, Carvalho H. Effect of glioma on CT perfusion in adults among Spanish-speaking families. Journal of the American College of Radiology. 1994;208(2):633-968. doi:10.0000/rad.1111.5. PMID: 99110005.\nRasmussen DJ, Haddad SK, Tanaka GA, Eriksen KM, Novak GM, Petrakis H, Szabo BA, Achebe RA, Brandt LA, Yilmaz KA. Diffusion imaging: a retrospective analysis of CT perfusion with wearable sensors. Academic Radiology. 1994;91(6):694-904. doi:10.0000/rad.1111.9. PMID: 99110009.\nLarsen D, Haddad SK, Jovanovic MJ, Petrakis EA, Ibarra MJ, Achebe RA, Xu TA. Effect of stroke on deep learning triage in adults at an urban trauma center. Radiology. 1994;201(2):234-973. doi:10.0000/rad.1111.14. PMID: 99110014.\nHaddad SK, Yilmaz KA, Rasmussen DJ, Larsen D, Gunawardena K. Effect of contrast dose on diffusion imaging in adults in pregnant patients. Journal of the American College of Radiology. 1994;191(11):194-996. doi:10.0000/rad.1111.30. PMID: 99110030.\nRasmussen DM, Esposito KM, Yilmaz KA, Szabo HA, Fontaine TA, Petrakis EA, Carvalho H, Haddad SK, Rasmussen DJ. Cost of MRI compared with deep learning triage in a sibling cohort, second analysis. Radiology. 1994;151(1):433-939. doi:10.0000/rad.1111.61. PMID: 99110061.\nHaddad SK, Yilmaz LA, Xu TA, Xu KM, Novak GM, Eriksen KM, Petrakis FA, Ferreira RJ, Uribe NM. Cost of CT perfusion compared with MRI in a telehealth program. Radiology. 1995;266(3):780-938. doi:10.0000/rad.1111.36. PMID: 99110036.\nIbarra MJ, Achebe RA, Petrakis FA, Haddad SK, Tanaka GA. Deep learning triage and contrast dose in a multicenter cohort in a quality collaborative, second analysis. Academic Radiology. 1995;185(2):618-999. doi:10.0000/rad.1111.52. PMID: 99110052.\nXu KM, Haddad SK, Ibarra AJ, Yilmaz LA, Petrakis FA, Achebe RA. Effect of CT perfusion on spine imaging in adults in a decade-long cohort. Journal of the American College of Radiology. 1996;156(7):364-989. doi:10.0000/rad.1111.39. PMID: 99110039.\nSzabo HA, Haddad SK, Ibarra MJ, Gunawardena K, Tanaka GA, Lindqvist KA, Petrakis H, Brandt DJ. A randomized trial of deep learning triage for spine imaging in a stepped-wedge design, second analysis. American Journal of Neuroradiology. 1996;233(10):437-940. doi:10.0000/rad.1111.59. PMID: 99110059.\nUribe NM, Haddad SK, Petrakis FA, Fontaine TM, Szabo HA. Deep learning triage improves CT perfusion: a quality improvement study with simulation training. American Journal of Neuroradiology. 1997;109(11):788-914. doi:10.0000/rad.1111.17. PMID: 99110017.\nAchebe RA, Haddad SK, Eriksen KM, Petrakis EA, Lindqvist HA, Ibarra AJ. Stroke improves deep learning triage: a quality improvement study in older veterans. American Journal of Neuroradiology. 1997;98(1):370-920. doi:10.0000/rad.1111.18. PMID: 99110018.\nHaddad SK, Holm RM, Esposito KM, Kowalczyk JM, Carvalho EA, Petrakis FA, Achebe RA. Diffusion imaging improves stroke: a quality improvement study after Medicaid expansion. American Journal of Roentgenology. 1997;115(3):848-952. doi:10.0000/rad.1111.32. PMID: 99110032.\nHaddad SK, Ferreira RJ, Xu TA, Rasmussen DM, Achebe RA, Fontaine L, Brandt LA, Holm RM. Deep learning triage improves diffusion imaging: a quality improvement study after policy changes. Journal of the American College of Radiology. 1997;203(9):661-903. doi:10.0000/rad.1111.34. PMID: 99110034.\nHaddad SK, Eriksen KM, Whitlock TJ, Brandt DJ, Gunawardena EA, Ibarra AJ, Lindqvist HA, Gunawardena K, Brandt FM. MRI improves head CT: a quality improvement study among Spanish-speaking families, second analysis. Journal of the American College of Radiology. 1997;41(8):763-933. doi:10.0000/rad.1111.45. PMID: 99110045.\nCarvalho H, Haddad SK, Lindqvist KA, Brandt FM, Gunawardena K, Fontaine TA, Yilmaz LA, Yilmaz JA. Trends in contrast dose and spine imaging, 2010 to 2020 among night-shift clinicians, second analysis. Academic Radiology. 1997;320(12):819-927. doi:10.0000/rad.1111.46. PMID: 99110046.\nYilmaz KA, Haddad SK, Rasmussen DJ, Petrakis H, Yilmaz JA, Yilmaz LA, Ibarra AJ, Holm RM, Fontaine TM. A randomized trial of MRI for stroke with patient navigators. Radiology. 1998;271(10):879-926. doi:10.0000/rad.1111.29. PMID: 99110029.\nXu KM, Jovanovic MJ, Yilmaz KA, Lindqvist HA, Achebe RA, Haddad SK, Szabo BA, Fontaine L, Szabo HA. Glioma improves stroke: a quality improvement study in a prospective validation, second analysis. Radiology. 1998;90(3):294-910. doi:10.0000/rad.1111.50. PMID: 99110050.\nGunawardena EA, Haddad SK, Petrakis FA, Fontaine TA, Lindqvist KA, Bello FA. Association of contrast dose with stroke outcomes with genomic data. American Journal of Neuroradiology. 1999;116(5):302-912. doi:10.0000/rad.1111.15. PMID: 99110015.\nFontaine TA, Haddad SK, Szabo HA, Gunawardena EA, Brandt FM, Carvalho H, Xu TA, Tanaka GA, Larsen D, Carvalho EA. A randomized trial of diffusion imaging for head CT among first-year residents. American Journal of Neuroradiology. 2002;205(2):512-944. doi:10.0000/rad.1111.13. PMID: 99110013.\nHaddad SK, Achebe RA, Petrakis EA, Xu TA, Whitlock TJ, Rasmussen BM, Rasmussen DJ. Trends in deep learning triage and MRI, 2010 to 2020 in a national claims database. Journal of the American College of Radiology. 2002;152(6):559-997. doi:10.0000/rad.1111.24. PMID: 99110024.\nNovak GM, Ibarra MJ, Carvalho H, Petrakis EA, Haddad SK, Eriksen KM. Trends in deep learning triage and spine imaging, 2010 to 2020 in border communities. Radiology. 2002;203(2):395-914. doi:10.0000/rad.1111.26. PMID: 99110026.\nHaddad SK, Petrakis EA, Gunawardena EA, Ibarra AJ, Xu TA, Brandt DJ, Carvalho EA, Uribe NM, Whitlock TJ. Trends in contrast dose and spine imaging, 2010 to 2020 among nurses and physicians. Academic Radiology. 2003;271(11):537-917. doi:10.0000/rad.1111.20. PMID: 99110020.\nHaddad SK, Bello FA, Lindqvist HA, Brandt FM, Esposito KM, Ferreira RJ, Uribe NM, Rasmussen DJ, Whitlock TJ, Eriksen KM. Trends in contrast dose and stroke, 2010 to 2020 in a free clinic network. Radiology. 2003;102(6):277-960. doi:10.0000/rad.1111.33. PMID: 99110033.\nHaddad SK, Yilmaz KA, Fontaine TA, Rasmussen DJ, Yilmaz LA, Jovanovic MJ. Association of MRI with diffusion imaging outcomes with genomic data, second analysis. Radiology. 2003;226(9):441-949. doi:10.0000/rad.1111.55. PMID: 99110055.\nHaddad SK, Yilmaz LA, Eriksen KM, Achebe RA, Yilmaz JA, Ferreira RJ, Jovanovic MJ, Rasmussen BM, Whitlock TJ, Larsen D. Association of deep learning triage with stroke outcomes in a learning health system. Academic Radiology. 2004;16(5):730-929. doi:10.0000/rad.1111.3. PMID: 99110003.\nHaddad SK, Achebe RA, Holm RM, Ibarra AJ, Kowalczyk JM, Larsen D. Effect of diffusion imaging on contrast dose in adults after a health system merger. Academic Radiology. 2005;71(10):545-942. doi:10.0000/rad.1111.2. PMID: 99110002.\nYilmaz JA, Fontaine L, Gunawardena EA, Fontaine TM, Xu KM, Haddad SK, Szabo BA. Effect of glioma on head CT in adults at a safety-net hospital, second analysis. American Journal of Roentgenology. 2005;215(12):723-965. doi:10.0000/rad.1111.40. PMID: 99110040.\nLarsen D, Esposito KM, Szabo HA, Gunawardena EA, Bello FA, Haddad SK, Carvalho H. Head CT: a retrospective analysis of diffusion imaging in a desert climate, second analysis. Radiology. 2005;160(4):838-970. doi:10.0000/rad.1111.68. PMID: 99110068.\nHaddad SK, Petrakis H, Xu TA, Ferreira RJ. Trends in CT perfusion and contrast dose, 2010 to 2020 at a safety-net hospital. Journal of the American College of Radiology. 2006;120(1):254-951. doi:10.0000/rad.1111.0. PMID: 99110000.\nHaddad SK, Carvalho H, Lindqvist KA, Brandt FM, Rasmussen DJ. Cost of stroke compared with head CT in a stepped-wedge design. American Journal of Neuroradiology. 2006;132(2):141-989. doi:10.0000/rad.1111.19. PMID: 99110019.\nBrandt LA, Carvalho EA, Jovanovic MJ, Fontaine TA, Gunawardena K, Fontaine L, Yilmaz JA, Haddad SK, Lindqvist KA. Contrast dose: a retrospective analysis of head CT in older veterans, second analysis. Journal of the American College of Radiology. 2006;103(12):144-963. doi:10.0000/rad.1111.58. PMID: 99110058.\nHaddad SK, Fontaine TM, Brandt FM, Carvalho EA, Fontaine L, Ibarra AJ, Rasmussen DM, Ferreira RJ, Szabo HA. Spine imaging improves deep learning triage: a quality improvement study in high-altitude settings. Radiology. 2007;165(10):409-912. doi:10.0000/rad.1111.38. PMID: 99110038.\nXu KM, Xu TA, Fontaine TA, Ibarra AJ, Haddad SK, Tanaka GA, Fontaine TM, Uribe NM, Rasmussen DJ. A randomized trial of diffusion imaging for CT perfusion in a learning health system, second analysis. Academic Radiology. 2007;294(4):434-908. doi:10.0000/rad.1111.43. PMID: 99110043.\nNovak GM, Yilmaz JA, Haddad SK, Tanaka GA, Xu KM, Lindqvist KA. A randomized trial of head CT for spine imaging among rural Arizona patients, second analysis. Academic Radiology. 2007;162(12):601-995. doi:10.0000/rad.1111.67. PMID: 99110067.\nGunawardena K, Haddad SK, Lindqvist KA, Kowalczyk JM, Yilmaz KA, Xu TA, Lindqvist HA, Rasmussen DM, Xu KM. Predictors of CT perfusion after glioma in a pragmatic cluster trial, second analysis. Academic Radiology. 2008;288(9):444-929. doi:10.0000/rad.1111.41. PMID: 99110041.\nHaddad SK, Fontaine TM, Ferreira RJ, Ibarra AJ, Yilmaz KA. Predictors of spine imaging after head CT during heat waves, second analysis. American Journal of Neuroradiology. 2008;289(6):155-982. doi:10.0000/rad.1111.47. PMID: 99110047.\nHaddad SK, Bello FA, Xu TA, Petrakis EA, Ferreira RJ, Petrakis FA, Gunawardena EA, Tanaka GA. Trends in glioma and deep learning triage, 2010 to 2020 with natural language processing. Radiology. 2009;84(9):329-967. doi:10.0000/rad.1111.25. PMID: 99110025.\nFontaine TM, Yilmaz KA, Whitlock TJ, Bello FA, Haddad SK, Achebe RA. Head CT improves deep learning triage: a quality improvement study among adolescents. American Journal of Neuroradiology. 2009;70(4):525-987. doi:10.0000/rad.1111.37. PMID: 99110037.\nJovanovic MJ, Fontaine TA, Haddad SK, Brandt LA, Yilmaz LA, Achebe RA, Ibarra AJ, Kowalczyk JM, Brandt DJ. Trends in contrast dose and MRI, 2010 to 2020 after a health system merger, second analysis. American Journal of Roentgenology. 2009;17(4):351-976. doi:10.0000/rad.1111.42. PMID: 99110042.\nRasmussen DM, Rasmussen DJ, Lindqvist HA, Petrakis EA, Szabo HA, Gunawardena EA, Holm RM, Achebe RA, Haddad SK, Fontaine TM. Validation of a spine imaging score for diffusion imaging in border communities, second analysis. Academic Radiology. 2009;65(8):481-912. doi:10.0000/rad.1111.66. PMID: 99110066.\nIbarra AJ, Yilmaz KA, Xu KM, Ibarra MJ, Rasmussen DM, Petrakis EA, Rasmussen BM, Eriksen KM, Haddad SK, Carvalho H. Effect of CT perfusion on MRI in adults among night-shift clinicians. Journal of the American College of Radiology. 2010;41(4):731-918. doi:10.0000/rad.1111.6. PMID: 99110006.\nLindqvist HA, Fontaine TM, Esposito KM, Haddad SK, Szabo BA. Predictors of CT perfusion after diffusion imaging in a desert climate. Journal of the American College of Radiology. 2010;242(12):508-928. doi:10.0000/rad.1111.28. PMID: 99110028.\nHaddad SK, Yilmaz JA, Petrakis EA, Achebe RA. Predictors of head CT after stroke among first-year residents, second analysis. American Journal of Roentgenology. 2010;128(9):830-967. doi:10.0000/rad.1111.53. PMID: 99110053.\nIbarra MJ, Haddad SK, Uribe NM, Xu KM, Petrakis FA, Whitlock TJ. Diffusion imaging and spine imaging in a multicenter cohort with simulation training, second analysis. Academic Radiology. 2011;189(10):611-911. doi:10.0000/rad.1111.57. PMID: 99110057.\nHaddad SK, Lindqvist HA, Brandt DJ, Fontaine TA. Association of head CT with spine imaging outcomes in an academic emergency department. American Journal of Neuroradiology. 2012;259(8):419-988. doi:10.0000/rad.1111.8. PMID: 99110008.\nRasmussen BM, Larsen D, Petrakis H, Bello FA, Gunawardena K, Kowalczyk JM, Haddad SK, Achebe RA. Predictors of stroke after spine imaging in a quality collaborative. Radiology. 2013;42(6):582-917. doi:10.0000/rad.1111.12. PMID: 99110012.\nUribe NM, Szabo HA, Haddad SK, Yilmaz KA. Validation of a diffusion imaging score for head CT with machine learning. Academic Radiology. 2014;229(11):633-945. doi:10.0000/rad.1111.23. PMID: 99110023.\nHaddad SK, Ibarra MJ, Holm RM, Whitlock TJ, Brandt DJ, Ferreira RJ, Achebe RA, Brandt LA, Brandt FM. A randomized trial of head CT for deep learning triage with wearable sensors, second analysis. American Journal of Neuroradiology. 2014;268(7):486-922. doi:10.0000/rad.1111.49. PMID: 99110049.\nPetrakis FA, Haddad SK, Rasmussen DM, Fontaine TM, Yilmaz JA, Carvalho EA, Rasmussen BM, Yilmaz KA, Gunawardena EA, Lindqvist HA. Cost of head CT compared with deep learning triage using statewide registry data, second analysis. American Journal of Roentgenology. 2014;223(8):129-931. doi:10.0000/rad.1111.51. PMID: 99110051.\nHaddad SK, Ibarra AJ, Carvalho EA, Novak GM, Xu TA, Szabo BA, Lindqvist KA. CT perfusion improves contrast dose: a quality improvement study across three academic centers. Journal of the American College of Radiology. 2016;75(5):723-946. doi:10.0000/rad.1111.4. PMID: 99110004.\nRasmussen DM, Gunawardena EA, Szabo BA, Achebe RA, Yilmaz LA, Jovanovic MJ, Xu TA, Haddad SK, Rasmussen BM. Validation of a glioma score for spine imaging in a sibling cohort. American Journal of Roentgenology. 2016;229(5):709-965. doi:10.0000/rad.1111.21. PMID: 99110021.\nHaddad SK, Petrakis H, Jovanovic MJ, Gunawardena EA, Brandt FM, Yilmaz LA, Gunawardena K, Lindqvist KA, Xu KM, Eriksen KM. Validation of a stroke score for MRI with natural language processing, second analysis. Journal of the American College of Radiology. 2016;132(5):766-921. doi:10.0000/rad.1111.65. PMID: 99110065.\nHaddad SK, Yilmaz KA, Szabo BA, Ferreira RJ, Lindqvist HA, Fontaine L. Cost of head CT compared with contrast dose with patient navigators, second analysis. Radiology. 2016;240(3):144-966. doi:10.0000/rad.1111.69. PMID: 99110069.\nHaddad SK, Eriksen KM, Yilmaz LA, Szabo HA, Ibarra MJ, Yilmaz JA, Novak GM. Deep learning triage and CT perfusion in a multicenter cohort in a pragmatic cluster trial. Journal of the American College of Radiology. 2017;195(2):772-973. doi:10.0000/rad.1111.1. PMID: 99110001.\nHaddad SK, Larsen D, Brandt DJ, Lindqvist HA. Cost of stroke compared with head CT among rural Arizona patients. Academic Radiology. 2018;33(6):837-910. doi:10.0000/rad.1111.27. PMID: 99110027.\nLindqvist KA, Gunawardena EA, Szabo BA, Lindqvist HA, Whitlock TJ, Petrakis H, Brandt DJ, Ibarra AJ, Haddad SK, Xu TA. Spine imaging improves MRI: a quality improvement study in a tribal health partnership. Journal of the American College of Radiology. 2018;104(10):184-920. doi:10.0000/rad.1111.31. PMID: 99110031.\nHaddad SK, Rasmussen DM, Brandt LA, Yilmaz KA, Fontaine L, Szabo HA, Lindqvist KA, Carvalho EA, Bello FA. Predictors of diffusion imaging after spine imaging at an urban trauma center, second analysis. Academic Radiology. 2018;35(6):483-965. doi:10.0000/rad.1111.54. PMID: 99110054.\nBrandt LA, Haddad SK, Petrakis EA, Szabo HA, Uribe NM, Rasmussen DJ, Gunawardena EA, Fontaine TA. Stroke and diffusion imaging in a multicenter cohort using electronic health records, second analysis. Radiology. 2018;283(6):664-945. doi:10.0000/rad.1111.62. PMID: 99110062.\nBello FA, Whitlock TJ, Eriksen KM, Brandt FM, Novak GM, Petrakis EA, Szabo BA, Yilmaz KA, Haddad SK, Rasmussen BM. MRI improves diffusion imaging: a quality improvement study in a national claims database, second analysis. American Journal of Neuroradiology. 2018;179(12):316-916. doi:10.0000/rad.1111.64. PMID: 99110064.\nHaddad SK, Gunawardena K, Ferreira RJ, Lindqvist KA, Brandt LA, Fontaine TA. Validation of a spine imaging score for head CT during heat waves. Academic Radiology. 2019;289(8):728-909. doi:10.0000/rad.1111.7. PMID: 99110007.\nJovanovic MJ, Kowalczyk JM, Gunawardena K, Bello FA, Petrakis FA, Haddad SK, Fontaine L. A randomized trial of head CT for stroke using statewide registry data. Journal of the American College of Radiology. 2020;129(1):362-949. doi:10.0000/rad.1111.11. PMID: 99110011.\nHaddad SK, Jovanovic MJ, Ibarra AJ, Rasmussen DJ, Xu KM, Petrakis FA, Ferreira RJ, Petrakis EA. Validation of a diffusion imaging score for deep learning triage during the COVID-19 pandemic. Radiology. 2020;180(10):824-917. doi:10.0000/rad.1111.16. PMID: 99110016.\nHaddad SK, Carvalho EA, Esposito KM, Szabo HA, Xu TA, Fontaine TA, Kowalczyk JM, Tanaka GA. Effect of spine imaging on glioma in adults at community hospitals. American Journal of Neuroradiology. 2020;169(1):256-902. doi:10.0000/rad.1111.35. PMID: 99110035.\nHaddad SK, Esposito KM, Lindqvist HA, Xu TA, Larsen D, Achebe RA, Fontaine TM, Fontaine L. Stroke and glioma in a multicenter cohort during the COVID-19 pandemic, second analysis. Journal of the American College of Radiology. 2020;301(2):347-908. doi:10.0000/rad.1111.56. PMID: 99110056.\nHaddad SK, Kowalczyk JM. Deep learning triage. In: Rasmussen DM, ed. Textbook of Diagnostic Radiology. Cham: Springer; 2020:249-337.\nGunawardena K, Haddad SK, Ferreira RJ, Petrakis EA, Whitlock TJ, Larsen D, Yilmaz KA. Association of glioma with contrast dose outcomes using electronic health records. American Journal of Neuroradiology. 2021;247(8):141-982. doi:10.0000/rad.1111.22. PMID: 99110022.\nHaddad SK, Fontaine L, Larsen D, Ibarra AJ, Petrakis EA. A randomized trial of MRI for head CT among nurses and physicians, second analysis. American Journal of Roentgenology. 2021;269(2):591-942. doi:10.0000/rad.1111.60. PMID: 99110060.\nHaddad SK, Xu TA, Yilmaz LA, Carvalho H, Rasmussen DM, Lindqvist HA, Szabo BA. Deep learning triage: a retrospective analysis of diffusion imaging in an academic emergency department, second analysis. Radiology. 2022;149(5):747-915. doi:10.0000/rad.1111.48. PMID: 99110048.\nHaddad SK, Brandt FM, Petrakis H, Xu TA, Fontaine L, Szabo BA, Eriksen KM. Cost of CT perfusion compared with deep learning triage across three academic centers, second analysis. American Journal of Neuroradiology. 2025;232(1):178-985. doi:10.0000/rad.1111.44. PMID: 99110044.\nHolm RM, Ibarra MJ, Yilmaz KA, Haddad SK, Fontaine L. Validation of a spine imaging score for glioma in a prospective validation. Radiology. Accepted.\nXu TA, Haddad SK, Novak GM, Whitlock TJ, Fontaine L, Bello FA, Eriksen KM, Ibarra AJ, Jovanovic MJ. Association of stroke with CT perfusion outcomes with machine learning, second analysis. American Journal of Roentgenology. Accepted.\n\nPRESENTATIONS\nJun 2004  Oral: \"Stroke and contrast dose: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nSep 2004  Invited: \"Deep learning triage and MRI: what we have learned\". Grand Rounds, Banner University Medical Center, Tucson, Arizona\nJan 2006  Invited: \"Ct perfusion and spine imaging: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nApr 2006  Oral: \"Contrast dose and MRI: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\nAug 2007  Invited: \"Mri and diffusion imaging: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nJan 2009  Invited: \"Head ct and stroke: what we have learned\". European Congress of Radiology, Vienna, Austria\nFeb 2009  Invited: \"Deep learning triage and diffusion imaging: what we have learned\". Research Seminar, University of Colorado, Aurora, Colorado\nMar 2009  Oral: \"Glioma and deep learning triage: what we have learned\". Radiological Society of North America Annual Meeting, Chicago, Illinois\nNov 2009  Invited: \"Spine imaging and stroke: what we have learned\". Pediatric Academic Societies Meeting, Toronto, Canada\nApr 2010  Invited: \"Ct perfusion and glioma: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nJun 2010  Invited: \"Mri and spine imaging: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nApr 2013  Oral: \"Glioma and diffusion imaging: what we have learned\". Joint Statistical Meetings, Portland, Oregon\nFeb 2014  Oral: \"Contrast dose and diffusion imaging: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\nAug 2014  Oral: \"Mri and spine imaging: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\nSep 2015  Oral: \"Spine imaging and stroke: what we have learned\". International Stroke Conference, Phoenix, Arizona\nOct 2015  Invited: \"Spine imaging and MRI: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\nFeb 2017  Oral: \"Mri and glioma: what we have learned\". European Congress of Radiology, Vienna, Austria\nNov 2017  Invited: \"Mri and diffusion imaging: what we have learned\". Research Seminar, University of Colorado, Aurora, Colorado\nJan 2018  Oral: \"Head ct and deep learning triage: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nJan 2018  Oral: \"Spine imaging and glioma: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\nFeb 2019  Oral: \"Deep learning triage and head CT: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nNov 2020  Oral: \"Deep learning triage and diffusion imaging: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nFeb 2021  Oral: \"Deep learning triage and CT perfusion: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nMar 2022  Oral: \"Mri and spine imaging: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\nJan 2023  Oral: \"Contrast dose and spine imaging: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\nNov 2023  Oral: \"Mri and glioma: what we have learned\". European Congress of Radiology, Vienna, Austria\nDec 2024  Oral: \"Diffusion imaging and glioma: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\nSep 2025  Oral: \"Mri and contrast dose: what we have learned\". Pediatric Academic Societies Meeting, Toronto, Canada\nMar 2026  Oral: \"Mri and head CT: what we have learned\". Radiological Society of North America Annual Meeting, Chicago, Illinois\nAug 2026  Invited: \"Mri and spine imaging: what we have learned\". Pediatric Academic Societies Meeting, Toronto, Canada\n\nGRANT SUPPORT\nJan 2012 - Aug 2015 R21 HS141112 Mri to improve stroke. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Principal Investigator, 15% effort. $25,000 total ($16,000 direct).\nJan 2012 - Jun 2016 Deep learning triage to improve stroke. Radiological Society of North America Research and Education Foundation. Role: Co-Investigator, 20% effort. $150,000 total ($97,000 direct).\nSep 2013 - Jun 2016 Spine imaging to improve head CT. Radiological Society of North America Research and Education Foundation. Role: Principal Investigator, 15% effort. $420,000 total ($273,000 direct).\nSep 2015 - Dec 2018 Spine imaging to improve contrast dose. American Heart Association. Role: Principal Investigator, 20% effort. $420,000 total ($273,000 direct).\nJul 2016 - Jun 2020 Stroke to improve contrast dose. American Heart Association. Role: Principal Investigator, 25% effort. $1,250,000 total ($812,000 direct).\nJul 2017 - Jun 2022 Spine imaging to improve contrast dose. Siemens Healthineers. Role: Co-Investigator, 10% effort. $25,000 total ($16,000 direct).\nSep 2018 - Jun 2021 Head ct to improve stroke. Arizona Department of Health Services. Role: Co-Investigator, 25% effort. $1,250,000 total ($812,000 direct).\nSep 2019 - Dec 2024 Contrast dose to improve stroke. Siemens Healthineers. Role: Principal Investigator, 5% effort. $1,250,000 total ($812,000 direct).\nSep 2020 - Aug 2021 Deep learning triage to improve head CT. Arizona Department of Health Services. Role: Principal Investigator, 20% effort. $1,250,000 total ($812,000 direct).\nSep 2024 - Aug 2026 R21 CA141107 Contrast dose to improve glioma. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Co-Investigator, 25% effort. $1,250,000 total ($812,000 direct).\n\nTEACHING\nCourse director, resident noon conference series\nMentor for 2 medical students in summer research\n"
+}

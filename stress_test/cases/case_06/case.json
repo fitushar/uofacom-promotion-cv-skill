@@ -1,0 +1,37 @@
+{
+ "id": 6,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "PI uploading CV plus NIH Other Support",
+ "format": "non_clinical",
+ "track": "career",
+ "traps": [
+  "other_support"
+ ],
+ "files": [
+  [
+   "Xu_CV_2024.pdf",
+   "pdf"
+  ],
+  [
+   "Xu_Other_Support_2026.txt",
+   "othersupport"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 3,
+  "employment": 3,
+  "certifications": 0,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 5,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 4
+}

@@ -1,0 +1,55 @@
+OTHER SUPPORT
+
+Kwame Oyelaran
+
+ACTIVE
+Title: Longitudinal cohorts to improve causal inference
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: N/A
+Name of PD/PI: Kwame Oyelaran
+Source of Support: Medtronic
+Project/Proposal Start and End Date: 2016/09 - 2019/06
+Total Award Amount (including Indirect Costs): $50,000
+Person Months (Calendar/Academic/Summer) per budget period: 1.8 calendar
+
+Title: Survival models to improve Bayesian trials
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: R01 NS496123
+Name of PD/PI: Ferreira DJ
+Source of Support: National Institutes of Health / National Cancer Institute
+Project/Proposal Start and End Date: 2020/09 - 2022/12
+Total Award Amount (including Indirect Costs): $1,250,000
+Person Months (Calendar/Academic/Summer) per budget period: 0.6 calendar
+
+Title: Multiple imputation to improve Bayesian trials
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: N/A
+Name of PD/PI: Kwame Oyelaran
+Source of Support: Arizona Biomedical Research Centre
+Project/Proposal Start and End Date: 2019/01 - 2021/12
+Total Award Amount (including Indirect Costs): $25,000
+Person Months (Calendar/Academic/Summer) per budget period: 0.6 calendar
+
+Title: Adaptive designs to improve longitudinal cohorts
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: N/A
+Name of PD/PI: Kwame Oyelaran
+Source of Support: Flinn Foundation
+Project/Proposal Start and End Date: 2016/01 - 2021/06
+Total Award Amount (including Indirect Costs): $150,000
+Person Months (Calendar/Academic/Summer) per budget period: 0.6 calendar
+
+Title: Adaptive designs to improve survival models
+Major Goals: Bayesian trials methods.
+Status of Support: Active
+Project Number: K08 NS496126
+Name of PD/PI: Kwame Oyelaran
+Source of Support: Agency for Healthcare Research and Quality
+Project/Proposal Start and End Date: 2019/09 - 2024/12
+Total Award Amount (including Indirect Costs): $50,000
+Person Months (Calendar/Academic/Summer) per budget period: 2.4 calendar
+

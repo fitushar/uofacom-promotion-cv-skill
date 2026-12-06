@@ -1,0 +1,823 @@
+{
+ "id": 7,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2022-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Brandt L"
+ ],
+ "full_name": "Lena Brandt",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2002-08",
+    "end": "2006-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Biology",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2006-08",
+    "end": "2010-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "University of Arizona",
+    "location": "Tucson, Arizona",
+    "date_awarded": "2010-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "end": "2013-06",
+    "degree": "Residency",
+    "field": "Neurology",
+    "institution": "University of Iowa",
+    "location": "Iowa City, Iowa"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2013-07",
+    "end": "2014-06",
+    "degree": "Fellowship",
+    "field": "Vascular Neurology",
+    "institution": "Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-06",
+    "name": "Neurology",
+    "issuer": "American Board of Psychiatry and Neurology",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2016-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-08",
+    "end": "2016-06",
+    "title": "Assistant Professor",
+    "department": "Department of Neurology",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2016-07",
+    "end": "2022-06",
+    "title": "Assistant Professor, Clinical Scholar Track",
+    "department": "Department of Neurology",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2022-07",
+    "end": null,
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Neurology",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2022",
+    "title": "Faculty Mentor Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2021",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2012",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2024",
+    "title": "Young Investigator Award",
+    "organization": "American Academy of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2020",
+    "end": "2024",
+    "role": "Ad hoc reviewer",
+    "body": "Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2024",
+    "end": null,
+    "role": "Vice chair",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2020",
+    "end": null,
+    "role": "Chair",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2024",
+    "end": "2026",
+    "role": "Chair",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2019",
+    "end": null,
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, American Academy of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2025",
+    "end": "2026",
+    "role": "Member",
+    "body": "Faculty Search Committee, Department of Neurology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "university",
+    "start": "2021",
+    "end": "2021",
+    "role": "Chair",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt L",
+     "Gunawardena KM",
+     "Uribe DM",
+     "Fontaine L",
+     "Carvalho DJ",
+     "Abernathy TM",
+     "Novak G",
+     "Szabo AM"
+    ],
+    "title": "Effect of thrombectomy on tele-stroke in adults in a pragmatic cluster trial",
+    "journal": "JAMA Neurology",
+    "year": 2014,
+    "month": 6,
+    "volume": "234",
+    "issue": "1",
+    "pages": "707-956",
+    "doi": "10.0000/neu.707.0"
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 0,
+   "flags": [
+    "_hide_pmid"
+   ]
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt L",
+     "Castellano B",
+     "Esposito NA",
+     "Szabo AM",
+     "Castellano SM",
+     "Carvalho HJ",
+     "Castellano CM",
+     "Castellano H",
+     "Abernathy RM",
+     "Uribe NJ"
+    ],
+    "title": "Cost of dementia care compared with aphasia recovery among Spanish-speaking families",
+    "journal": "Neurology",
+    "year": 2014,
+    "month": 5,
+    "volume": "205",
+    "issue": "7",
+    "pages": "740-984",
+    "doi": "10.0000/neu.707.1"
+   },
+   "journal_abbrev": "Neurology",
+   "pos": 0,
+   "flags": [
+    "_hide_pmid"
+   ]
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt L",
+     "Tanaka HM",
+     "Yilmaz AM",
+     "Castellano B",
+     "Uribe NJ",
+     "Varga PM",
+     "Xu FM",
+     "Fontaine BM",
+     "Uribe HA"
+    ],
+    "title": "Aphasia recovery improves tele-stroke: a quality improvement study during the COVID-19 pandemic",
+    "journal": "Neurology",
+    "year": 2015,
+    "month": 1,
+    "volume": "137",
+    "issue": "8",
+    "pages": "391-986",
+    "doi": "10.0000/neu.707.2"
+   },
+   "journal_abbrev": "Neurology",
+   "pos": 0,
+   "flags": [
+    "_hide_pmid"
+   ]
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt L",
+     "Uribe HA",
+     "Carvalho HJ",
+     "Iwasaki GJ",
+     "Haddad SJ"
+    ],
+    "title": "Association of dementia care with migraine outcomes with patient navigators",
+    "journal": "Annals of Neurology",
+    "year": 2021,
+    "month": 5,
+    "volume": "221",
+    "issue": "5",
+    "pages": "417-955",
+    "pmid": "99070003",
+    "doi": "10.0000/neu.707.3"
+   },
+   "journal_abbrev": "Ann Neurol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Eriksen AJ",
+     "Brandt L",
+     "Uribe DM",
+     "Szabo AM",
+     "Delacroix N",
+     "Yilmaz AM",
+     "Abernathy RM",
+     "Gunawardena KM"
+    ],
+    "title": "A randomized trial of aphasia recovery for dementia care in high-altitude settings",
+    "journal": "Epilepsia",
+    "year": 2024,
+    "month": 4,
+    "volume": "274",
+    "issue": "2",
+    "pages": "528-909",
+    "pmid": "99070004",
+    "doi": "10.0000/neu.707.4"
+   },
+   "journal_abbrev": "Epilepsia",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Szabo AM",
+     "Brandt L",
+     "Carvalho JJ",
+     "Tanaka HM"
+    ],
+    "title": "Migraine: a retrospective analysis of small vessel disease after policy changes",
+    "journal": "Neurology",
+    "year": 2017,
+    "month": 9,
+    "volume": "129",
+    "issue": "7",
+    "pages": "267-933",
+    "pmid": "99070005",
+    "doi": "10.0000/neu.707.5"
+   },
+   "journal_abbrev": "Neurology",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "accepted",
+    "authors": [
+     "Tanaka K",
+     "Gunawardena KM",
+     "Xu FM",
+     "Brandt DM",
+     "Tanaka HM",
+     "Kowalczyk LA",
+     "Whitlock TM",
+     "Varga H",
+     "Brandt L",
+     "Varga PM"
+    ],
+    "title": "Effect of thrombectomy on tele-stroke in adults after Medicaid expansion",
+    "journal": "JAMA Neurology",
+    "year": 2026
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 8,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "accepted",
+    "authors": [
+     "Yilmaz AM",
+     "Castellano B",
+     "Uribe DM",
+     "Achebe KA",
+     "Castellano SM",
+     "Xu JJ",
+     "Abernathy RM",
+     "Castellano H",
+     "Brandt L",
+     "Delacroix N"
+    ],
+    "title": "Aphasia recovery improves tele-stroke: a quality improvement study at community hospitals",
+    "journal": "JAMA Neurology",
+    "year": 2026
+   },
+   "journal_abbrev": "JAMA Neurol",
+   "pos": 8,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt L",
+     "Iwasaki GJ",
+     "Varga H",
+     "Szabo LM",
+     "Fontaine BM"
+    ],
+    "title": "Small vessel disease: a retrospective analysis of aphasia recovery with genomic data",
+    "journal": "Epilepsia",
+    "year": 2016,
+    "month": 7,
+    "volume": "158",
+    "issue": "1",
+    "pages": "765-999",
+    "pmid": "99070008",
+    "doi": "10.0000/neu.707.8"
+   },
+   "journal_abbrev": "Epilepsia",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Uribe DM",
+     "Carvalho JJ",
+     "Szabo LM",
+     "Haddad SJ",
+     "Brandt L",
+     "Whitlock LJ"
+    ],
+    "title": "Validation of a tele-stroke score for small vessel disease in a free clinic network",
+    "journal": "Neurology",
+    "year": 2026,
+    "month": 12,
+    "volume": "189",
+    "issue": "6",
+    "pages": "176-905",
+    "pmid": "99070009",
+    "doi": "10.0000/neu.707.9"
+   },
+   "journal_abbrev": "Neurology",
+   "pos": 4,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Brandt L",
+     "Szabo AM"
+    ],
+    "title": "Epilepsy surgery",
+    "book_title": "Textbook of Neurology",
+    "editors": [
+     "Castellano B"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2017,
+    "pages": "89-348"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2019-04",
+    "title": "Tele-stroke and thrombectomy: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2026-07",
+    "title": "Dementia care and aphasia recovery: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2023-04",
+    "title": "Dementia care and aphasia recovery: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2025-09",
+    "title": "Epilepsy surgery and tele-stroke: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2020-10",
+    "title": "Thrombectomy and small vessel disease: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2025-07",
+    "title": "Thrombectomy and dementia care: what we have learned",
+    "meeting": "Society of Hospital Medicine Converge",
+    "location": "Las Vegas, Nevada"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Small vessel disease to improve tele-stroke",
+    "agency": "American Heart Association",
+    "role": "Co-Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2023-07",
+    "end": "2025-08",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Epilepsy surgery to improve small vessel disease",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Co-Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2018-01",
+    "end": "2022-06",
+    "total_amount": 75000,
+    "direct_amount": 48000,
+    "indirect_amount": 27000,
+    "identifier": "R21 NS126160"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra040",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Epilepsy surgery to improve tele-stroke",
+    "agency": "Siemens Healthineers",
+    "role": "Principal Investigator",
+    "percent_effort": 15,
+    "co_pis": [],
+    "start": "2021-01",
+    "end": "2022-12",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (thrombectomy), 6 hours per year"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [
+   [
+    "pub021",
+    "pmid"
+   ],
+   [
+    "pub022",
+    "pmid"
+   ],
+   [
+    "pub023",
+    "pmid"
+   ]
+  ],
+  "expect_flags": [],
+  "followup": {
+   "pub021": "99070000",
+   "pub022": "99070001",
+   "pub023": "99070002"
+  }
+ },
+ "source_text": "Lena Brandt, MD\nAssociate Professor, Clinical Scholar Track\nDepartment of Neurology, University of Arizona College of Medicine – Tucson\nbrandt@example.edu\n\nEDUCATION AND TRAINING\nAug 2002 - May 2006  Bachelor of Science (BS), Biology, University of Colorado, Aurora, Colorado\nAug 2006 - May 2010  Doctor of Medicine (MD), Medicine, University of Arizona, Tucson, Arizona\nJul 2010 - Jun 2013  Residency, Neurology, University of Iowa, Iowa City, Iowa\nJul 2013 - Jun 2014  Fellowship, Vascular Neurology, Tulane University, New Orleans, Louisiana\n\nCERTIFICATION AND LICENSURE\nNeurology, American Board of Psychiatry and Neurology, Jun 2014\nArizona Medical License, Arizona Medical Board, Jul 2016\n\nAPPOINTMENTS\nAug 2014 - Jun 2016  Assistant Professor, Department of Neurology, University of New Mexico\nJul 2016 - Jun 2022  Assistant Professor, Clinical Scholar Track, Department of Neurology, University of Arizona College of Medicine – Tucson\nJul 2022 - present  Associate Professor, Clinical Scholar Track, Department of Neurology, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2012  Excellence in Patient Care Award, University of Arizona\n2021  Teacher of the Year, University of Arizona\n2022  Faculty Mentor Award, University of Arizona\n2024  Young Investigator Award, American Academy of Neurology\n\nCOMMITTEES AND SERVICE\nMember, Annual Meeting Program Committee, American Academy of Neurology, 2019-present\nAd hoc reviewer, Neurology, 2020-2024\nChair, Volunteer physician, Tucson community health fair, 2020-present\nChair, Institutional Review Board, University of Arizona, 2021-2021\nVice chair, Faculty Senate, University of Arizona, 2024-present\nChair, Graduate Medical Education Committee, College of Medicine – Tucson, 2024-2026\nMember, Faculty Search Committee, Department of Neurology, 2025-2026\n\nPUBLICATIONS\nBrandt L, Gunawardena KM, Uribe DM, Fontaine L, Carvalho DJ, Abernathy TM, Novak G, Szabo AM. Effect of thrombectomy on tele-stroke in adults in a pragmatic cluster trial. JAMA Neurology. 2014;234(1):707-956. doi:10.0000/neu.707.0.\nBrandt L, Castellano B, Esposito NA, Szabo AM, Castellano SM, Carvalho HJ, Castellano CM, Castellano H, Abernathy RM, Uribe NJ. Cost of dementia care compared with aphasia recovery among Spanish-speaking families. Neurology. 2014;205(7):740-984. doi:10.0000/neu.707.1.\nBrandt L, Tanaka HM, Yilmaz AM, Castellano B, Uribe NJ, Varga PM, Xu FM, Fontaine BM, Uribe HA. Aphasia recovery improves tele-stroke: a quality improvement study during the COVID-19 pandemic. Neurology. 2015;137(8):391-986. doi:10.0000/neu.707.2.\nBrandt L, Iwasaki GJ, Varga H, Szabo LM, Fontaine BM. Small vessel disease: a retrospective analysis of aphasia recovery with genomic data. Epilepsia. 2016;158(1):765-999. doi:10.0000/neu.707.8. PMID: 99070008.\nSzabo AM, Brandt L, Carvalho JJ, Tanaka HM. Migraine: a retrospective analysis of small vessel disease after policy changes. Neurology. 2017;129(7):267-933. doi:10.0000/neu.707.5. PMID: 99070005.\nBrandt L, Szabo AM. Epilepsy surgery. In: Castellano B, ed. Textbook of Neurology. Cham: Springer; 2017:89-348.\nBrandt L, Uribe HA, Carvalho HJ, Iwasaki GJ, Haddad SJ. Association of dementia care with migraine outcomes with patient navigators. Annals of Neurology. 2021;221(5):417-955. doi:10.0000/neu.707.3. PMID: 99070003.\nEriksen AJ, Brandt L, Uribe DM, Szabo AM, Delacroix N, Yilmaz AM, Abernathy RM, Gunawardena KM. A randomized trial of aphasia recovery for dementia care in high-altitude settings. Epilepsia. 2024;274(2):528-909. doi:10.0000/neu.707.4. PMID: 99070004.\nTanaka K, Gunawardena KM, Xu FM, Brandt DM, Tanaka HM, Kowalczyk LA, Whitlock TM, Varga H, Brandt L, Varga PM. Effect of thrombectomy on tele-stroke in adults after Medicaid expansion. JAMA Neurology. Accepted.\nYilmaz AM, Castellano B, Uribe DM, Achebe KA, Castellano SM, Xu JJ, Abernathy RM, Castellano H, Brandt L, Delacroix N. Aphasia recovery improves tele-stroke: a quality improvement study at community hospitals. JAMA Neurology. Accepted.\nUribe DM, Carvalho JJ, Szabo LM, Haddad SJ, Brandt L, Whitlock LJ. Validation of a tele-stroke score for small vessel disease in a free clinic network. Neurology. 2026;189(6):176-905. doi:10.0000/neu.707.9. PMID: 99070009.\n\nPRESENTATIONS\nApr 2019  Oral: \"Tele-stroke and thrombectomy: what we have learned\". Joint Statistical Meetings, Portland, Oregon\nOct 2020  Oral: \"Thrombectomy and small vessel disease: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nApr 2023  Invited: \"Dementia care and aphasia recovery: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\nJul 2025  Oral: \"Thrombectomy and dementia care: what we have learned\". Society of Hospital Medicine Converge, Las Vegas, Nevada\nSep 2025  Oral: \"Epilepsy surgery and tele-stroke: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\nJul 2026  Oral: \"Dementia care and aphasia recovery: what we have learned\". Joint Statistical Meetings, Portland, Oregon\n\nGRANT SUPPORT\nJan 2018 - Jun 2022 R21 NS126160 Epilepsy surgery to improve small vessel disease. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Co-Investigator, 5% effort. $75,000 total ($48,000 direct).\nJan 2021 - Dec 2022 Epilepsy surgery to improve tele-stroke. Siemens Healthineers. Role: Principal Investigator, 15% effort. $1,250,000 total ($812,000 direct).\nJul 2023 - Aug 2025 Small vessel disease to improve tele-stroke. American Heart Association. Role: Co-Investigator, 15% effort. $25,000 total ($16,000 direct).\n\nTEACHING\nFaculty advisor, student interest group\nLecturer, second-year medical student course (thrombectomy), 6 hours per year\n"
+}

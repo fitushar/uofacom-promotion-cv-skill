@@ -377,7 +377,7 @@
       "agency": "National Institutes of Health",
       "role": "Principal Investigator",
       "percent_effort": 15,
-      "co_pis": [],
+      "co_pis": "none",
       "submitted_date": "2026-10",
       "direct_amount": 275000
     }

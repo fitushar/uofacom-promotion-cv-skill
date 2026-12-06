@@ -1,0 +1,872 @@
+{
+ "id": 16,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2021-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Rasmussen Q"
+ ],
+ "full_name": "Quinn Rasmussen",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "1999-08",
+    "end": "2003-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Mathematics",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2003-08",
+    "end": "2007-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado",
+    "date_awarded": "2007-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2007-07",
+    "end": "2010-06",
+    "degree": "Residency",
+    "field": "Emergency Medicine",
+    "institution": "Vanderbilt University",
+    "location": "Nashville, Tennessee"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "end": "2011-06",
+    "degree": "Fellowship",
+    "field": "Disaster Medicine",
+    "institution": "Emory University",
+    "location": "Atlanta, Georgia"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2011-10",
+    "name": "Emergency Medicine",
+    "issuer": "American Board of Emergency Medicine",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2016-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2011-08",
+    "end": "2016-06",
+    "title": "Assistant Professor",
+    "department": "Department of Emergency Medicine",
+    "institution": "Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2016-07",
+    "end": "2021-06",
+    "title": "Assistant Professor, Clinical Scholar Track",
+    "department": "Department of Emergency Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2021-07",
+    "end": null,
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Emergency Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Young Investigator Award",
+    "organization": "Society for Academic Emergency Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2016",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2016",
+    "title": "Outstanding Reviewer Award",
+    "organization": "Society for Academic Emergency Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2022",
+    "title": "Visiting Professor",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2024",
+    "end": null,
+    "role": "Member",
+    "body": "Board of Directors, Pima County Medical Society"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2021",
+    "end": null,
+    "role": "Chair",
+    "body": "Residency Clinical Competency Committee, Department of Emergency Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2021",
+    "end": null,
+    "role": "Member",
+    "body": "Quality and Safety Committee, Society for Academic Emergency Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2024",
+    "end": "2024",
+    "role": "Ad hoc reviewer",
+    "body": "Annals of Emergency Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "university",
+    "start": "2018",
+    "end": "2018",
+    "role": "Member",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "local_state",
+    "start": "2015",
+    "end": "2018",
+    "role": "Chair",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2021",
+    "end": "2022",
+    "role": "Chair",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen Q",
+     "Esposito FA",
+     "Ibarra TM",
+     "Tanaka P",
+     "Holm H",
+     "Jovanovic EM",
+     "Kaur TJ",
+     "Bello E",
+     "Fontaine JJ"
+    ],
+    "title": "Effect of trauma activation on triage in adults among nurses and physicians",
+    "journal": "Prehospital Emergency Care",
+    "year": 2009,
+    "month": 5,
+    "volume": "178",
+    "issue": "11",
+    "pages": "431-903",
+    "pmid": "99160000",
+    "doi": "10.0000/eme.1616.0"
+   },
+   "journal_abbrev": "Prehosp Emerg Care",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kaur TJ",
+     "Rasmussen Q",
+     "Okonkwo C",
+     "Novak FM",
+     "Ibarra NA"
+    ],
+    "title": "Opioid overdose improves mass casualty: a quality improvement study with machine learning",
+    "journal": "Annals of Emergency Medicine",
+    "year": 2025,
+    "month": 10,
+    "volume": "157",
+    "issue": "12",
+    "pages": "808-902",
+    "pmid": "99160001",
+    "doi": "10.0000/eme.1616.1"
+   },
+   "journal_abbrev": "Ann Emerg Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Haddad G",
+     "Rasmussen Q",
+     "Larsen MA",
+     "Xu RM",
+     "Jovanovic EM",
+     "Quintero FJ",
+     "Gunawardena LA",
+     "Xu A",
+     "Achebe M",
+     "Carvalho MJ"
+    ],
+    "title": "Trends in triage and heat illness, 2010 to 2020 at community hospitals",
+    "journal": "Academic Emergency Medicine",
+    "year": 2022,
+    "month": 2,
+    "volume": "99",
+    "issue": "6",
+    "pages": "691-952",
+    "pmid": "99160002",
+    "doi": "10.0000/eme.1616.2"
+   },
+   "journal_abbrev": "Acad Emerg Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen Q",
+     "Gunawardena LA",
+     "Jovanovic EM",
+     "Dube L",
+     "Tanaka P",
+     "Ibarra TM",
+     "Achebe DA",
+     "Larsen MA"
+    ],
+    "title": "Association of heat illness with trauma activation outcomes in a prospective validation",
+    "journal": "Academic Emergency Medicine",
+    "year": 2016,
+    "month": 2,
+    "volume": "240",
+    "issue": "9",
+    "pages": "211-908",
+    "pmid": "99160003",
+    "doi": "10.0000/eme.1616.3"
+   },
+   "journal_abbrev": "Acad Emerg Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen HA",
+     "Rasmussen Q",
+     "Mbeki LJ",
+     "Bello E",
+     "Xu A",
+     "Quintero FJ",
+     "Esposito FA",
+     "Castellano H",
+     "Eriksen N"
+    ],
+    "title": "Validation of a opioid overdose score for boarding using electronic health records",
+    "journal": "Academic Emergency Medicine",
+    "year": 2025,
+    "month": 7,
+    "volume": "269",
+    "issue": "11",
+    "pages": "144-956",
+    "pmid": "99160004",
+    "doi": "10.0000/eme.1616.4"
+   },
+   "journal_abbrev": "Acad Emerg Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen Q",
+     "Tanaka P",
+     "Gunawardena LA",
+     "Petrakis C",
+     "Ibarra HM"
+    ],
+    "title": "Heat illness and mass casualty in a multicenter cohort with natural language processing",
+    "journal": "Western Journal of Emergency Medicine",
+    "year": 2023,
+    "month": 6,
+    "volume": "292",
+    "issue": "10",
+    "pages": "659-979",
+    "pmid": "99160005",
+    "doi": "10.0000/eme.1616.5"
+   },
+   "journal_abbrev": "West J Emerg Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe M",
+     "Jovanovic M",
+     "Rasmussen Q",
+     "Jovanovic EM"
+    ],
+    "title": "Trends in mass casualty and boarding, 2010 to 2020 in a tribal health partnership",
+    "journal": "Western Journal of Emergency Medicine",
+    "year": 2016,
+    "month": 7,
+    "volume": "214",
+    "issue": "4",
+    "pages": "552-917",
+    "pmid": "99160006",
+    "doi": "10.0000/eme.1616.6"
+   },
+   "journal_abbrev": "West J Emerg Med",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist SJ",
+     "Rasmussen Q",
+     "Ibarra NA",
+     "Tanaka P",
+     "Larsen MA",
+     "Szabo KA",
+     "Achebe DA"
+    ],
+    "title": "Predictors of heat illness after opioid overdose among adolescents",
+    "journal": "Annals of Emergency Medicine",
+    "year": 2022,
+    "month": 4,
+    "volume": "51",
+    "issue": "2",
+    "pages": "642-902",
+    "pmid": "99160007",
+    "doi": "10.0000/eme.1616.7"
+   },
+   "journal_abbrev": "Ann Emerg Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "accepted",
+    "authors": [
+     "Castellano H",
+     "Tanaka GJ",
+     "Varga BJ",
+     "Delacroix RM",
+     "Lindqvist SJ",
+     "Jovanovic EM",
+     "Kaur TJ",
+     "Rasmussen Q",
+     "Ibarra TM"
+    ],
+    "title": "Opioid overdose: a retrospective analysis of triage in a learning health system",
+    "journal": "Western Journal of Emergency Medicine",
+    "year": 2026
+   },
+   "journal_abbrev": "West J Emerg Med",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Rasmussen Q",
+     "Castellano H",
+     "Uribe EM",
+     "Mbeki RJ",
+     "Fontaine P",
+     "Varga BJ",
+     "Quintero FJ",
+     "Ibarra HM",
+     "Bello E"
+    ],
+    "title": "Trends in trauma activation and boarding, 2010 to 2020 in a decade-long cohort",
+    "journal": "Prehospital Emergency Care",
+    "year": 2021,
+    "month": 2,
+    "volume": "201",
+    "issue": "3",
+    "pages": "815-977",
+    "pmid": "99160009",
+    "doi": "10.0000/eme.1616.9"
+   },
+   "journal_abbrev": "Prehosp Emerg Care",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Rasmussen Q",
+     "Esposito FA"
+    ],
+    "title": "Triage",
+    "book_title": "Textbook of Emergency Medicine",
+    "editors": [
+     "Delacroix RM"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2024,
+    "pages": "34-305"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2026-05",
+    "title": "Mass casualty and boarding: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2020-06",
+    "title": "Opioid overdose and heat illness: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2026-02",
+    "title": "Mass casualty and boarding: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2019-08",
+    "title": "Heat illness and opioid overdose: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2020-11",
+    "title": "Triage and point-of-care ultrasound: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2016-05",
+    "title": "Mass casualty and trauma activation: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Boarding to improve triage",
+    "agency": "Medtronic",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2024-09",
+    "end": "2025-12",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Opioid overdose to improve heat illness",
+    "agency": "National Institutes of Health / National Cancer Institute",
+    "role": "Principal Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2017-09",
+    "end": "2019-08",
+    "total_amount": 75000,
+    "direct_amount": 48000,
+    "indirect_amount": 27000,
+    "identifier": "R01 NS159793"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra040",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Trauma activation to improve boarding",
+    "agency": "Arizona Biomedical Research Centre",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2025-01",
+    "end": "2029-12",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 5 medical students in summer research"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Weekly case conference for residents"
+   },
+   "flags": []
+  },
+  {
+   "id": "med043",
+   "kind": "media",
+   "section": "media",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020-03",
+    "text": "Expert interview on mass casualty, KGUN 9 News"
+   },
+   "flags": []
+  },
+  {
+   "id": "med044",
+   "kind": "media",
+   "section": "media",
+   "dest": "on_cv",
+   "data": {
+    "date": "2023-04",
+    "text": "Expert interview on triage, Tucson Weekly podcast"
+   },
+   "flags": []
+  },
+  {
+   "id": "med045",
+   "kind": "media",
+   "section": "media",
+   "dest": "on_cv",
+   "data": {
+    "date": "2022-08",
+    "text": "Expert interview on heat illness, KGUN 9 News"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp046",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2008-01",
+    "end": "2008-09",
+    "title": "Flight surgeon, deployment",
+    "department": "",
+    "institution": "United States Air Force Reserve",
+    "location": "Ramstein, Germany"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp047",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2025-01",
+    "end": "2025-04",
+    "title": "Parental leave",
+    "department": "",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": ""
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Quinn Rasmussen, MD\nAssociate Professor, Clinical Scholar Track\nDepartment of Emergency Medicine, University of Arizona College of Medicine – Tucson\nrasmussen@example.edu\n\nEDUCATION AND TRAINING\nAug 1999 - May 2003  Bachelor of Science (BS), Mathematics, Baylor College of Medicine, Houston, Texas\nAug 2003 - May 2007  Doctor of Medicine (MD), Medicine, University of Colorado, Aurora, Colorado\nJul 2007 - Jun 2010  Residency, Emergency Medicine, Vanderbilt University, Nashville, Tennessee\nJul 2010 - Jun 2011  Fellowship, Disaster Medicine, Emory University, Atlanta, Georgia\n\nCERTIFICATION AND LICENSURE\nEmergency Medicine, American Board of Emergency Medicine, Oct 2011\nArizona Medical License, Arizona Medical Board, Jul 2016\n\nAPPOINTMENTS\nJan 2008 - Sep 2008  Flight surgeon, deployment, , United States Air Force Reserve\nAug 2011 - Jun 2016  Assistant Professor, Department of Emergency Medicine, Tulane University\nJul 2016 - Jun 2021  Assistant Professor, Clinical Scholar Track, Department of Emergency Medicine, University of Arizona College of Medicine – Tucson\nJul 2021 - present  Associate Professor, Clinical Scholar Track, Department of Emergency Medicine, University of Arizona College of Medicine – Tucson\nJan 2025 - Apr 2025  Parental leave, , University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2016  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2016  Outstanding Reviewer Award, Society for Academic Emergency Medicine\n2020  Young Investigator Award, Society for Academic Emergency Medicine\n2022  Visiting Professor, University of Arizona\n\nCOMMITTEES AND SERVICE\nChair, Volunteer physician, Tucson community health fair, 2015-2018\nMember, Faculty Senate, University of Arizona, 2018-2018\nChair, Residency Clinical Competency Committee, Department of Emergency Medicine, 2021-present\nMember, Quality and Safety Committee, Society for Academic Emergency Medicine, 2021-present\nChair, Graduate Medical Education Committee, College of Medicine – Tucson, 2021-2022\nMember, Board of Directors, Pima County Medical Society, 2024-present\nAd hoc reviewer, Annals of Emergency Medicine, 2024-2024\n\nPUBLICATIONS\nRasmussen Q, Esposito FA, Ibarra TM, Tanaka P, Holm H, Jovanovic EM, Kaur TJ, Bello E, Fontaine JJ. Effect of trauma activation on triage in adults among nurses and physicians. Prehospital Emergency Care. 2009;178(11):431-903. doi:10.0000/eme.1616.0. PMID: 99160000.\nRasmussen Q, Gunawardena LA, Jovanovic EM, Dube L, Tanaka P, Ibarra TM, Achebe DA, Larsen MA. Association of heat illness with trauma activation outcomes in a prospective validation. Academic Emergency Medicine. 2016;240(9):211-908. doi:10.0000/eme.1616.3. PMID: 99160003.\nAchebe M, Jovanovic M, Rasmussen Q, Jovanovic EM. Trends in mass casualty and boarding, 2010 to 2020 in a tribal health partnership. Western Journal of Emergency Medicine. 2016;214(4):552-917. doi:10.0000/eme.1616.6. PMID: 99160006.\nRasmussen Q, Castellano H, Uribe EM, Mbeki RJ, Fontaine P, Varga BJ, Quintero FJ, Ibarra HM, Bello E. Trends in trauma activation and boarding, 2010 to 2020 in a decade-long cohort. Prehospital Emergency Care. 2021;201(3):815-977. doi:10.0000/eme.1616.9. PMID: 99160009.\nHaddad G, Rasmussen Q, Larsen MA, Xu RM, Jovanovic EM, Quintero FJ, Gunawardena LA, Xu A, Achebe M, Carvalho MJ. Trends in triage and heat illness, 2010 to 2020 at community hospitals. Academic Emergency Medicine. 2022;99(6):691-952. doi:10.0000/eme.1616.2. PMID: 99160002.\nLindqvist SJ, Rasmussen Q, Ibarra NA, Tanaka P, Larsen MA, Szabo KA, Achebe DA. Predictors of heat illness after opioid overdose among adolescents. Annals of Emergency Medicine. 2022;51(2):642-902. doi:10.0000/eme.1616.7. PMID: 99160007.\nRasmussen Q, Tanaka P, Gunawardena LA, Petrakis C, Ibarra HM. Heat illness and mass casualty in a multicenter cohort with natural language processing. Western Journal of Emergency Medicine. 2023;292(10):659-979. doi:10.0000/eme.1616.5. PMID: 99160005.\nRasmussen Q, Esposito FA. Triage. In: Delacroix RM, ed. Textbook of Emergency Medicine. Cham: Springer; 2024:34-305.\nKaur TJ, Rasmussen Q, Okonkwo C, Novak FM, Ibarra NA. Opioid overdose improves mass casualty: a quality improvement study with machine learning. Annals of Emergency Medicine. 2025;157(12):808-902. doi:10.0000/eme.1616.1. PMID: 99160001.\nRasmussen HA, Rasmussen Q, Mbeki LJ, Bello E, Xu A, Quintero FJ, Esposito FA, Castellano H, Eriksen N. Validation of a opioid overdose score for boarding using electronic health records. Academic Emergency Medicine. 2025;269(11):144-956. doi:10.0000/eme.1616.4. PMID: 99160004.\nCastellano H, Tanaka GJ, Varga BJ, Delacroix RM, Lindqvist SJ, Jovanovic EM, Kaur TJ, Rasmussen Q, Ibarra TM. Opioid overdose: a retrospective analysis of triage in a learning health system. Western Journal of Emergency Medicine. Accepted.\n\nPRESENTATIONS\nMay 2016  Oral: \"Mass casualty and trauma activation: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nAug 2019  Oral: \"Heat illness and opioid overdose: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\nJun 2020  Oral: \"Opioid overdose and heat illness: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nNov 2020  Oral: \"Triage and point-of-care ultrasound: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nFeb 2026  Oral: \"Mass casualty and boarding: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\nMay 2026  Oral: \"Mass casualty and boarding: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\n\nGRANT SUPPORT\nSep 2017 - Aug 2019 R01 NS159793 Opioid overdose to improve heat illness. National Institutes of Health / National Cancer Institute. Role: Principal Investigator, 10% effort. $75,000 total ($48,000 direct).\nSep 2024 - Dec 2025 Boarding to improve triage. Medtronic. Role: Principal Investigator, 5% effort. $25,000 total ($16,000 direct).\nJan 2025 - Dec 2029 Trauma activation to improve boarding. Arizona Biomedical Research Centre. Role: Principal Investigator, 5% effort. $1,250,000 total ($812,000 direct).\n\nMEDIA\nMar 2020  Expert interview on mass casualty, KGUN 9 News\nApr 2023  Expert interview on triage, Tucson Weekly podcast\nAug 2022  Expert interview on heat illness, KGUN 9 News\n\nTEACHING\nMentor for 5 medical students in summer research\nWeekly case conference for residents\n"
+}

@@ -1,0 +1,33 @@
+{
+ "id": 7,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "Returning user who sends missing PMIDs (two turns)",
+ "format": "clinical",
+ "track": "clinical",
+ "traps": [
+  "missing_pmids"
+ ],
+ "files": [
+  [
+   "Brandt_CV.docx",
+   "docx"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": true,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 3
+}

@@ -1,0 +1,862 @@
+{
+ "id": 113,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2020-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Kristiansen I"
+ ],
+ "full_name": "Ingrid Kristiansen",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2001-08",
+    "end": "2005-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Chemistry",
+    "institution": "University of Washington",
+    "location": "Seattle, Washington"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2005-08",
+    "end": "2009-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Tulane University",
+    "location": "New Orleans, Louisiana",
+    "date_awarded": "2009-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2009-07",
+    "end": "2012-06",
+    "degree": "Residency",
+    "field": "Pediatrics",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer004",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-09",
+    "name": "Pediatrics",
+    "issuer": "American Board of Pediatrics",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp006",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2012-08",
+    "end": "2014-06",
+    "title": "Assistant Professor",
+    "department": "Department of Pediatrics",
+    "institution": "University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "end": "2020-06",
+    "title": "Assistant Professor, Clinician Educator Track",
+    "department": "Department of Pediatrics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2020-07",
+    "end": null,
+    "title": "Associate Professor, Clinician Educator Track",
+    "department": "Department of Pediatrics",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon009",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2024",
+    "title": "Excellence in Patient Care Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2017",
+    "title": "Young Investigator Award",
+    "organization": "Academic Pediatric Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2023",
+    "title": "Alpha Omega Alpha Honor Medical Society",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Outstanding Reviewer Award",
+    "organization": "Academic Pediatric Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc013",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "department",
+    "start": "2019",
+    "end": "2019",
+    "role": "Chair",
+    "body": "Residency Clinical Competency Committee, Department of Pediatrics"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "national_international",
+    "start": "2018",
+    "end": "2019",
+    "role": "Member",
+    "body": "Quality and Safety Committee, Academic Pediatric Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2024",
+    "end": "2025",
+    "role": "Ad hoc reviewer",
+    "body": "Academic Pediatrics"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "university",
+    "start": "2014",
+    "end": "2014",
+    "role": "Chair",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "local_state",
+    "start": "2022",
+    "end": "2025",
+    "role": "Chair",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2023",
+    "end": null,
+    "role": "Member",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2021",
+    "end": "2022",
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, Academic Pediatric Association"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub020",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Szabo AM",
+     "Iwasaki N",
+     "Kristiansen I",
+     "Xu JM"
+    ],
+    "title": "Trends in bedside teaching and communication skills, 2010 to 2020 at an urban trauma center",
+    "journal": "MedEdPORTAL",
+    "year": 2018,
+    "month": 5,
+    "volume": "34",
+    "issue": "1",
+    "pages": "391-955",
+    "pmid": "99130000",
+    "doi": "10.0000/ped.11413.0"
+   },
+   "journal_abbrev": "MedEdPORTAL",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Larsen DA",
+     "Kowalczyk C",
+     "Bello KA",
+     "Kristiansen I",
+     "Castellano KJ",
+     "Tanaka M",
+     "Xu JM",
+     "Gunawardena P"
+    ],
+    "title": "Validation of a communication skills score for bedside teaching among nurses and physicians",
+    "journal": "Academic Pediatrics",
+    "year": 2024,
+    "month": 8,
+    "volume": "285",
+    "issue": "2",
+    "pages": "599-966",
+    "pmid": "99130001",
+    "doi": "10.0000/ped.11413.1"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Petrakis MM",
+     "Szabo L",
+     "Kristiansen I",
+     "Larsen DA",
+     "Eriksen AA",
+     "Gunawardena P"
+    ],
+    "title": "Effect of well-child visits on communication skills in adults in a free clinic network",
+    "journal": "Medical Teacher",
+    "year": 2016,
+    "month": 8,
+    "volume": "144",
+    "issue": "8",
+    "pages": "868-988",
+    "pmid": "99130002",
+    "doi": "10.0000/ped.11413.2"
+   },
+   "journal_abbrev": "Med Teach",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Yilmaz PM",
+     "Varga PJ",
+     "Iwasaki N",
+     "Kristiansen I",
+     "Gallagher A",
+     "Larsen DA",
+     "Brandt RJ",
+     "Gallagher P"
+    ],
+    "title": "Well-child visits and bedside teaching in a multicenter cohort in an academic emergency department",
+    "journal": "Pediatrics",
+    "year": 2026,
+    "month": 1,
+    "volume": "313",
+    "issue": "8",
+    "pages": "626-969",
+    "pmid": "99130003",
+    "doi": "10.0000/ped.11413.3"
+   },
+   "journal_abbrev": "Pediatrics",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kristiansen I",
+     "Esposito RJ",
+     "Castellano KJ",
+     "Brandt RJ",
+     "Tanaka M",
+     "Yilmaz KA",
+     "Larsen NA"
+    ],
+    "title": "A randomized trial of well-child visits for bedside teaching during heat waves",
+    "journal": "MedEdPORTAL",
+    "year": 2018,
+    "month": 7,
+    "volume": "228",
+    "issue": "6",
+    "pages": "382-919",
+    "pmid": "99130004",
+    "doi": "10.0000/ped.11413.4"
+   },
+   "journal_abbrev": "MedEdPORTAL",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Castellano KJ",
+     "Varga PJ",
+     "Gallagher A",
+     "Fontaine FM",
+     "Xu RJ",
+     "Kristiansen I",
+     "Gallagher P"
+    ],
+    "title": "Milestones: a retrospective analysis of communication skills at a safety-net hospital",
+    "journal": "MedEdPORTAL",
+    "year": 2024,
+    "month": 1,
+    "volume": "168",
+    "issue": "7",
+    "pages": "535-914",
+    "pmid": "99130005",
+    "doi": "10.0000/ped.11413.5"
+   },
+   "journal_abbrev": "MedEdPORTAL",
+   "pos": 5,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kristiansen I",
+     "Carvalho CA",
+     "Uribe T",
+     "Mbeki JJ"
+    ],
+    "title": "Predictors of communication skills after simulation using statewide registry data",
+    "journal": "Academic Pediatrics",
+    "year": 2016,
+    "month": 6,
+    "volume": "68",
+    "issue": "8",
+    "pages": "115-905",
+    "pmid": "99130006",
+    "doi": "10.0000/ped.11413.6"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kristiansen I",
+     "Gunawardena P",
+     "Tanaka M",
+     "Fontaine FM",
+     "Kowalczyk C"
+    ],
+    "title": "A randomized trial of communication skills for asthma education in a pragmatic cluster trial",
+    "journal": "MedEdPORTAL",
+    "year": 2018,
+    "month": 4,
+    "volume": "106",
+    "issue": "9",
+    "pages": "593-927",
+    "pmid": "99130007",
+    "doi": "10.0000/ped.11413.7"
+   },
+   "journal_abbrev": "MedEdPORTAL",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Kristiansen I",
+     "Bello MJ",
+     "Tanaka M",
+     "Fontaine FM",
+     "Carvalho CA",
+     "Szabo NJ",
+     "Szabo L"
+    ],
+    "title": "A randomized trial of bedside teaching for communication skills in a sibling cohort",
+    "journal": "Academic Pediatrics",
+    "year": 2023,
+    "month": 4,
+    "volume": "57",
+    "issue": "3",
+    "pages": "516-942",
+    "pmid": "99130008",
+    "doi": "10.0000/ped.11413.8"
+   },
+   "journal_abbrev": "Acad Pediatr",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Gunawardena P",
+     "Yilmaz KA",
+     "Mbeki JJ",
+     "Achebe RA",
+     "Iwasaki N",
+     "Szabo NJ",
+     "Castellano KJ",
+     "Kristiansen I",
+     "Yilmaz AJ"
+    ],
+    "title": "Validation of a resident feedback score for bedside teaching after a health system merger",
+    "journal": "Pediatrics",
+    "year": 2017,
+    "month": 5,
+    "volume": "199",
+    "issue": "4",
+    "pages": "445-995",
+    "pmid": "99130009",
+    "doi": "10.0000/ped.11413.9"
+   },
+   "journal_abbrev": "Pediatrics",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Kristiansen I",
+     "Gallagher A"
+    ],
+    "title": "Bedside teaching",
+    "book_title": "Textbook of Pediatrics",
+    "editors": [
+     "Kowalczyk RJ"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2024,
+    "pages": "293-319"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal031",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2016-02",
+    "title": "Milestones and bedside teaching: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2021-02",
+    "title": "Bedside teaching and milestones: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2025-10",
+    "title": "Milestones and communication skills: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2016-03",
+    "title": "Asthma education and communication skills: what we have learned",
+    "meeting": "Society for Academic Emergency Medicine Annual Meeting",
+    "location": "Austin, Texas"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2017-03",
+    "title": "Simulation and resident feedback: what we have learned",
+    "meeting": "Visiting lecture, Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2024-07",
+    "title": "Asthma education and well-child visits: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra037",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Milestones to improve well-child visits",
+    "agency": "Arizona Department of Health Services",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2025-01",
+    "end": "2026-06",
+    "total_amount": 50000,
+    "direct_amount": 32000,
+    "indirect_amount": 18000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Bedside teaching to improve milestones",
+    "agency": "American Heart Association",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2017-01",
+    "end": "2021-08",
+    "total_amount": 75000,
+    "direct_amount": 48000,
+    "indirect_amount": 27000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Well-child visits to improve milestones",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Principal Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2017-07",
+    "end": "2019-12",
+    "total_amount": 50000,
+    "direct_amount": 32000,
+    "indirect_amount": 18000,
+    "identifier": "R21 HS522283"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea040",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 9 medical students in summer research"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Weekly case conference for residents"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea043",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Small group facilitator, Clinical Reasoning course"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea044",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea045",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Lecturer, second-year medical student course (resident feedback), 6 hours per year"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea046",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea047",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 3 medical students in summer research"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Ingrid Kristiansen, MD\nAssociate Professor, Clinician Educator Track\nDepartment of Pediatrics, University of Arizona College of Medicine – Tucson\nkristiansen@example.edu\n\nEDUCATION AND TRAINING\nAug 2001 - May 2005  Bachelor of Science (BS), Chemistry, University of Washington, Seattle, Washington\nAug 2005 - May 2009  Doctor of Medicine (MD), Medicine, Tulane University, New Orleans, Louisiana\nJul 2009 - Jun 2012  Residency, Pediatrics, University of New Mexico, Albuquerque, New Mexico\n\nCERTIFICATION AND LICENSURE\nPediatrics, American Board of Pediatrics, Sep 2012\nArizona Medical License, Arizona Medical Board, Jul 2014\n\nAPPOINTMENTS\nAug 2012 - Jun 2014  Assistant Professor, Department of Pediatrics, University of Utah\nJul 2014 - Jun 2020  Assistant Professor, Clinician Educator Track, Department of Pediatrics, University of Arizona College of Medicine – Tucson\nJul 2020 - present  Associate Professor, Clinician Educator Track, Department of Pediatrics, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2017  Young Investigator Award, Academic Pediatric Association\n2020  Outstanding Reviewer Award, Academic Pediatric Association\n2023  Alpha Omega Alpha Honor Medical Society, University of Arizona\n2024  Excellence in Patient Care Award, University of Arizona\n\nCOMMITTEES AND SERVICE\nChair, Faculty Senate, University of Arizona, 2014-2014\nMember, Quality and Safety Committee, Academic Pediatric Association, 2018-2019\nChair, Residency Clinical Competency Committee, Department of Pediatrics, 2019-2019\nMember, Annual Meeting Program Committee, Academic Pediatric Association, 2021-2022\nChair, Volunteer physician, Tucson community health fair, 2022-2025\nMember, Graduate Medical Education Committee, College of Medicine – Tucson, 2023-present\nAd hoc reviewer, Academic Pediatrics, 2024-2025\nCourse director, resident noon conference series\nMentor for 9 medical students in summer research\nWeekly case conference for residents\nSmall group facilitator, Clinical Reasoning course\nFaculty advisor, student interest group\nLecturer, second-year medical student course (resident feedback), 6 hours per year\nCourse director, resident noon conference series\nMentor for 3 medical students in summer research\n\nPUBLICATIONS\nPetrakis MM, Szabo L, Kristiansen I, Larsen DA, Eriksen AA, Gunawardena P. Effect of well-child visits on communication skills in adults in a free clinic network. Medical Teacher. 2016;144(8):868-988. doi:10.0000/ped.11413.2. PMID: 99130002.\nKristiansen I, Carvalho CA, Uribe T, Mbeki JJ. Predictors of communication skills after simulation using statewide registry data. Academic Pediatrics. 2016;68(8):115-905. doi:10.0000/ped.11413.6. PMID: 99130006.\nGunawardena P, Yilmaz KA, Mbeki JJ, Achebe RA, Iwasaki N, Szabo NJ, Castellano KJ, Kristiansen I, Yilmaz AJ. Validation of a resident feedback score for bedside teaching after a health system merger. Pediatrics. 2017;199(4):445-995. doi:10.0000/ped.11413.9. PMID: 99130009.\nSzabo AM, Iwasaki N, Kristiansen I, Xu JM. Trends in bedside teaching and communication skills, 2010 to 2020 at an urban trauma center. MedEdPORTAL. 2018;34(1):391-955. doi:10.0000/ped.11413.0. PMID: 99130000.\nKristiansen I, Esposito RJ, Castellano KJ, Brandt RJ, Tanaka M, Yilmaz KA, Larsen NA. A randomized trial of well-child visits for bedside teaching during heat waves. MedEdPORTAL. 2018;228(6):382-919. doi:10.0000/ped.11413.4. PMID: 99130004.\nKristiansen I, Gunawardena P, Tanaka M, Fontaine FM, Kowalczyk C. A randomized trial of communication skills for asthma education in a pragmatic cluster trial. MedEdPORTAL. 2018;106(9):593-927. doi:10.0000/ped.11413.7. PMID: 99130007.\nKristiansen I, Bello MJ, Tanaka M, Fontaine FM, Carvalho CA, Szabo NJ, Szabo L. A randomized trial of bedside teaching for communication skills in a sibling cohort. Academic Pediatrics. 2023;57(3):516-942. doi:10.0000/ped.11413.8. PMID: 99130008.\nLarsen DA, Kowalczyk C, Bello KA, Kristiansen I, Castellano KJ, Tanaka M, Xu JM, Gunawardena P. Validation of a communication skills score for bedside teaching among nurses and physicians. Academic Pediatrics. 2024;285(2):599-966. doi:10.0000/ped.11413.1. PMID: 99130001.\nCastellano KJ, Varga PJ, Gallagher A, Fontaine FM, Xu RJ, Kristiansen I, Gallagher P. Milestones: a retrospective analysis of communication skills at a safety-net hospital. MedEdPORTAL. 2024;168(7):535-914. doi:10.0000/ped.11413.5. PMID: 99130005.\nKristiansen I, Gallagher A. Bedside teaching. In: Kowalczyk RJ, ed. Textbook of Pediatrics. Cham: Springer; 2024:293-319.\nYilmaz PM, Varga PJ, Iwasaki N, Kristiansen I, Gallagher A, Larsen DA, Brandt RJ, Gallagher P. Well-child visits and bedside teaching in a multicenter cohort in an academic emergency department. Pediatrics. 2026;313(8):626-969. doi:10.0000/ped.11413.3. PMID: 99130003.\n\nPRESENTATIONS\nFeb 2016  Invited: \"Milestones and bedside teaching: what we have learned\". European Congress of Radiology, Vienna, Austria\nMar 2016  Oral: \"Asthma education and communication skills: what we have learned\". Society for Academic Emergency Medicine Annual Meeting, Austin, Texas\nMar 2017  Invited: \"Simulation and resident feedback: what we have learned\". Visiting lecture, Tulane University, New Orleans, Louisiana\nFeb 2021  Invited: \"Bedside teaching and milestones: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nJul 2024  Oral: \"Asthma education and well-child visits: what we have learned\". European Congress of Radiology, Vienna, Austria\nOct 2025  Oral: \"Milestones and communication skills: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\n\nGRANT SUPPORT\nJan 2017 - Aug 2021 Bedside teaching to improve milestones. American Heart Association. Role: Principal Investigator, 5% effort. $75,000 total ($48,000 direct).\nJul 2017 - Dec 2019 R21 HS522283 Well-child visits to improve milestones. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Principal Investigator, 10% effort. $50,000 total ($32,000 direct).\nJan 2025 - Jun 2026 Milestones to improve well-child visits. Arizona Department of Health Services. Role: Principal Investigator, 20% effort. $50,000 total ($32,000 direct).\n"
+}

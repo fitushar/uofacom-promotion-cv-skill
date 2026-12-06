@@ -1,0 +1,34 @@
+{
+ "id": 16,
+ "model": "sonnet",
+ "mode": "skill",
+ "persona": "Emergency physician with military service and leaves",
+ "format": "clinical",
+ "track": "clinical",
+ "traps": [
+  "military",
+  "leave"
+ ],
+ "files": [
+  [
+   "rasmussen_credentialing.pdf",
+   "pdf"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 5,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 3,
+  "work_in_progress": 0
+ },
+ "excluded": 6
+}

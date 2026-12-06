@@ -1,0 +1,824 @@
+{
+ "id": 105,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2020-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Thornbury HP"
+ ],
+ "full_name": "Helena Thornbury",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2002-08",
+    "end": "2006-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Mathematics",
+    "institution": "University of Arizona",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2006-08",
+    "end": "2010-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Tulane University",
+    "location": "New Orleans, Louisiana",
+    "date_awarded": "2010-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2010-07",
+    "end": "2013-06",
+    "degree": "Residency",
+    "field": "Diagnostic Radiology",
+    "institution": "University of Washington",
+    "location": "Seattle, Washington"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2013-07",
+    "end": "2014-06",
+    "degree": "Fellowship",
+    "field": "Neuroradiology",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-09",
+    "name": "Diagnostic Radiology",
+    "issuer": "American Board of Radiology",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2015-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-08",
+    "end": "2015-06",
+    "title": "Assistant Professor",
+    "department": "Department of Radiology",
+    "institution": "University of Iowa",
+    "location": "Iowa City, Iowa"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2015-07",
+    "end": "2020-06",
+    "title": "Assistant Professor, Clinical Scholar Track",
+    "department": "Department of Medical Imaging",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2020-07",
+    "end": null,
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Medical Imaging",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2025",
+    "title": "Visiting Professor",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2013",
+    "title": "Fellow",
+    "organization": "American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2013",
+    "title": "Early Career Investigator Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2012",
+    "title": "Distinguished Service Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "local_state",
+    "start": "2017",
+    "end": "2018",
+    "role": "Member",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "college",
+    "start": "2020",
+    "end": "2021",
+    "role": "Member",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "national_international",
+    "start": "2014",
+    "end": "2017",
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, American Society of Neuroradiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2017",
+    "end": null,
+    "role": "Member",
+    "body": "Faculty Search Committee, Department of Medical Imaging"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2025",
+    "end": null,
+    "role": "Member",
+    "body": "Institutional Review Board, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2017",
+    "end": null,
+    "role": "Chair",
+    "body": "Editorial Board, Radiology"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "college",
+    "start": "2014",
+    "end": "2015",
+    "role": "Vice chair",
+    "body": "Curriculum Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Thornbury HP",
+     "Esposito EJ",
+     "Kowalczyk K",
+     "Whitlock RA",
+     "Bello JJ",
+     "Gallagher GM",
+     "Zielinski D",
+     "Novak EM",
+     "Holm SA"
+    ],
+    "title": "A randomized trial of MRI for contrast dose with machine learning",
+    "journal": "Academic Radiology",
+    "year": 2014,
+    "month": 3,
+    "volume": "92",
+    "issue": "11",
+    "pages": "473-920",
+    "pmid": "99050000",
+    "doi": "10.0000/rad.10605.0"
+   },
+   "journal_abbrev": "Acad Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Holm M",
+     "Thornbury HP",
+     "Fontaine M",
+     "Abernathy NA",
+     "Yilmaz SA",
+     "Gunawardena DJ"
+    ],
+    "title": "Effect of spine imaging on MRI in adults in an academic emergency department",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2020,
+    "month": 11,
+    "volume": "117",
+    "issue": "4",
+    "pages": "239-919",
+    "pmid": "99050001",
+    "doi": "10.0000/rad.10605.1"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Thornbury HP",
+     "Castellano CA",
+     "Achebe GM",
+     "Holm M",
+     "Esposito EJ",
+     "Gunawardena P",
+     "Abernathy AA"
+    ],
+    "title": "Stroke and head CT in a multicenter cohort in a learning health system",
+    "journal": "American Journal of Roentgenology",
+    "year": 2022,
+    "month": 9,
+    "volume": "32",
+    "issue": "10",
+    "pages": "593-959",
+    "pmid": "99050002",
+    "doi": "10.0000/rad.10605.2"
+   },
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Thornbury HP",
+     "Whitlock RA",
+     "Yilmaz R",
+     "Holm SA",
+     "Castellano SJ",
+     "Gunawardena P"
+    ],
+    "title": "Effect of head CT on diffusion imaging in adults at an urban trauma center",
+    "journal": "Radiology",
+    "year": 2025,
+    "month": 3,
+    "volume": "34",
+    "issue": "5",
+    "pages": "195-933",
+    "pmid": "99050003",
+    "doi": "10.0000/rad.10605.3"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Achebe GM",
+     "Esposito EJ",
+     "Mbeki K",
+     "Thornbury HP",
+     "Whitlock RA"
+    ],
+    "title": "Cost of CT perfusion compared with MRI in a national claims database",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2019,
+    "month": 12,
+    "volume": "38",
+    "issue": "9",
+    "pages": "116-985",
+    "pmid": "99050004",
+    "doi": "10.0000/rad.10605.4"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 3,
+   "flags": []
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Castellano CA",
+     "Thornbury HP",
+     "Achebe GM",
+     "Holm SA",
+     "Kowalczyk K",
+     "Yilmaz SA",
+     "Holm M",
+     "Gunawardena DJ",
+     "Whitlock RA",
+     "Yilmaz MJ"
+    ],
+    "title": "Cost of head CT compared with stroke in a telehealth program",
+    "journal": "Radiology",
+    "year": 2014,
+    "month": 10,
+    "volume": "136",
+    "issue": "1",
+    "pages": "258-970",
+    "pmid": "99050005",
+    "doi": "10.0000/rad.10605.5"
+   },
+   "journal_abbrev": "Radiology",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Thornbury HP",
+     "Whitlock RA",
+     "Yilmaz TA",
+     "Novak EM",
+     "Mbeki K",
+     "Castellano CA",
+     "Yilmaz SA",
+     "Gunawardena DJ",
+     "Holm FJ"
+    ],
+    "title": "Effect of MRI on glioma in adults during heat waves",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2022,
+    "month": 9,
+    "volume": "205",
+    "issue": "10",
+    "pages": "482-935",
+    "pmid": "99050006",
+    "doi": "10.0000/rad.10605.6"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Gunawardena DJ",
+     "Thornbury HP",
+     "Quintero TM",
+     "Mbeki K",
+     "Esposito EJ"
+    ],
+    "title": "Effect of spine imaging on CT perfusion in adults at community hospitals",
+    "journal": "American Journal of Neuroradiology",
+    "year": 2022,
+    "month": 3,
+    "volume": "261",
+    "issue": "6",
+    "pages": "145-944",
+    "pmid": "99050007",
+    "doi": "10.0000/rad.10605.7"
+   },
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Thornbury HP",
+     "Fontaine M",
+     "Quintero P",
+     "Varga SM",
+     "Gunawardena P",
+     "Larsen DM",
+     "Abernathy AA",
+     "Esposito EJ",
+     "Yilmaz EM"
+    ],
+    "title": "Cost of MRI compared with diffusion imaging in border communities",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2024,
+    "month": 7,
+    "volume": "263",
+    "issue": "1",
+    "pages": "532-973",
+    "pmid": "99050008",
+    "doi": "10.0000/rad.10605.8"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Thornbury HP",
+     "Yilmaz SA",
+     "Quintero TM",
+     "Rasmussen LJ",
+     "Quintero P",
+     "Holm M",
+     "Esposito EJ"
+    ],
+    "title": "Association of spine imaging with head CT outcomes with genomic data",
+    "journal": "Journal of the American College of Radiology",
+    "year": 2014,
+    "month": 2,
+    "volume": "30",
+    "issue": "8",
+    "pages": "714-914",
+    "pmid": "99050009",
+    "doi": "10.0000/rad.10605.9"
+   },
+   "journal_abbrev": "J Am Coll Radiol",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Thornbury HP",
+     "Bello JJ"
+    ],
+    "title": "Deep learning triage",
+    "book_title": "Textbook of Diagnostic Radiology",
+    "editors": [
+     "Gallagher FJ"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2020,
+    "pages": "191-320"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2017-08",
+    "title": "Diffusion imaging and CT perfusion: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2023-05",
+    "title": "Spine imaging and diffusion imaging: what we have learned",
+    "meeting": "Radiological Society of North America Annual Meeting",
+    "location": "Chicago, Illinois"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "national",
+    "date": "2024-07",
+    "title": "Head ct and glioma: what we have learned",
+    "meeting": "American Academy of Neurology Annual Meeting",
+    "location": "Denver, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2021-02",
+    "title": "Stroke and head CT: what we have learned",
+    "meeting": "Arizona Medical Association Annual Meeting",
+    "location": "Scottsdale, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "international",
+    "date": "2021-09",
+    "title": "Contrast dose and spine imaging: what we have learned",
+    "meeting": "European Congress of Radiology",
+    "location": "Vienna, Austria"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2021-01",
+    "title": "Ct perfusion and glioma: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra038",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Mri to improve CT perfusion",
+    "agency": "Siemens Healthineers",
+    "role": "Co-Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2024-01",
+    "end": "2027-08",
+    "total_amount": 50000,
+    "direct_amount": 32000,
+    "indirect_amount": 18000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra039",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Glioma to improve stroke",
+    "agency": "Radiological Society of North America Research and Education Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 20,
+    "co_pis": [],
+    "start": "2016-09",
+    "end": "2021-08",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra040",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "state",
+    "title": "Contrast dose to improve head CT",
+    "agency": "Arizona Department of Health Services",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2022-01",
+    "end": "2027-06",
+    "total_amount": 25000,
+    "direct_amount": 16000,
+    "indirect_amount": 9000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea041",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Weekly case conference for residents"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea042",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Small group facilitator, Clinical Reasoning course"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea043",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Faculty advisor, student interest group"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [],
+  "expect_flags": [],
+  "followup": {}
+ },
+ "source_text": "Helena P Thornbury, MD\nAssociate Professor, Clinical Scholar Track\nDepartment of Medical Imaging, University of Arizona College of Medicine – Tucson\nthornbury@example.edu\n\nEDUCATION AND TRAINING\nAug 2002 - May 2006  Bachelor of Science (BS), Mathematics, University of Arizona, Tucson, Arizona\nAug 2006 - May 2010  Doctor of Medicine (MD), Medicine, Tulane University, New Orleans, Louisiana\nJul 2010 - Jun 2013  Residency, Diagnostic Radiology, University of Washington, Seattle, Washington\nJul 2013 - Jun 2014  Fellowship, Neuroradiology, University of Colorado, Aurora, Colorado\n\nCERTIFICATION AND LICENSURE\nDiagnostic Radiology, American Board of Radiology, Sep 2014\nArizona Medical License, Arizona Medical Board, Jul 2015\n\nAPPOINTMENTS\nAug 2014 - Jun 2015  Assistant Professor, Department of Radiology, University of Iowa\nJul 2015 - Jun 2020  Assistant Professor, Clinical Scholar Track, Department of Medical Imaging, University of Arizona College of Medicine – Tucson\nJul 2020 - present  Associate Professor, Clinical Scholar Track, Department of Medical Imaging, University of Arizona College of Medicine – Tucson\n\nHONORS AND AWARDS\n2012  Distinguished Service Award, University of Arizona\n2013  Fellow, American Society of Neuroradiology\n2013  Early Career Investigator Award, University of Arizona\n2025  Visiting Professor, University of Arizona\n\nCOMMITTEES AND SERVICE\nMember, Annual Meeting Program Committee, American Society of Neuroradiology, 2014-2017\nVice chair, Curriculum Committee, College of Medicine – Tucson, 2014-2015\nMember, Volunteer physician, Tucson community health fair, 2017-2018\nMember, Faculty Search Committee, Department of Medical Imaging, 2017-present\nChair, Editorial Board, Radiology, 2017-present\nMember, Graduate Medical Education Committee, College of Medicine – Tucson, 2020-2021\nMember, Institutional Review Board, University of Arizona, 2025-present\n\nPUBLICATIONS\nThornbury HP, Esposito EJ, Kowalczyk K, Whitlock RA, Bello JJ, Gallagher GM, Zielinski D, Novak EM, Holm SA. A randomized trial of MRI for contrast dose with machine learning. Acad Radiol. 2014;92(11):473-920. doi:10.0000/rad.10605.0. PMID: 99050000.\nCastellano CA, Thornbury HP, Achebe GM, Holm SA, Kowalczyk K, Yilmaz SA, Holm M, Gunawardena DJ, Whitlock RA, Yilmaz MJ. Cost of head CT compared with stroke in a telehealth program. Radiology. 2014;136(1):258-970. doi:10.0000/rad.10605.5. PMID: 99050005.\nThornbury HP, Yilmaz SA, Quintero TM, Rasmussen LJ, Quintero P, Holm M, Esposito EJ. Association of spine imaging with head CT outcomes with genomic data. J Am Coll Radiol. 2014;30(8):714-914. doi:10.0000/rad.10605.9. PMID: 99050009.\nAchebe GM, Esposito EJ, Mbeki K, Thornbury HP, Whitlock RA. Cost of CT perfusion compared with MRI in a national claims database. J Am Coll Radiol. 2019;38(9):116-985. doi:10.0000/rad.10605.4. PMID: 99050004.\nHolm M, Thornbury HP, Fontaine M, Abernathy NA, Yilmaz SA, Gunawardena DJ. Effect of spine imaging on MRI in adults in an academic emergency department. AJNR Am J Neuroradiol. 2020;117(4):239-919. doi:10.0000/rad.10605.1. PMID: 99050001.\nThornbury HP, Bello JJ. Deep learning triage. In: Gallagher FJ, ed. Textbook of Diagnostic Radiology. Cham: Springer; 2020:191-320.\nThornbury HP, Castellano CA, Achebe GM, Holm M, Esposito EJ, Gunawardena P, Abernathy AA. Stroke and head CT in a multicenter cohort in a learning health system. AJR Am J Roentgenol. 2022;32(10):593-959. doi:10.0000/rad.10605.2. PMID: 99050002.\nThornbury HP, Whitlock RA, Yilmaz TA, Novak EM, Mbeki K, Castellano CA, Yilmaz SA, Gunawardena DJ, Holm FJ. Effect of MRI on glioma in adults during heat waves. AJNR Am J Neuroradiol. 2022;205(10):482-935. doi:10.0000/rad.10605.6. PMID: 99050006.\nGunawardena DJ, Thornbury HP, Quintero TM, Mbeki K, Esposito EJ. Effect of spine imaging on CT perfusion in adults at community hospitals. AJNR Am J Neuroradiol. 2022;261(6):145-944. doi:10.0000/rad.10605.7. PMID: 99050007.\nThornbury HP, Fontaine M, Quintero P, Varga SM, Gunawardena P, Larsen DM, Abernathy AA, Esposito EJ, Yilmaz EM. Cost of MRI compared with diffusion imaging in border communities. J Am Coll Radiol. 2024;263(1):532-973. doi:10.0000/rad.10605.8. PMID: 99050008.\nThornbury HP, Whitlock RA, Yilmaz R, Holm SA, Castellano SJ, Gunawardena P. Effect of head CT on diffusion imaging in adults at an urban trauma center. Radiology. 2025;34(5):195-933. doi:10.0000/rad.10605.3. PMID: 99050003.\n\nPRESENTATIONS\nAug 2017  Invited: \"Diffusion imaging and CT perfusion: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nJan 2021  Invited: \"Ct perfusion and glioma: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nFeb 2021  Oral: \"Stroke and head CT: what we have learned\". Arizona Medical Association Annual Meeting, Scottsdale, Arizona\nSep 2021  Invited: \"Contrast dose and spine imaging: what we have learned\". European Congress of Radiology, Vienna, Austria\nMay 2023  Oral: \"Spine imaging and diffusion imaging: what we have learned\". Radiological Society of North America Annual Meeting, Chicago, Illinois\nJul 2024  Invited: \"Head ct and glioma: what we have learned\". American Academy of Neurology Annual Meeting, Denver, Colorado\n\nGRANT SUPPORT\nSep 2016 - Aug 2021 Glioma to improve stroke. Radiological Society of North America Research and Education Foundation. Role: Principal Investigator, 20% effort. $1,250,000 total ($812,000 direct).\nJan 2022 - Jun 2027 Contrast dose to improve head CT. Arizona Department of Health Services. Role: Principal Investigator, 5% effort. $25,000 total ($16,000 direct).\nJan 2024 - Aug 2027 Mri to improve CT perfusion. Siemens Healthineers. Role: Co-Investigator, 5% effort. $50,000 total ($32,000 direct).\n\nTEACHING\nWeekly case conference for residents\nSmall group facilitator, Clinical Reasoning course\nFaculty advisor, student interest group\n"
+}
