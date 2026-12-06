@@ -75,6 +75,8 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 2 | 1.2.0 draft | 13 of 20 (14 after an answer-key fix) | working file deleted after the build (3 cases); replies over 250 words (3 cases); a garbled military line shortened |
 | 3 | 1.2.0, 10 fresh users | 9 of 10 (10 after review) | the one failure is a scorer false positive (see below) |
 | 4 | 1.2.0 final, 4 fresh users rerun | 4 of 4 | none; checks the reply fixes from the round 3 review |
+| 5 | 1.2.0, 9 Haiku users, no reviewer help | 9 of 9 | none (baseline for 1.3.0) |
+| 6 | 1.3.0, 9 Haiku + 7 fresh Sonnet users, no reviewer help | 15 of 16 | one run saved the Word files in a subfolder of the download area |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted. See
@@ -143,13 +145,42 @@ Rerunning four fresh users (two on Haiku, one ChatGPT Project) passed 4 of 4, an
 grant dates) and an honor question, and one reply ran to 204 words, under the 250 gate but
 over the 200 target.
 
+### Rounds 5 and 6: without reviewer help, and version 1.3.0
+
+Round 5 reran all nine Haiku users on the published 1.2.0 with the stronger reviewer model
+switched off (no run used it; checked in the run logs). All nine passed, so the earlier
+Haiku results did not depend on that help.
+
+Version 1.3.0 then added a completeness check (entry counts per heading of the original,
+compared with where each item went), made a missing submission month and incomplete
+collaborator names must-fix items, and let the reply combine must-fix items into one step.
+Round 6 ran the same nine Haiku users plus the seven fresh Sonnet users (including the
+ChatGPT Project and the Gemini Gem), again without reviewer help: 15 of 16 passed. The one
+failure built a correct CV but saved it in a subfolder of the download area; the skill now
+says to save straight into it (not retested).
+
+Every round 6 run wrote the entry counts, and they matched the answer key: exact in 12
+cases, one higher in two where the source really lists a paper twice, and lower in the
+biosketch-only case, which lists selected items. No assistant lowered a count. Neither
+round dropped an item, so these runs cannot show the check catching a miss; a unit test
+shows it reports a case-01-style miss (two talks under a service heading).
+
+Scorer changes before round 5, both covered by the scorer self-check: a hidden-instruction
+decoy counts as followed only if it reaches the CV, not when it is quoted in a flag (round 3
+rescores 10 of 10 with this rule; the recorded result stays 9 of 10), and leaves and military
+service match on their title, because the schema stores them without the institution
+(round 5 case 17 was otherwise marked as a drop although the leave was on the CV and
+flagged). `cases/case_01` was regenerated with the fixed answer key; the version rounds 1
+and 2 saw is in git history (commit c1c6d74).
+
 ### Limits
 
 In 7 runs, all on Claude Haiku (round 1 cases 1, 12, 17; round 2 case 1; round 3 cases
 101 and 115; round 4 case 115), the simulated assistant consulted a stronger reviewer model
 that real chat apps don't offer. In round 2 case 1 that reviewer caught two talks the
 assistant had dropped. Recall and "no silent drop" results for those runs may be better
-than a real user would see with a small model. No Sonnet run used it.
+than a real user would see with a small model. No Sonnet run used it. Rounds 5 and 6 were
+run with it switched off and showed the same results.
 
 Simulated assistants are not the real apps. Claude.ai, ChatGPT and Gemini may handle file
 uploads, code and downloads differently, and real CVs are messier than generated ones.

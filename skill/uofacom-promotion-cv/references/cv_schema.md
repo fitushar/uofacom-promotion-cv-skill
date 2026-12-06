@@ -13,6 +13,10 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
 
 ```jsonc
 {
+  "source_inventory": [                       // WRITE THIS FIRST, before sorting anything (see below)
+    { "heading": "Committees and Service", "entries": 9 },
+    { "heading": "Publications", "entries": 24 }
+  ],
   "dossier": {
     "format": "clinical | non_clinical",     // ask the user if unsure
     "submission_date": "2027-02",             // planned submission month; leave out if unknown
@@ -120,11 +124,32 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
   // Teaching, courses, curricula, mentoring and advising do NOT go on the dossier CV.
 
   "flags": [{ "section": "Grants", "item": "RSNA Research Scholar Grant",
-              "issue": "Direct/indirect split not in source CV" }]
+              "issue": "Direct/indirect split not in source CV" },
+            { "section": "Publications", "item": "Duplicate of item 12", "issue": "Listed twice in the CV; kept once",
+              "source_heading": "Publications", "not_placed": true }]
   // Everything you were unsure about: placement choices, ambiguous dates, items you split,
   // merged or moved, numbers you derived, conflicts between documents. One line each.
 }
 ```
+
+## Completeness check (source_inventory and source_heading)
+
+Before you sort anything, go through the main CV document from top to bottom and write
+`source_inventory`: every heading, exactly as written, with the number of entries under it
+(an entry is one degree, job, committee, paper, talk, grant, teaching line and so on, even
+if it wraps onto several lines). Count only the main CV, not a biosketch or Other Support.
+
+Then give every item you write from the main CV a `"source_heading"`: the heading it sat
+under in the original, even if you move it (a talk listed under "Committees and Service"
+keeps `"source_heading": "Committees and Service"` but goes in `presentations`). This
+applies to every list above, including `not_on_cv`. An entry you deliberately leave out (a
+duplicate, "references available on request") gets a flag with its `source_heading` and
+`"not_placed": true`.
+
+The script compares the two. If a heading has fewer placed items than entries, the
+checklist tells the person to look for the missed ones. **Write the counts once and never
+lower them to make the check pass.** If the check reports a shortfall, find the missing
+entries and add them, or flag them with `not_placed`.
 
 ## Placement guide
 

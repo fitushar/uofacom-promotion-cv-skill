@@ -1,15 +1,15 @@
 # Review report: Priya S. Natarajan, PhD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)
-- **Generated:** 2026-12-06 by build_cv.py 1.2.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.3.0 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Medical Imaging since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
-- **At a glance:** 9 must fix; 31 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV
+- **At a glance:** 10 must fix; 29 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
-## Must fix before submission (9)
+## Must fix before submission (10)
 
 - **Awarded Grants:** Category (Federal/State/Industry/Private Foundation) missing; internal UA funding has no official category, so ask Faculty Affairs: Breast MRI radiomics pilot
 - **Awarded Grants:** Co-PIs not stated (list them, or write None): U01 EB000002 Multi-site harmonization of quantitative MRI
@@ -20,6 +20,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Submitted Grants:** Missing direct amount, indirect amount: R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Co-PIs not stated (list them, or write None): Research Scholar Grant Equitable AI for dense-breast screening
 - **Submitted Grants:** Missing direct amount, indirect amount: Research Scholar Grant Equitable AI for dense-breast screening
+- **Collaborators:** 3 collaborators need a first name or an institution (3 have initials only, 3 have no institution): Feld J, Lopez C, Tanaka H
 
 ## Flagged while reading the original CV (15)
 
@@ -39,7 +40,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Service:** Before current rank (began 08/2018); likely should be removed. (Stanford Diversity Committee 2016–2018)
 - **Media:** Listed under Software in the original. The official headings have no software section; placed under Media (web-based material). Move it to Other Peer-Reviewed Publications if it was peer reviewed. (OpenDCE software)
 
-## Please check (16)
+## Please check (14)
 
 - **Education:** Month missing (Month/Year required): Bachelor of Technology (BTech), Indian Institute of Technology Madras
 - **Education:** Month missing (Month/Year required): Postdoctoral Fellowship, Radiological Sciences Laboratory, Stanford University
@@ -55,8 +56,6 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Submitted Grants:** Proposed project period not stated: R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Add if known: ua amount, department amount: Research Scholar Grant Equitable AI for dense-breast screening
 - **Submitted Grants:** Proposed project period not stated: Research Scholar Grant Equitable AI for dense-breast screening
-- **Collaborators:** 3 people have initials only; add first names: Feld, Lopez, Tanaka
-- **Collaborators:** 3 people have no institution: Feld J, Lopez C, Tanaka H
 
 ## Left off the CV: outside the time limit (1)
 

@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -179,6 +179,7 @@ class Builder:
     def __init__(self, cv, fmt):
         self.cv, self.fmt = cv, fmt
         self.rep = Report()
+        self.warnings = []  # notes for the AI only, printed to the console
         self.window_seen = {}
         self.validate()
         cand = cv.get("candidate") if isinstance(cv.get("candidate"), dict) else {}
@@ -200,8 +201,9 @@ class Builder:
         self.submission = self._date(dossier.get("submission_date"), "Dossier")
         if not self.submission:
             self.submission = self.today
-            self.rep.please_check("Dossier", f"Planned submission month not given, so {self.today.my()} was used. "
-                                  "It sets the time-in-rank window and the 60-month collaborator window.")
+            self.rep.must_fix("Dossier", f"Planned submission month not given, so {self.today.my()} was used. It sets "
+                              "which service, talks and grants count and which collaborators are listed. Give the "
+                              "month and the CV will be rebuilt.")
         elif self.submission.idx() > self.today.idx() + 24:
             self.rep.please_check("Dossier", f"Submission month {self.submission.my()} is more than two years away; check it.")
         self.rank_start = self._date(cand.get("current_rank_start"), "Candidate")
@@ -394,6 +396,43 @@ class Builder:
                                       f"Gap of about {a - reach} months before {short(label, 60)} "
                                       f"(guidelines ask for no gaps; add leave, training, etc.).")
             reach = b if reach is None else max(reach, b)
+
+    INVENTORY_KEYS = ("education", "certifications", "employment", "honors", "service", "publications",
+                      "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators", "not_on_cv")
+
+    def check_inventory(self):
+        """Compare the entry counts the AI wrote for each heading of the original (before sorting) with
+        the items that name that heading. A shortfall goes to the checklist in plain words for a person."""
+        inv = self.cv.get("source_inventory")
+        if not isinstance(inv, list) or not inv:
+            self.warnings.append("No source_inventory in cv.json, so the completeness check did not run. Count the "
+                                 "entries under each heading of the original CV and add them (see cv_schema.md).")
+            return
+        key = lambda h: re.sub(r"[^a-z0-9]", "", str(h).lower())
+        listed, label = {}, {}
+        for row in inv:
+            if isinstance(row, dict) and row.get("heading") and isinstance(row.get("entries"), int):
+                k = key(row["heading"])
+                listed[k] = listed.get(k, 0) + row["entries"]
+                label.setdefault(k, str(row["heading"]).strip())
+        items = [it for sec in self.INVENTORY_KEYS for it in (self.cv.get(sec) or []) if isinstance(it, dict)]
+        items += [f for f in self.cv.get("flags") or [] if isinstance(f, dict) and f.get("not_placed")]
+        placed = {}
+        for it in items:
+            if it.get("source_heading"):
+                k = key(it["source_heading"])
+                placed[k] = placed.get(k, 0) + 1
+        if not placed:  # headings not recorded on items: compare totals only
+            total, got = sum(listed.values()), len(items)
+            if got < total:
+                self.rep.must_fix("Completeness", f"The original CV has {total} entries, but only {got} were placed on "
+                                  f"the CV, left off, moved off the CV or flagged. Look for {total - got} missed items.")
+            return
+        for k, n in listed.items():
+            got = placed.get(k, 0)
+            if got < n:
+                self.rep.must_fix("Completeness", f"The original's {label[k]} section has {n} entries; {got} were placed. "
+                                  f"Look for {n - got} missed item{'s' if n - got > 1 else ''}.")
 
     def check_before_ua(self):
         """UA honors and UA committees dated before the first UA job are often typos."""
@@ -884,10 +923,12 @@ class Builder:
                        [1.3, 1.1, 2.2, 1.9])
         no_first = [p["last"] for p in rows if re.fullmatch(r"[A-Z.\s]{1,5}", p["first"] or "")]
         no_inst = [f"{p['last']} {p['first']}".strip() for p in rows if not p["inst"]]
-        if no_first:
-            self.rep.please_check("Collaborators", f"{len(no_first)} people have initials only; add first names: {', '.join(no_first[:25])}")
-        if no_inst:
-            self.rep.please_check("Collaborators", f"{len(no_inst)} people have no institution: {', '.join(no_inst[:25])}")
+        need = [p for p in rows if re.fullmatch(r"[A-Z.\s]{1,5}", p["first"] or "") or not p["inst"]]
+        if need:
+            names = ", ".join(f"{p['last']} {p['first']}".strip() for p in need[:30])
+            more = f" and {len(need) - 30} more" if len(need) > 30 else ""
+            self.rep.must_fix("Collaborators", f"{len(need)} collaborators need a first name or an institution "
+                              f"({len(no_first)} have initials only, {len(no_inst)} have no institution): {names}{more}")
         self.rep.info.append(f"Collaborator table: {len(rows)} people ({len(rows) - len(explicit & set(people))} derived automatically from publications/grants).")
 
     def signature(self):
@@ -923,6 +964,7 @@ class Builder:
         self.collaborators()
         self.signature()
         self.check_before_ua()
+        self.check_inventory()
         for section, n in self.window_seen.items():
             gone = sum(1 for sec, _ in self.rep.excluded if sec == section)
             if n and gone == n:
@@ -1158,6 +1200,8 @@ def main():
     write_report_docx(text, report_docx, f"Review report: {b.cand.get('full_name') or 'Candidate'}")
     print(f"CV:     {docx_path}")
     print(f"Report: {report_docx} (for people)  and  {report_path} (for you to read)")
+    for w in b.warnings:
+        print("Note for you (not for the user):", w)
     print(f"Must fix: {len(rep.must)} | To check: {len(cv.get('flags', [])) + len(rep.check)} | "
           f"Excluded by time limit: {len(rep.excluded)} | Moved off CV: {len(cv.get('not_on_cv', []))}")
 

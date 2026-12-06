@@ -1,4 +1,34 @@
 {
+  "source_inventory": [
+    {
+      "heading": "A. Positions, Scientific Appointments and Honors",
+      "entries": 8
+    },
+    {
+      "heading": "Education",
+      "entries": 2
+    },
+    {
+      "heading": "B. Contributions / Publications",
+      "entries": 9
+    },
+    {
+      "heading": "C. Research Support",
+      "entries": 5
+    },
+    {
+      "heading": "Service",
+      "entries": 8
+    },
+    {
+      "heading": "Talks",
+      "entries": 6
+    },
+    {
+      "heading": "Mentoring",
+      "entries": 2
+    }
+  ],
   "_note": "FICTIONAL EXAMPLE. Extracted from examples/input/Natarajan_CV_original.docx exactly as the skill instructs.",
   "dossier": {
     "format": "non_clinical",
@@ -26,7 +56,8 @@
       "degree": "Bachelor of Technology (BTech)",
       "field": "Electronics",
       "institution": "Indian Institute of Technology Madras",
-      "location": "Chennai, India"
+      "location": "Chennai, India",
+      "source_heading": "Education"
     },
     {
       "start": "2006-08",
@@ -37,7 +68,8 @@
       "location": "Madison, Wisconsin",
       "thesis_type": "Dissertation",
       "thesis_title": "Compressed sensing reconstruction for dynamic contrast-enhanced breast MRI",
-      "advisor": "Helen Okoro"
+      "advisor": "Helen Okoro",
+      "source_heading": "Education"
     },
     {
       "start": "2011",
@@ -46,7 +78,8 @@
       "field": "Radiological Sciences",
       "institution": "Radiological Sciences Laboratory, Stanford University",
       "location": "Stanford, California",
-      "advisor": "Alan Whitfield"
+      "advisor": "Alan Whitfield",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     }
   ],
   "certifications": [],
@@ -57,7 +90,8 @@
       "title": "Research Assistant Professor",
       "department": "Department of Radiology",
       "institution": "Stanford University",
-      "location": "Stanford, California"
+      "location": "Stanford, California",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     },
     {
       "start": "2018-08",
@@ -65,7 +99,8 @@
       "title": "Research Associate Professor",
       "department": "Department of Medical Imaging",
       "institution": "University of Arizona",
-      "location": "Tucson, Arizona"
+      "location": "Tucson, Arizona",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     },
     {
       "start": "2018",
@@ -74,29 +109,34 @@
       "department": "Department of Biomedical Engineering",
       "institution": "University of Arizona",
       "location": "Tucson, Arizona",
-      "note": "joint appointment"
+      "note": "joint appointment",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     }
   ],
   "honors": [
     {
       "date": "2007",
       "title": "Graduate Research Fellowship (2007–2010)",
-      "organization": "National Science Foundation"
+      "organization": "National Science Foundation",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     },
     {
       "date": "2013",
       "title": "Junior Fellow",
-      "organization": "International Society for Magnetic Resonance in Medicine"
+      "organization": "International Society for Magnetic Resonance in Medicine",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     },
     {
       "date": "2020",
       "title": "Early-Career Research Award",
-      "organization": "University of Arizona College of Medicine"
+      "organization": "University of Arizona College of Medicine",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     },
     {
       "date": "2024",
       "title": "Distinguished Investigator",
-      "organization": "Academy for Radiology & Biomedical Imaging Research"
+      "organization": "Academy for Radiology & Biomedical Imaging Research",
+      "source_heading": "A. Positions, Scientific Appointments and Honors"
     }
   ],
   "service": [
@@ -105,77 +145,88 @@
       "start": "2021",
       "end": "2023",
       "role": "Ad hoc reviewer (2021, 2023)",
-      "body": "Biomedical Imaging Technology A Study Section, National Institutes of Health"
+      "body": "Biomedical Imaging Technology A Study Section, National Institutes of Health",
+      "source_heading": "Service"
     },
     {
       "category": "other",
       "start": "2024",
       "end": null,
       "role": "Standing member (term 2024–2028)",
-      "body": "Biomedical Imaging Technology A Study Section, National Institutes of Health"
+      "body": "Biomedical Imaging Technology A Study Section, National Institutes of Health",
+      "source_heading": "Service"
     },
     {
       "category": "national_international",
       "start": "2022",
       "end": "2025",
       "role": "Member",
-      "body": "Annual Meeting Program Committee, International Society for Magnetic Resonance in Medicine"
+      "body": "Annual Meeting Program Committee, International Society for Magnetic Resonance in Medicine",
+      "source_heading": "Service"
     },
     {
       "category": "other",
       "start": "2019",
       "end": null,
       "role": "Associate Editor",
-      "body": "Magnetic Resonance in Medicine"
+      "body": "Magnetic Resonance in Medicine",
+      "source_heading": "Service"
     },
     {
       "category": "department",
       "start": "2019",
       "end": null,
       "role": "Member (Chair since 2022)",
-      "body": "Research Committee, Department of Medical Imaging"
+      "body": "Research Committee, Department of Medical Imaging",
+      "source_heading": "Service"
     },
     {
       "category": "college",
       "start": "2021",
       "end": "2024",
       "role": "Member",
-      "body": "Research Advisory Council, College of Medicine – Tucson"
+      "body": "Research Advisory Council, College of Medicine – Tucson",
+      "source_heading": "Service"
     },
     {
       "category": "university",
       "start": "2023",
       "end": null,
       "role": "Member",
-      "body": "Research Computing Governance Committee, University of Arizona"
+      "body": "Research Computing Governance Committee, University of Arizona",
+      "source_heading": "Service"
     },
     {
       "category": "local_state",
       "start": "2019",
       "end": "2019",
       "role": "Volunteer",
-      "body": "Tucson Girls in STEM outreach day"
+      "body": "Tucson Girls in STEM outreach day",
+      "source_heading": "Service"
     },
     {
       "category": "local_state",
       "start": "2022",
       "end": "2022",
       "role": "Volunteer",
-      "body": "Tucson Girls in STEM outreach day"
+      "body": "Tucson Girls in STEM outreach day",
+      "source_heading": "Service"
     },
     {
       "category": "local_state",
       "start": "2025",
       "end": "2025",
       "role": "Volunteer",
-      "body": "Tucson Girls in STEM outreach day"
+      "body": "Tucson Girls in STEM outreach day",
+      "source_heading": "Service"
     },
     {
       "category": "other",
       "start": "2016",
       "end": "2018",
       "role": "Member",
-      "body": "Diversity Committee, Department of Radiology, Stanford University"
+      "body": "Diversity Committee, Department of Radiology, Stanford University",
+      "source_heading": "Service"
     }
   ],
   "publications": [
@@ -193,7 +244,8 @@
       "volume": "66",
       "issue": "3",
       "pages": "700-710",
-      "pmid": "99200001"
+      "pmid": "99200001",
+      "source_heading": "B. Contributions / Publications"
     },
     {
       "category": "journal_article",
@@ -208,7 +260,8 @@
       "volume": "35",
       "issue": "8",
       "pages": "1801-1812",
-      "pmid": "99200002"
+      "pmid": "99200002",
+      "source_heading": "B. Contributions / Publications"
     },
     {
       "category": "journal_article",
@@ -225,7 +278,8 @@
       "year": 2020,
       "volume": "64",
       "pages": "101722",
-      "pmid": "99200003"
+      "pmid": "99200003",
+      "source_heading": "B. Contributions / Publications"
     },
     {
       "category": "journal_article",
@@ -245,7 +299,8 @@
       "volume": "4",
       "issue": "5",
       "pages": "e220031",
-      "pmid": "99200004"
+      "pmid": "99200004",
+      "source_heading": "B. Contributions / Publications"
     },
     {
       "category": "journal_article",
@@ -262,7 +317,8 @@
       "year": 2024,
       "volume": "8",
       "pages": "455-468",
-      "pmid": "99200005"
+      "pmid": "99200005",
+      "source_heading": "B. Contributions / Publications"
     },
     {
       "category": "journal_article",
@@ -279,7 +335,8 @@
       ],
       "title": "Prospective deployment of AI-assisted breast MRI triage",
       "journal": "Radiology",
-      "year": 2026
+      "year": 2026,
+      "source_heading": "B. Contributions / Publications"
     },
     {
       "category": "chapter",
@@ -296,19 +353,22 @@
       "publisher": "Springer",
       "publisher_location": "Cham",
       "year": 2023,
-      "pages": "210-240"
+      "pages": "210-240",
+      "source_heading": "B. Contributions / Publications"
     }
   ],
   "work_in_progress": [
     {
       "date": "2025",
-      "text": "Natarajan PS, et al. Diffusion models for k-space completion. Preprint, arXiv; under review at Medical Image Analysis."
+      "text": "Natarajan PS, et al. Diffusion models for k-space completion. Preprint, arXiv; under review at Medical Image Analysis.",
+      "source_heading": "B. Contributions / Publications"
     }
   ],
   "media": [
     {
       "date": "2019",
-      "text": "OpenDCE: open-source dynamic contrast-enhanced MRI reconstruction toolbox (software). github.com/example/opendce"
+      "text": "OpenDCE: open-source dynamic contrast-enhanced MRI reconstruction toolbox (software). github.com/example/opendce",
+      "source_heading": "B. Contributions / Publications"
     }
   ],
   "presentations": [
@@ -318,7 +378,8 @@
       "date": "2024-05",
       "title": "Foundation models for MRI",
       "meeting": "International Society for Magnetic Resonance in Medicine Annual Meeting",
-      "location": "Singapore"
+      "location": "Singapore",
+      "source_heading": "Talks"
     },
     {
       "type": "invited",
@@ -326,7 +387,8 @@
       "date": "2022-10",
       "title": "Research seminar",
       "meeting": "Radiology Research Seminar, Mayo Clinic",
-      "location": "Rochester, Minnesota"
+      "location": "Rochester, Minnesota",
+      "source_heading": "Talks"
     },
     {
       "type": "submitted",
@@ -335,7 +397,8 @@
       "title": "Federated prostate segmentation",
       "meeting": "International Conference on Medical Image Computing and Computer Assisted Intervention",
       "location": "Shenzhen, China",
-      "role": "Oral presentation"
+      "role": "Oral presentation",
+      "source_heading": "Talks"
     },
     {
       "type": "invited",
@@ -343,7 +406,8 @@
       "date": "2025-02",
       "title": "Seminar",
       "meeting": "Biomedical Engineering Seminar, University of New Mexico",
-      "location": "Albuquerque, New Mexico"
+      "location": "Albuquerque, New Mexico",
+      "source_heading": "Talks"
     },
     {
       "type": "submitted",
@@ -351,7 +415,8 @@
       "date": "2025-12",
       "title": "Prospective AI breast MRI triage",
       "meeting": "Radiological Society of North America Annual Meeting",
-      "location": "Chicago, Illinois"
+      "location": "Chicago, Illinois",
+      "source_heading": "Talks"
     },
     {
       "type": "invited",
@@ -359,7 +424,8 @@
       "date": "2017-08",
       "title": "Symposium talk",
       "meeting": "Center for Artificial Intelligence in Medicine and Imaging Symposium, Stanford University",
-      "location": "Palo Alto, California"
+      "location": "Palo Alto, California",
+      "source_heading": "Talks"
     }
   ],
   "grants": [
@@ -376,7 +442,8 @@
       "end": "2026-08",
       "total_amount": 3100000,
       "direct_amount": 2000000,
-      "indirect_amount": 1100000
+      "indirect_amount": 1100000,
+      "source_heading": "C. Research Support"
     },
     {
       "status": "awarded",
@@ -388,7 +455,8 @@
       "role": "Co-Investigator",
       "percent_effort": 10,
       "start": "2020-04",
-      "end": "2025-03"
+      "end": "2025-03",
+      "source_heading": "C. Research Support"
     },
     {
       "status": "awarded",
@@ -399,7 +467,8 @@
       "percent_effort": 5,
       "start": "2019",
       "end": "2020",
-      "direct_amount": 50000
+      "direct_amount": 50000,
+      "source_heading": "C. Research Support"
     },
     {
       "status": "pending",
@@ -410,7 +479,8 @@
       "role": "Principal Investigator",
       "percent_effort": 20,
       "submitted_date": "2026-04",
-      "total_amount": 792000
+      "total_amount": 792000,
+      "source_heading": "C. Research Support"
     },
     {
       "status": "unawarded",
@@ -421,7 +491,8 @@
       "role": "Principal Investigator",
       "percent_effort": 15,
       "submitted_date": "2025",
-      "total_amount": 410000
+      "total_amount": 410000,
+      "source_heading": "C. Research Support"
     }
   ],
   "advisors": [
@@ -466,12 +537,14 @@
     {
       "category": "Mentoring",
       "destination": "Teaching Portfolio",
-      "text": "PhD advisor: Marisol Ruiz (graduated 2022), Arjun Banerjee (2021–present)"
+      "text": "PhD advisor: Marisol Ruiz (graduated 2022), Arjun Banerjee (2021–present)",
+      "source_heading": "Mentoring"
     },
     {
       "category": "Teaching",
       "destination": "Teaching Portfolio",
-      "text": "BME 577 Medical Image Reconstruction, co-instructor, 2020–present"
+      "text": "BME 577 Medical Image Reconstruction, co-instructor, 2020–present",
+      "source_heading": "Mentoring"
     }
   ],
   "flags": [

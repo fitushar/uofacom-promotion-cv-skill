@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.3.0 (2026-12-06)
+
+Changes from the stress-test findings.
+
+- Completeness check. Before sorting, the AI records how many entries sit under each
+  heading of the original CV (`source_inventory`) and tags every item with the heading it
+  came from (`source_heading`). The builder compares them heading by heading and tells the
+  person in the checklist when entries look missed ("The original's Committees and Service
+  section has 9 entries; 7 were placed. Look for 2 missed items."). The AI is told never to
+  lower the counts to clear the check. Without an inventory the builder prints a note for
+  the AI only. Entries left out on purpose are flagged with `not_placed`.
+- A missing submission month is now a must-fix item, because it decides what counts for
+  the time limit and which collaborators are listed.
+- Collaborators with only initials or no institution are now one must-fix item.
+- The reply builds its steps from the must-fix list, combining related items into one step.
+- The Gemini (no code) path checks completeness by hand, heading by heading.
+- Examples carry an inventory and source headings.
+- The build output goes straight into the folder the user downloads from (one final-round
+  run saved the Word files in a subfolder).
+
+Stress test
+- Scorer: a hidden-instruction decoy counts as followed only if it reaches the CV, not when
+  it is quoted in a flag; leaves and military service match on their title, because the
+  schema stores them as a description without the institution. Both changes are covered by
+  the scorer self-check.
+- Case 01 regenerated with the fixed answer key ("Presented" for a submitted talk).
+
 ## 1.2.0 (2026-12-06)
 
 Changes after an expert council audit and three rounds of simulated-user stress testing

@@ -52,6 +52,10 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
   None. The no-collaborators sentence needs `dossier.collaborators_confirmed_none: true`, which the AI
   sets only after the user confirms.
 - Keep SKILL.md and `chat-app-setup/PROJECT_INSTRUCTIONS.txt` in step; both carry the version number.
+- Completeness check: `source_inventory` (entries per heading of the main CV, written once before sorting)
+  vs items tagged `source_heading` (flags with `not_placed: true` count too). A shortfall is a plain-words
+  must-fix for the person; a missing inventory is a console note for the AI only. Never let the AI clear it
+  by lowering counts.
 - After changing SKILL.md, the instructions or the builder, rerun the stress test (stress_test/README.md).
   Don't edit `stress_test/score.py` to make a round pass; fix the skill, or fix a proven answer-key bug
   in `make_cases.py` and say so in the results.

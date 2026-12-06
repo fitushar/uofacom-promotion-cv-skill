@@ -5,7 +5,7 @@ description: Reformat a faculty CV, biosketch or list of activities into the Uni
 
 # UA College of Medicine – Tucson promotion CV formatter
 
-Version 1.2.0. Turns whatever a faculty member already has (their own CV, an NIH
+Version 1.3.0. Turns whatever a faculty member already has (their own CV, an NIH
 biosketch, Other Support, a list of talks, pasted text) into the CV format required for
 the College of Medicine – Tucson promotion dossier. The output is a Word file plus a
 review report that lists everything a person must check.
@@ -85,6 +85,10 @@ them. Never ask a second round of questions before delivering a first version.
 
 Follow **`references/cv_schema.md`** exactly. Read it before you start; it has every field,
 a placement guide and examples. Key points:
+- **First, before sorting anything**, write `source_inventory`: each heading of the main CV
+  and how many entries sit under it. Then give every item a `source_heading` (the heading
+  it sat under in the original, even if you move it). The script uses these to catch
+  missed items. Write the counts once and never lower them later.
 - `candidate.name_variants` must contain the exact author strings used for the candidate
   (e.g. `"Rivera JA"`, `"Rivera J"`), including any former or maiden name, or the name
   won't be bolded.
@@ -122,7 +126,8 @@ a placement guide and examples. Key points:
 python scripts/build_cv.py cv.json --out <output folder>
 ```
 Use the path to `scripts/` inside this skill (in a flat upload folder, `build_cv.py` sits
-next to the other files). It needs Python 3 and no extra packages. Run the command exactly
+next to the other files). The output folder is the folder the user downloads from, not a
+subfolder of it. It needs Python 3 and no extra packages. Run the command exactly
 as written: no extra settings or environment variables, and don't read or edit the script.
 It writes the Word CV, the checklist as a Word file (`_review_report.docx`) and the same
 checklist as text for you (`_review_report.md`), and prints counts. If it stops with an
@@ -132,7 +137,10 @@ error message, fix `cv.json` as the message says and run it again.
 
 Open the report. Fix "Must fix" items caused by *your* reading, then rebuild. Examples:
 the candidate's name was not found because a variant is missing, a category is wrong, or
-the item counts don't match the source. Items that are genuinely missing from the source
+the item counts don't match the source. A "Completeness" item means entries from the
+original were missed: find them and add them, or flag them with `not_placed`. Never change
+`source_inventory` to make it go away. If you can't find them, leave the item for the
+person to check. Items that are genuinely missing from the source
 stay missing. Don't fill them in.
 
 ### 6. Hand over
@@ -151,9 +159,9 @@ Then write the chat message. **At most 200 words.** Use this shape and nothing m
    please confirm".
 2. **What to do now**, a numbered list of at most three steps, most important first,
    in plain words (for example "Add the co-PIs for your 3 grants, or tell me there were
-   none"). Take steps from the checklist's must-fix list first. If the checklist asks for
-   collaborators' first names, make that a step and give the number of people. The last
-   step is always: "Read the whole CV yourself (or have someone read it) before it is
+   none"). Build the steps from the checklist's must-fix list, combining related items
+   into one step (for example co-PIs, collaborators' names and the submission month can
+   be one step: "Send me ..."), with the number of items. The last step is always: "Read the whole CV yourself (or have someone read it) before it is
    submitted".
 3. One line of counts, copied from the checklist's "At a glance" line: must fix, left
    off for the time limit, moved to the Teaching Portfolio.
@@ -192,7 +200,9 @@ and `[MISSING: …]` wherever something is missing. Before the CV, tell the user
 steps: (1) download the blank Word template for their format from
 https://github.com/fitushar/uofacom-promotion-cv-skill/tree/main/templates, (2) paste the
 text into it, (3) search for "[MISSING" and fill or highlight each one. After the CV, list
-the top gaps and what was left off for the time limit.
+the top gaps and what was left off for the time limit. Without the script nothing checks completeness
+for you, so before replying go through the original heading by heading and make sure every
+entry is in the CV, the left-off list or the Teaching Portfolio list.
 
 ## Files
 

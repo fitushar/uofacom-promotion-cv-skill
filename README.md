@@ -42,6 +42,8 @@ Prefer to type it yourself? Use the blank templates:
 - Builds the collaborator table from the last 60 months of co-authors and grant
   collaborators, plus lifetime advisors.
 - Moves teaching and mentoring off the CV, because they belong in the Teaching Portfolio.
+- Counts the entries under each heading of the original CV and tells you in the checklist
+  if any look missed.
 - Uses the official signed statement word for word.
 - Never invents missing information. A gap stays highlighted until someone fills it,
   and statements of fact (such as "no co-PIs" or "no collaborators") appear only when the
@@ -54,9 +56,9 @@ validation users) who prompt it the way real people do: novices, coordinators, p
 who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
 instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
 automatically against a hidden answer key, and three independent reviewers judged the
-replies. On 10 new users it had never seen, 9 of 10 passed the automatic scoring (the tenth
-was a scoring error), and a rerun of 4 users after the last fixes passed 4 of 4. Design and
-results are in [stress_test/README.md](stress_test/README.md).
+replies. The current version (1.3.0) passed 15 of 16 simulated users, including the
+weaker Haiku model, a ChatGPT Project and a Gemini Gem; the one failure saved a correct CV in
+the wrong folder. Design and results for every round are in [stress_test/README.md](stress_test/README.md).
 
 ## See it work (fictional examples)
 

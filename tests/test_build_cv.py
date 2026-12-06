@@ -198,7 +198,7 @@ class BadInput(unittest.TestCase):
         cv = load("rivera")
         cv["dossier"].pop("submission_date")
         b, doc, rep = build(cv)
-        self.assertTrue(any("submission month not given" in m.lower() for _, m in rep.check))
+        self.assertTrue(any("submission month not given" in m.lower() for _, m in rep.must))
 
     def test_legacy_other_scholarship_not_dropped_silently(self):
         cv = load("rivera")
@@ -226,6 +226,63 @@ class BadInput(unittest.TestCase):
             b, doc, rep = build(cv)
             flagged = any("Co-PIs not stated" in m and short_title(g) in m for _, m in rep.must)
             self.assertEqual(flagged, gap, f"co_pis={value!r}")
+
+    def test_inventory_shortfall_is_reported_by_heading(self):
+        cv = load("rivera")
+        for it in cv["service"]:
+            it["source_heading"] = "ZZ Committees and Service"
+        n = len(cv["service"])
+        cv["source_inventory"] = [{"heading": "ZZ Committees and Service", "entries": n + 2}]
+        b, doc, rep = build(cv)
+        self.assertTrue(any("has %d entries; %d were placed. Look for 2 missed items" % (n + 2, n) in m
+                            for _, m in rep.must))
+        self.assertNotIn("ZZ Committees", "".join(doc.body))   # the new fields never reach the CV
+        # the two talks that sat under that heading are found and placed: the shortfall goes away
+        for p in cv["presentations"][:2]:
+            p["source_heading"] = "ZZ committees AND service"
+        b, doc, rep = build(cv)
+        self.assertFalse(any(sec == "Completeness" for sec, _ in rep.must))
+        # an entry deliberately left out counts when it is flagged as not placed
+        cv["source_inventory"][0]["entries"] = n + 3
+        cv["flags"].append({"section": "Service", "item": "duplicate", "issue": "listed twice",
+                            "source_heading": "ZZ Committees and Service", "not_placed": True})
+        b, doc, rep = build(cv)
+        self.assertFalse(any(sec == "Completeness" for sec, _ in rep.must))
+
+    def test_inventory_totals_when_items_have_no_heading(self):
+        cv = load("rivera")
+        for k in list(build_cv.Builder.INVENTORY_KEYS) + ["flags"]:
+            for it in cv.get(k) or []:
+                it.pop("source_heading", None)
+                it.pop("not_placed", None)
+        total = sum(len(cv.get(k) or []) for k in build_cv.Builder.INVENTORY_KEYS)
+        cv["source_inventory"] = [{"heading": "Everything", "entries": total + 1}]
+        b, doc, rep = build(cv)
+        self.assertTrue(any("Look for 1 missed items" in m for sec, m in rep.must if sec == "Completeness"))
+
+    def test_missing_inventory_is_a_note_for_the_ai_only(self):
+        cv = load("rivera")
+        cv.pop("source_inventory", None)
+        b, doc, rep = build(cv)
+        self.assertFalse(any(sec == "Completeness" for sec, _ in rep.must))
+        self.assertTrue(b.warnings)
+        with tempfile.TemporaryDirectory() as d:
+            r = run_build(cv, d)
+            self.assertIn("Note for you (not for the user)", r.stdout)
+            report = read(os.path.join(d, [f for f in os.listdir(d) if f.endswith(".md")][0]))
+            self.assertNotIn("source_inventory", report)
+
+    def test_collaborators_without_first_name_or_institution_are_must_fix(self):
+        cv = {"dossier": {"format": "non_clinical", "submission_date": "2027-02"},
+              "candidate": {"full_name": "A B", "current_rank_start": "2020-01", "track": "tenure"},
+              "collaborators": [{"last": "Lee", "first": "K", "institution": "University of Utah", "type": "Co-author"},
+                                {"last": "Ortiz", "first": "Maria", "type": "Co-author"},
+                                {"last": "Chen", "first": "Wei", "institution": "Duke University", "type": "Co-author"}]}
+        b, doc, rep = build(cv)
+        hits = [m for sec, m in rep.must if sec == "Collaborators"]
+        self.assertEqual(len(hits), 1)
+        self.assertIn("2 collaborators need a first name or an institution", hits[0])
+        self.assertNotIn("Chen", hits[0])
 
     def test_report_also_written_as_word(self):
         with tempfile.TemporaryDirectory() as d:

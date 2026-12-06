@@ -1,4 +1,46 @@
 {
+  "source_inventory": [
+    {
+      "heading": "Current position",
+      "entries": 1
+    },
+    {
+      "heading": "Previous positions",
+      "entries": 1
+    },
+    {
+      "heading": "Training",
+      "entries": 5
+    },
+    {
+      "heading": "Certification / Licensure",
+      "entries": 4
+    },
+    {
+      "heading": "Awards",
+      "entries": 4
+    },
+    {
+      "heading": "Committees & Service",
+      "entries": 8
+    },
+    {
+      "heading": "Teaching",
+      "entries": 2
+    },
+    {
+      "heading": "Publications (most recent first)",
+      "entries": 7
+    },
+    {
+      "heading": "Invited talks / Presentations",
+      "entries": 5
+    },
+    {
+      "heading": "Research support",
+      "entries": 4
+    }
+  ],
   "_note": "FICTIONAL EXAMPLE. Extracted from examples/input/Rivera_CV_original.docx exactly as the skill instructs.",
   "dossier": {
     "format": "clinical",
@@ -27,7 +69,8 @@
       "degree": "Bachelor of Science (BS)",
       "field": "Biochemistry",
       "institution": "University of Texas at Austin",
-      "location": "Austin, Texas"
+      "location": "Austin, Texas",
+      "source_heading": "Training"
     },
     {
       "start": null,
@@ -36,47 +79,54 @@
       "field": "Medicine",
       "institution": "Baylor College of Medicine",
       "location": "Houston, Texas",
-      "date_awarded": "2008-05"
+      "date_awarded": "2008-05",
+      "source_heading": "Training"
     },
     {
       "start": "2008",
       "end": "2009",
       "degree": "Transitional Internship",
       "institution": "St. Joseph Mercy Hospital",
-      "location": "Ann Arbor, Michigan"
+      "location": "Ann Arbor, Michigan",
+      "source_heading": "Training"
     },
     {
       "start": "2009-07",
       "end": "2013-06",
       "degree": "Residency",
       "field": "Diagnostic Radiology",
-      "institution": "University of Michigan"
+      "institution": "University of Michigan",
+      "source_heading": "Training"
     },
     {
       "start": "2013-07",
       "end": "2014-06",
       "degree": "Fellowship",
       "field": "Neuroradiology",
-      "institution": "Johns Hopkins Hospital"
+      "institution": "Johns Hopkins Hospital",
+      "source_heading": "Training"
     }
   ],
   "certifications": [
     {
       "start": "2013",
       "name": "Diagnostic Radiology",
-      "issuer": "American Board of Radiology"
+      "issuer": "American Board of Radiology",
+      "source_heading": "Certification / Licensure"
     },
     {
       "start": "2015",
       "name": "Neuroradiology Certificate of Added Qualification",
-      "issuer": "American Board of Radiology"
+      "issuer": "American Board of Radiology",
+      "source_heading": "Certification / Licensure"
     },
     {
       "start": "2014",
       "end": "2020",
       "name": "Medical License",
       "issuer": "State of New Mexico",
-      "status": "inactive"
+      "status": "inactive",
+      "source_heading": "Certification / Licensure"
     },
     {
       "start": "2020",
@@ -84,7 +134,8 @@
       "ongoing": true,
       "name": "Medical License",
       "issuer": "State of Arizona",
-      "status": "active"
+      "status": "active",
+      "source_heading": "Certification / Licensure"
     }
   ],
   "employment": [
@@ -94,7 +145,8 @@
       "title": "Assistant Professor of Radiology",
       "department": "Neuroradiology Section, Department of Radiology",
       "institution": "University of New Mexico",
-      "location": "Albuquerque, New Mexico"
+      "location": "Albuquerque, New Mexico",
+      "source_heading": "Previous positions"
     },
     {
       "start": "2020-07",
@@ -102,23 +154,27 @@
       "title": "Associate Professor, Clinical Scholar Track",
       "department": "Department of Medical Imaging",
       "institution": "University of Arizona College of Medicine – Tucson",
-      "location": "Tucson, Arizona"
+      "location": "Tucson, Arizona",
+      "source_heading": "Current position"
     }
   ],
   "honors": [
     {
       "date": "2012",
-      "title": "Roentgen Resident/Fellow Research Award"
+      "title": "Roentgen Resident/Fellow Research Award",
+      "source_heading": "Awards"
     },
     {
       "date": "2021",
       "title": "Fellow",
-      "organization": "American Society of Neuroradiology"
+      "organization": "American Society of Neuroradiology",
+      "source_heading": "Awards"
     },
     {
       "date": "2023",
       "title": "Teacher of the Year",
-      "organization": "Diagnostic Radiology Residency, University of Arizona"
+      "organization": "Diagnostic Radiology Residency, University of Arizona",
+      "source_heading": "Awards"
     }
   ],
   "service": [
@@ -127,56 +183,64 @@
       "start": "2016",
       "end": null,
       "role": "Member",
-      "body": "Quality, Safety and Value Committee, American Society of Neuroradiology"
+      "body": "Quality, Safety and Value Committee, American Society of Neuroradiology",
+      "source_heading": "Committees & Service"
     },
     {
       "category": "department",
       "start": "2021",
       "end": null,
       "role": "Vice-Chair",
-      "body": "Radiology Residency Clinical Competency Committee, Department of Medical Imaging"
+      "body": "Radiology Residency Clinical Competency Committee, Department of Medical Imaging",
+      "source_heading": "Committees & Service"
     },
     {
       "category": "college",
       "start": "2022",
       "end": "2025",
       "role": "Member",
-      "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+      "body": "Graduate Medical Education Committee, College of Medicine – Tucson",
+      "source_heading": "Committees & Service"
     },
     {
       "category": "department",
       "start": "2015",
       "end": "2019",
       "role": "Member",
-      "body": "Radiology Residency Selection Committee, University of New Mexico"
+      "body": "Radiology Residency Selection Committee, University of New Mexico",
+      "source_heading": "Committees & Service"
     },
     {
       "category": "other",
       "start": null,
       "end": null,
       "role": "Ad hoc reviewer",
-      "body": "American Journal of Neuroradiology; Radiology; Journal of the American College of Radiology"
+      "body": "American Journal of Neuroradiology; Radiology; Journal of the American College of Radiology",
+      "source_heading": "Committees & Service"
     },
     {
       "category": "other",
       "start": "2022",
       "end": null,
       "role": "Editorial Board Member",
-      "body": "American Journal of Neuroradiology"
+      "body": "American Journal of Neuroradiology",
+      "source_heading": "Committees & Service"
     },
     {
       "category": "local_state",
       "start": "2023",
       "end": "2024",
       "role": "Volunteer",
-      "body": "Community stroke screening, Arizona Brain Injury Alliance"
+      "body": "Community stroke screening, Arizona Brain Injury Alliance",
+      "source_heading": "Committees & Service"
     },
     {
       "category": "university",
       "start": "2024",
       "end": null,
       "role": "Member",
-      "body": "Faculty Senate, University of Arizona"
+      "body": "Faculty Senate, University of Arizona",
+      "source_heading": "Committees & Service"
     }
   ],
   "publications": [
@@ -194,7 +258,8 @@
       "volume": "38",
       "issue": "4",
       "pages": "1100-1117",
-      "pmid": "99100005"
+      "pmid": "99100005",
+      "source_heading": "Publications (most recent first)"
     },
     {
       "category": "chapter",
@@ -212,7 +277,8 @@
       "publisher": "Elsevier",
       "publisher_location": "Philadelphia",
       "year": 2021,
-      "pages": "45-68"
+      "pages": "45-68",
+      "source_heading": "Publications (most recent first)"
     },
     {
       "category": "journal_article",
@@ -227,7 +293,8 @@
       "year": 2022,
       "volume": "43",
       "pages": "112-118",
-      "pmid": "99100004"
+      "pmid": "99100004",
+      "source_heading": "Publications (most recent first)"
     },
     {
       "category": "journal_article",
@@ -242,7 +309,8 @@
       "year": 2023,
       "volume": "20",
       "issue": "3",
-      "pages": "301-309"
+      "pages": "301-309",
+      "source_heading": "Publications (most recent first)"
     },
     {
       "category": "journal_article",
@@ -257,7 +325,8 @@
       "volume": "45",
       "issue": "6",
       "pages": "780-787",
-      "pmid": "99100002"
+      "pmid": "99100002",
+      "source_heading": "Publications (most recent first)"
     },
     {
       "category": "journal_article",
@@ -275,7 +344,8 @@
       "issue": "2",
       "pages": "e241122",
       "doi": "10.0000/ex.radiol.2025.1",
-      "pmid": "99100001"
+      "pmid": "99100001",
+      "source_heading": "Publications (most recent first)"
     },
     {
       "category": "journal_article",
@@ -286,7 +356,8 @@
       ],
       "title": "Deep learning detection of large vessel occlusion on CTA",
       "journal": "American Journal of Neuroradiology",
-      "year": 2026
+      "year": 2026,
+      "source_heading": "Publications (most recent first)"
     }
   ],
   "work_in_progress": [],
@@ -299,7 +370,8 @@
       "title": "AI triage for head CT: what we learned",
       "meeting": "Radiological Society of North America Annual Meeting",
       "location": "Chicago, Illinois",
-      "role": "Invited refresher course"
+      "role": "Invited refresher course",
+      "source_heading": "Invited talks / Presentations"
     },
     {
       "type": "submitted",
@@ -308,7 +380,8 @@
       "title": "Gadolinium-sparing meningioma protocol",
       "meeting": "American Society of Neuroradiology Annual Meeting",
       "location": "Las Vegas, Nevada",
-      "role": "Oral presentation"
+      "role": "Oral presentation",
+      "source_heading": "Invited talks / Presentations"
     },
     {
       "type": "invited",
@@ -316,7 +389,8 @@
       "date": "2023-03",
       "title": "Imaging of headache",
       "meeting": "Grand Rounds, Department of Radiology, Mayo Clinic Arizona",
-      "location": "Phoenix, Arizona"
+      "location": "Phoenix, Arizona",
+      "source_heading": "Invited talks / Presentations"
     },
     {
       "type": "invited",
@@ -324,14 +398,16 @@
       "date": "2021-10",
       "title": "Stroke imaging update",
       "meeting": "Arizona Radiological Society Fall Meeting",
-      "location": "Scottsdale, Arizona"
+      "location": "Scottsdale, Arizona",
+      "source_heading": "Invited talks / Presentations"
     },
     {
       "type": "invited",
       "scope": "regional",
       "date": "2019-02",
       "meeting": "Grand Rounds, Department of Neurology, University of New Mexico",
-      "location": "Albuquerque, New Mexico"
+      "location": "Albuquerque, New Mexico",
+      "source_heading": "Invited talks / Presentations"
     }
   ],
   "grants": [
@@ -343,7 +419,8 @@
       "role": "Principal Investigator",
       "start": "2019",
       "end": "2021",
-      "total_amount": 75000
+      "total_amount": 75000,
+      "source_heading": "Research support"
     },
     {
       "status": "awarded",
@@ -356,7 +433,8 @@
       "end": "2026-06",
       "total_amount": 450000,
       "direct_amount": 360000,
-      "indirect_amount": 90000
+      "indirect_amount": 90000,
+      "source_heading": "Research support"
     },
     {
       "status": "awarded",
@@ -367,7 +445,8 @@
       "percent_effort": 5,
       "start": "2024-01",
       "end": "2025-12",
-      "total_amount": 120000
+      "total_amount": 120000,
+      "source_heading": "Research support"
     },
     {
       "status": "pending",
@@ -379,7 +458,8 @@
       "percent_effort": 15,
       "co_pis": "none",
       "submitted_date": "2026-10",
-      "direct_amount": 275000
+      "direct_amount": 275000,
+      "source_heading": "Research support"
     }
   ],
   "collaborators": [
@@ -398,19 +478,23 @@
     {
       "category": "Teaching",
       "destination": "Teaching Portfolio",
-      "text": "Weekly neuroradiology case conference for residents (2020–present), about 40 hours per year"
+      "text": "Weekly neuroradiology case conference for residents (2020–present), about 40 hours per year",
+      "source_heading": "Teaching"
     },
     {
       "category": "Mentoring",
       "destination": "Teaching Portfolio",
-      "text": "Mentor, 3 medical students (summer research), 2022–2024"
+      "text": "Mentor, 3 medical students (summer research), 2022–2024",
+      "source_heading": "Teaching"
     }
   ],
   "flags": [
     {
       "section": "Honors",
       "item": "2019 RSNA Research Scholar Grant ($75000)",
-      "issue": "Listed under Awards in the original; moved to Grants because grants may not appear under Honors."
+      "issue": "Listed under Awards in the original; moved to Grants because grants may not appear under Honors.",
+      "source_heading": "Awards",
+      "not_placed": true
     },
     {
       "section": "Grants",

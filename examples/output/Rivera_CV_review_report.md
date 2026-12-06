@@ -1,15 +1,15 @@
 # Review report: Jordan A. Rivera, MD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Clinical faculty: Clinical Scholar and Clinician Educator series)
-- **Generated:** 2026-12-06 by build_cv.py 1.2.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.3.0 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Associate Professor, Clinical Scholar Track, Department of Medical Imaging since 07/2020
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations include items from 07/2020 onward. Limited to time in current rank (Clinical Dossier Appendix B, for Service/Outreach and Presentations). No fixed number of years.
-- **At a glance:** 6 must fix; 25 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV
+- **At a glance:** 7 must fix; 23 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
-## Must fix before submission (6)
+## Must fix before submission (7)
 
 - **Education:** Start date missing: Doctor of Medicine (MD)
 - **Awarded Grants:** Co-PIs not stated (list them, or write None): Prospective validation of AI hemorrhage triage
@@ -17,6 +17,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Awarded Grants:** Co-PIs not stated (list them, or write None): Gadolinium dose reduction
 - **Awarded Grants:** Missing effort: Gadolinium dose reduction
 - **Submitted Grants:** Missing total amount: R21 (submitted) Low-field portable MRI for stroke triage in rural Arizona
+- **Collaborators:** 7 collaborators need a first name or an institution (7 have initials only, 7 have no institution): Brooks M, Chen L, Gomez T, Lindqvist E, Okafor N, Patel R, Shah K
 
 ## Flagged while reading the original CV (10)
 
@@ -31,7 +32,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Presentations:** No talk title in source (excluded anyway: before the time window). (Feb 2019 UNM Grand Rounds)
 - **Certifications:** Expanded 'CAQ' to Certificate of Added Qualification; ABR now calls this subspecialty certification, so confirm the preferred wording. (Neuroradiology CAQ 2015)
 
-## Please check (15)
+## Please check (13)
 
 - **Education:** Month missing (Month/Year required): Bachelor of Science (BS), University of Texas at Austin
 - **Education:** Month missing (Month/Year required): Transitional Internship, St. Joseph Mercy Hospital
@@ -46,8 +47,6 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Awarded Grants:** Add if known: direct amount, indirect amount: Gadolinium dose reduction
 - **Submitted Grants:** Add if known: indirect amount: R21 (submitted) Low-field portable MRI for stroke triage in rural Arizona
 - **Submitted Grants:** Proposed project period not stated: R21 (submitted) Low-field portable MRI for stroke triage in rural Arizona
-- **Collaborators:** 7 people have initials only; add first names: Brooks, Chen, Gomez, Lindqvist, Okafor, Patel, Shah
-- **Collaborators:** 7 people have no institution: Brooks M, Chen L, Gomez T, Lindqvist E, Okafor N, Patel R, Shah K
 
 ## Left off the CV: outside the time limit (2)
 
