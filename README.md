@@ -16,7 +16,7 @@ is nothing to install and no server to host.
 ## For faculty and staff: three steps
 
 1. **Set it up once** in your chat app: see [`chat-app-setup/`](chat-app-setup/README.md).
-   For Claude, upload [`dist/uacom-promotion-cv.zip`](dist/uacom-promotion-cv.zip) under *Customize → Skills*.
+   For Claude, upload [`dist/uofacom-promotion-cv.zip`](dist/uofacom-promotion-cv.zip) under *Customize → Skills*.
 2. **Upload your current CV** (Word, PDF or pasted text; a biosketch or Other Support helps too)
    and ask: *"Format my CV for the COM–Tucson promotion dossier."*
 3. **Review** the Word file (yellow = something to fill in) and the report. Reply with any
@@ -65,8 +65,8 @@ does every formatting rule, so the result is the same in every chat app.
 ## Keeping the rules current (for Faculty Affairs / admins)
 
 The rules live in two editable files, not in the code:
-[`formats/non_clinical.json`](skill/uacom-promotion-cv/formats/non_clinical.json) and
-[`formats/clinical.json`](skill/uacom-promotion-cv/formats/clinical.json). They hold the
+[`formats/non_clinical.json`](skill/uofacom-promotion-cv/formats/non_clinical.json) and
+[`formats/clinical.json`](skill/uofacom-promotion-cv/formats/clinical.json). They hold the
 section titles and order, time limits (`max_years`), required grant fields and
 signed-statement text. After editing, run `python tools/package_skill.py` to rebuild
 the ZIPs, templates and examples.
@@ -80,7 +80,7 @@ the ZIPs, templates and examples.
 ## Repository layout
 
 ```
-skill/uacom-promotion-cv/     the skill (what gets zipped and uploaded)
+skill/uofacom-promotion-cv/     the skill (what gets zipped and uploaded)
   SKILL.md                    instructions the AI follows
   references/                 extraction schema + rules summary
   formats/                    clinical.json, non_clinical.json (editable rules)
@@ -95,8 +95,8 @@ tools/                        packaging and example generators
 ## Run it locally (optional)
 
 ```bash
-python skill/uacom-promotion-cv/scripts/build_cv.py examples/extracted/rivera.json --out out/
-python skill/uacom-promotion-cv/scripts/build_cv.py --template clinical --out out/
+python skill/uofacom-promotion-cv/scripts/build_cv.py examples/extracted/rivera.json --out out/
+python skill/uofacom-promotion-cv/scripts/build_cv.py --template clinical --out out/
 ```
 
 ## Privacy

@@ -4,7 +4,7 @@ Pick the app you already use. Each setup is done once. After that, you upload yo
 and type something like *"Format my CV for my promotion dossier."*
 
 Download the two ready-made ZIP files from the [`dist/`](../dist) folder:
-- `uacom-promotion-cv.zip`: the skill (Claude, ChatGPT Business/Enterprise/Edu)
+- `uofacom-promotion-cv.zip`: the skill (Claude, ChatGPT Business/Enterprise/Edu)
 - `chat-app-files.zip`: the same files unzipped flat, for ChatGPT Projects and Gemini Gems
 
 > **Privacy:** CVs contain personal information. Use an AI account the university
@@ -17,7 +17,7 @@ Download the two ready-made ZIP files from the [`dist/`](../dist) folder:
 
 1. Turn on **Settings → Capabilities → Code execution and file creation**.
    (Team and Enterprise: your organization owner enables Skills first.)
-2. Go to **Customize → Skills**, click **Upload skill** and choose `uacom-promotion-cv.zip`.
+2. Go to **Customize → Skills**, click **Upload skill** and choose `uofacom-promotion-cv.zip`.
 3. Start a new chat, attach your CV and write: *Format my CV for the COM–Tucson promotion dossier.*
 
 Team and Enterprise owners can provision the skill for the whole organization, so
@@ -28,7 +28,7 @@ every faculty member gets it without uploading anything.
 ## ChatGPT
 
 **Business, Enterprise, Healthcare or Edu plans (skills available):**
-1. In the sidebar, open **Plugins → Skills → Add → Upload from your computer**, and choose `uacom-promotion-cv.zip`.
+1. In the sidebar, open **Plugins → Skills → Add → Upload from your computer**, and choose `uofacom-promotion-cv.zip`.
 2. Start a chat, attach your CV and ask for the promotion-dossier CV.
 
 **Free or Plus plans (no skill upload), using a Project:**

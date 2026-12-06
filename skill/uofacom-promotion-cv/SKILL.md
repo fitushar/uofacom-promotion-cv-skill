@@ -1,5 +1,5 @@
 ---
-name: uacom-promotion-cv
+name: uofacom-promotion-cv
 description: Reformat a faculty CV, biosketch or list of activities into the University of Arizona College of Medicine–Tucson promotion dossier CV (clinical or non-clinical) as a Word file.
 ---
 

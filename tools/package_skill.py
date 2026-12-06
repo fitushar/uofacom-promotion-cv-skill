@@ -2,7 +2,7 @@
 
     python tools/package_skill.py
 
-- dist/uacom-promotion-cv.zip : skill folder (upload to Claude / ChatGPT skills)
+- dist/uofacom-promotion-cv.zip : skill folder (upload to Claude / ChatGPT skills)
 - dist/chat-app-files.zip     : the same files flat, for ChatGPT Projects / Gemini Gems
 """
 import os
@@ -12,7 +12,7 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, "skill", "uacom-promotion-cv")
+SKILL = os.path.join(ROOT, "skill", "uofacom-promotion-cv")
 DIST = os.path.join(ROOT, "dist")
 BUILD = os.path.join(SKILL, "scripts", "build_cv.py")
 
@@ -37,14 +37,14 @@ def main():
         subprocess.run([sys.executable, BUILD, os.path.join(ROOT, "examples", "extracted", f"{name}.json"),
                         "--out", os.path.join(ROOT, "examples", "output")], check=True)
 
-    skill_zip = os.path.join(DIST, "uacom-promotion-cv.zip")
+    skill_zip = os.path.join(DIST, "uofacom-promotion-cv.zip")
     with zipfile.ZipFile(skill_zip, "w", zipfile.ZIP_DEFLATED) as z:
         for folder, _, files in os.walk(SKILL):
             if "__pycache__" in folder:
                 continue
             for f in sorted(files):
                 full = os.path.join(folder, f)
-                z.write(full, os.path.join("uacom-promotion-cv", os.path.relpath(full, SKILL)))
+                z.write(full, os.path.join("uofacom-promotion-cv", os.path.relpath(full, SKILL)))
     flat = ["scripts/build_cv.py", "scripts/docx_writer.py", "formats/clinical.json",
             "formats/non_clinical.json", "references/cv_schema.md", "references/guidelines_summary.md"]
     flat_zip = os.path.join(DIST, "chat-app-files.zip")
