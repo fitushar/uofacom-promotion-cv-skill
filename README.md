@@ -51,7 +51,7 @@ Prefer to type it yourself? Use the blank templates:
 
 ## How it was tested
 
-Beyond 23 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
+Beyond 27 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
 validation users) who prompt it the way real people do: novices, coordinators, power users
 who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
 instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
