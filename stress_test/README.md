@@ -77,6 +77,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 4 | 1.2.0 final, 4 fresh users rerun | 4 of 4 | none; checks the reply fixes from the round 3 review |
 | 5 | 1.2.0, 9 Haiku users, no reviewer help | 8 of 9 raw, 9 of 9 after a scorer fix | the one failure was a scorer mistake on a leave (see below) |
 | 6 | 1.3.0, 9 Haiku + 7 fresh Sonnet users, no reviewer help | 15 of 16 | one run saved the Word files in a subfolder of the download area |
+| 7 | 1.3.0 with the output-folder line, case 1 three times on Haiku | 3 of 3 | none; all files saved straight into the download area |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted. See
@@ -159,7 +160,8 @@ collaborator names must-fix items, and let the reply combine must-fix items into
 Round 6 ran the same nine Haiku users plus the seven fresh Sonnet users (including the
 ChatGPT Project and the Gemini Gem), again without reviewer help: 15 of 16 passed. The one
 failure built a correct CV but saved it in a subfolder of the download area; the skill now
-says to save straight into it (not retested). In the runs where the assistant wrote a helper
+says to save straight into it. Round 7 reran case 1 three times on Haiku with that line:
+all three saved the files in the right place and passed. In the runs where the assistant wrote a helper
 script, the counts were typed in as numbers, not computed from its own item list.
 
 Every round 6 run wrote the entry counts, and they matched the answer key: exact in 12

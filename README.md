@@ -56,9 +56,10 @@ validation users) who prompt it the way real people do: novices, coordinators, p
 who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
 instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
 automatically against a hidden answer key, and three independent reviewers judged the
-replies. Version 1.3.0 (before a one-line output-folder fix) passed 15 of 16 simulated users, including the
+replies. Version 1.3.0 passed 15 of 16 simulated users, including the
 weaker Haiku model, a ChatGPT Project and a Gemini Gem; the one failure saved a correct CV in
-the wrong folder. Design and results for every round are in [stress_test/README.md](stress_test/README.md).
+the wrong folder, and three reruns of that case after a one-line fix all passed. Design and
+results for every round are in [stress_test/README.md](stress_test/README.md).
 
 ## See it work (fictional examples)
 
