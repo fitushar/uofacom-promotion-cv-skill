@@ -15,6 +15,9 @@ documents, checked on 2026-12-06. A person must review every CV before submissio
 ([source](docs/user-guide.html)). It walks through setup in each app, writes your first
 message for you, and shows what comes back.
 
+Short overview for a meeting: [six slides (PDF)](https://fitushar.github.io/uofacom-promotion-cv-skill/promotion-cv-skill-slides.pdf)
+on what the skill does, how to use it and how it was tested.
+
 ## Three steps
 
 1. Set it up once in your chat app. For Claude, download
