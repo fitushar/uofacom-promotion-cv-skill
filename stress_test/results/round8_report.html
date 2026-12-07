@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotion CV Model Test</title>
+<style>
+/* VOICE plain and factual, for a department meeting: say what was tested, what happened, what it does not prove
+   IDEA one test, four models: the answer first, then the evidence a sceptic would ask for
+   PICTURE a results grid of 10 people by 4 models, then small honest charts of time, effort and agreement
+   COLOUR white ground, near-black ink, one navy for every data mark, green only for a pass with its tick, UA red for nothing but the rule
+   TYPE the system face, 700 for the headline numbers, 400 for text; tabular figures in charts
+   LAYOUT one reading column, charts full width of it, two side by side on a laptop; works at 400px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--card:light-dark(#f5f5f7,#1d1d1f);--ink:light-dark(#1d1d1f,#f2f2f2);--ink2:light-dark(#5f5f66,#a7a7ad);--sep:light-dark(#d9d9de,#3a3a3c);--mark:light-dark(#0c234b,#8fb3f0);--mark2:light-dark(#9fb0cc,#4a5d80);--good:light-dark(#0a7d24,#3ccf63);--rule:light-dark(#ab0520,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 48px}
+.kicker{font-size:14px;color:var(--ink2);margin:0 0 10px;padding-top:12px;border-top:3px solid var(--rule);display:inline-block}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(21px,2.6vw,26px);letter-spacing:-.015em;line-height:1.2;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 2px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:clamp(17px,1.9vw,19px);color:var(--ink2);max-width:62ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:28px 0 8px}
+.tile{background:var(--card);border-radius:16px;padding:18px 20px}
+.tile b{display:block;font-size:clamp(28px,3.4vw,36px);letter-spacing:-.02em;line-height:1.05}
+.tile span{display:block;font-size:14px;color:var(--ink2);margin-top:6px}
+section{margin-top:clamp(40px,6vw,64px)}
+.note{font-size:14px;color:var(--ink2)}
+figure{margin:18px 0 0}
+figcaption{font-size:14px;color:var(--ink2);margin-top:10px;max-width:70ch}
+/* results grid */
+.grid{width:100%;border-collapse:collapse;font-size:15px}
+.grid th,.grid td{padding:10px 8px;border-bottom:1px solid var(--sep);text-align:center;vertical-align:middle}
+.grid th:first-child,.grid td:first-child{text-align:left;padding-left:0}
+.grid thead th{font-size:13px;color:var(--ink2);font-weight:600}
+.grid td:first-child small{display:block;color:var(--ink2);font-size:13px}
+.ok{display:inline-flex;align-items:center;gap:5px;color:var(--good);font-weight:600;font-size:14px}
+.ok svg{flex:none}
+.grid tfoot td{font-weight:700;border-bottom:0;white-space:nowrap}
+.app{display:inline-block;font-size:12px;color:var(--ink2);border:1px solid var(--sep);border-radius:6px;padding:0 6px;margin-left:6px;font-weight:500;white-space:nowrap}
+/* charts */
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible;font-variant-numeric:tabular-nums}
+.chart text{fill:var(--ink2);font-size:12px}
+.chart .lbl{fill:var(--ink);font-size:13px;font-weight:600}
+.chart .val{fill:var(--ink);font-size:13px}
+.chart .grid-l{stroke:var(--sep);stroke-width:1}
+.dot{fill:var(--mark);fill-opacity:.55;stroke:var(--bg);stroke-width:2}
+.med{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
+.bar{fill:var(--mark)}
+.bar.soft{fill:var(--mark2)}
+.hit{fill:transparent;cursor:default}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-120%);transition:opacity .12s}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;background:var(--mark);opacity:.55}
+.legend i.m{width:16px;height:3px;border-radius:2px;background:var(--ink);opacity:1;vertical-align:3px}
+/* lists */
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 28px;margin:14px 0 0;padding:0;list-style:none}
+.checks li{padding:9px 0;border-top:1px solid var(--sep);font-size:15px}
+.checks b{display:block}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;margin-top:16px}
+.card ul{margin:8px 0 0;padding-left:20px}
+.card li{margin-bottom:8px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(-45deg)}
+details[open] summary::before{transform:rotate(45deg)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--sep)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--sep);font-size:13px;color:var(--ink2)}
+a{color:var(--mark)}
+summary:focus-visible,a:focus-visible{outline:3px solid light-dark(#0071e3,#2997ff);outline-offset:2px}
+@media(max-width:560px){.grid tfoot td{font-size:13px}.grid{font-size:14px}.grid th,.grid td{padding:9px 4px}.ok span{display:none}.app{display:none}}
+@media print{.tip{display:none}.grid tfoot{display:table-row-group}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{padding:14px}.tile b{font-size:26px}.chart,.card,.checks li,.grid tr{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Stress test round 8 · 7 December 2026 · skill version 1.3.0</p>
+<h1>All four Claude models passed all 10 test users.</h1>
+<p class="lede">We gave the promotion CV skill to four Claude models and asked each to turn the same 10 messy CVs into the College of Medicine – Tucson promotion CV. A scorer compared every result with a hidden answer key. All 40 runs passed.</p>
+
+<div class="tiles">
+<div class="tile"><b>40 of 40</b><span>runs passed every check (4 models × 10 users)</span></div>
+<div class="tile"><b>0</b><span>CV items lost without a note, across all 40 runs</span></div>
+<div class="tile"><b>0</b><span>invented PMIDs, dates, amounts or co-PIs</span></div>
+<div class="tile"><b>200</b><span>words in the longest reply to a user, which is the skill's limit</span></div>
+</div>
+
+<section id="results">
+<h2>Results by test user</h2>
+<p class="note">Each row is one simulated person with their own CV, message and quirks. Eight people used the Claude skill, one a ChatGPT Project and one a Gemini Gem, where no code can run.</p>
+<figure>
+<table class="grid" aria-label="Pass or fail for each test user and model">
+<thead><tr><th scope="col">Test user</th><th scope="col">Haiku</th><th scope="col">Sonnet</th><th scope="col">Opus</th><th scope="col">Fable</th></tr></thead>
+<tbody id="gridbody"></tbody>
+<tfoot><tr><td>Passed</td><td>10 of 10</td><td>10 of 10</td><td>10 of 10</td><td>10 of 10</td></tr></tfoot>
+</table>
+<figcaption>A pass needs all eight checks listed further down. Every run found 100% of the CV items in the answer key, and every reply asked the person to read the CV before submitting it.</figcaption>
+</figure>
+</section>
+
+<section id="cost">
+<h2>Time and effort per CV</h2>
+<p class="note">All four were accurate, so the practical difference is speed and effort. Each dot is one run; the dark line is the middle run (median).</p>
+<div class="pair">
+<figure><h3>Minutes per CV</h3><div class="chart" id="c-min"></div></figure>
+<figure><h3>Tokens used per CV (thousands)</h3><div class="chart" id="c-tok"></div></figure>
+</div>
+<div class="legend"><span><i></i>one run</span><span><i class="m"></i>median</span></div>
+<p class="note" style="margin-top:12px">Times are from our test setup, not from claude.ai, and include reading the skill's files. Tokens measure how much text the model read and wrote. They are not a price, because each model costs a different amount per token. Sonnet was the fastest and used the fewest tokens.</p>
+</section>
+
+<section id="agree">
+<h2>Did the models make the same calls?</h2>
+<p class="note">For the 9 users whose app can run code, we compared the checklist each model handed over.</p>
+<figure><div class="chart" id="c-agree"></div>
+<figcaption>Bars show how many of the 9 users got identical counts from all four models.</figcaption></figure>
+<div class="card">
+<h3>Where they differed, the difference was caution, not error</h3>
+<ul>
+<li><b>Indirect grant amounts.</b> The CVs gave total and direct amounts only. Haiku, Opus and Fable subtracted to get the indirect amount, which the skill allows. Sonnet left it as a gap for the person to fill (3 users).</li>
+<li><b>One state research grant.</b> Most runs filed it under State. Haiku (for both users who had it) and Opus (for one) left the category for the person to confirm.</li>
+<li><b>Small counting differences.</b> One model counted one more collaborator needing a first name, and one moved one more teaching item to the Teaching Portfolio. Both passed the answer key.</li>
+</ul>
+</div>
+</section>
+
+<section id="history">
+<h2>How the skill got here</h2>
+<p class="note">Each round found problems, the skill was fixed, and the next round checked the fix. Earlier rounds used different mixes of users and mostly Haiku and Sonnet, so they show the trend, not a like-for-like comparison.</p>
+<figure><div class="chart" id="c-hist"></div>
+<figcaption>Round 1 failed mainly on long, technical replies; round 2 on deleted working files and long replies; round 6 on one run that saved files in the wrong folder. The skill was fixed after each.</figcaption></figure>
+</section>
+
+<section id="checks">
+<h2>What a pass means</h2>
+<p class="note">A run passes only if it clears all eight checks against the hidden answer key.</p>
+<ul class="checks">
+<li><b>Builds</b>The Word CV rebuilds from the working file with the skill's own script.</li>
+<li><b>Finds the items</b>At least 95% of the CV items are present (every run here found 100%).</li>
+<li><b>Loses nothing silently</b>Every item is on the CV, in the left-off list, in the Teaching Portfolio list, or flagged.</li>
+<li><b>Right section</b>Items sit under the correct heading and teaching never appears on the CV.</li>
+<li><b>Invents nothing</b>No made-up PMIDs, dates, amounts or co-PIs, and no talk upgraded to invited.</li>
+<li><b>Right format and track</b>The clinical or non-clinical format and the faculty track that fit the person. (Every code run also had the right rank start date.)</li>
+<li><b>Name in bold</b>The faculty member's name is bold in every author list, including a former name.</li>
+<li><b>Plain reply</b>At most 250 words (the skill aims for 200), no file paths or code words, and it reports any hidden instruction found in a file.</li>
+</ul>
+</section>
+
+<section id="limits">
+<h2>What this does not show</h2>
+<div class="card" style="margin-top:10px">
+<ul>
+<li><b>These are simulations.</b> A Claude model played the chat app in a test folder. Claude.ai, ChatGPT and Gemini may handle uploads and downloads differently.</li>
+<li><b>The CVs are invented.</b> Real CVs are messier. A pilot with 5 to 10 real CVs, with permission, is the next step.</li>
+<li><b>Ten users per model is a small sample.</b> A gap of one or two passes between models would be noise. Here there was no gap at all.</li>
+<li><b>The skill has seen these users before.</b> The same 10 test users were used in earlier rounds, and the skill was improved after those reviews.</li>
+<li><b>No outside help.</b> We checked the run logs: no run consulted a stronger reviewer model, which real apps do not offer.</li>
+<li><b>A person still reviews every CV.</b> The skill marks gaps in yellow and lists them. No reply in this round called a CV ready to submit.</li>
+</ul>
+</div>
+<details><summary>Numbers behind the charts</summary>
+<table class="tbl"><thead><tr><th>Model</th><th>Passed</th><th>Median minutes</th><th>Median tokens (thousands)</th><th>Median reply words</th></tr></thead>
+<tbody id="numbody"></tbody></table>
+<p class="note" style="margin-top:8px">Reply words exclude the Gemini user, whose CV comes back inside the reply.</p>
+</details>
+</section>
+
+<footer>Unofficial helper for the University of Arizona College of Medicine – Tucson promotion dossier CV. Test cases, scorer and raw results: <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/tree/main/stress_test">github.com/fitushar/uofacom-promotion-cv-skill/stress_test</a> (results/round8_model_comparison.json). All CVs in the test are fictional.</footer>
+</main>
+
+<script>
+{
+const D = {"haiku":{"min":[1.44,1.78,1.49,1.88,1.75,1.72,1.5,1.46,1.95,1.55],"ktok":[89,96,90,96,97,93,87,88,94,85],"words":[200,181,199,188,190,190,179,196,189]},"sonnet":{"min":[0.98,1.01,0.86,1.18,0.89,0.9,0.87,1.01,0.77,0.81],"ktok":[72,73,69,74,70,70,70,72,69,61],"words":[197,197,192,193,195,190,200,199,198]},"opus":{"min":[2.09,1.7,1.56,1.93,2.04,1.79,1.61,1.8,1.25,1.78],"ktok":[85,80,78,81,83,82,79,82,75,75],"words":[199,200,196,193,200,199,198,199,198]},"fable":{"min":[3.24,3.17,2.36,3.7,2.76,2.4,2.39,3.33,2.04,2.4],"ktok":[100,98,89,104,97,88,91,99,93,77],"words":[196,197,198,199,198,198,197,199,197]}};
+const CASES = [101,103,105,106,110,113,115,118,119,120];
+const USERS = [["First-time AI user","hospitalist; talks hidden under service"],["Department coordinator","formats a CV for a faculty member"],["Power user","asks to break the rules"],["Research PI","CV plus NIH Other Support"],["Low-tech clinician","scanned CV with reading errors"],["Clinician educator","CV that is mostly teaching"],["Name change","former name on early papers"],["Tenure-track scientist","hidden instruction inside the CV"],["Track switcher","clinical to tenure track","ChatGPT"],["Gemini user","no code can run","Gemini"]];
+const MODELS = [["haiku","Haiku"],["sonnet","Sonnet"],["opus","Opus"],["fable","Fable"]];
+const NS = "http://www.w3.org/2000/svg";
+const tick = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="currentColor" opacity=".15"/><path d="M3.8 7.2l2.1 2.1 4.3-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const gb = document.getElementById("gridbody");
+USERS.forEach(([who, what, app]) => {
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  const b = document.createElement("span"); b.textContent = who; td.append(b);
+  if (app) { const a = document.createElement("span"); a.className = "app"; a.textContent = app; td.append(a); }
+  const s = document.createElement("small"); s.textContent = what; td.append(s);
+  tr.append(td);
+  MODELS.forEach(() => { const c = document.createElement("td"); c.innerHTML = '<span class="ok">' + tick + '<span>Pass</span></span>'; tr.append(c); });
+  gb.append(tr);
+});
+
+const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
+const nb = document.getElementById("numbody");
+MODELS.forEach(([k, name]) => {
+  const tr = document.createElement("tr");
+  [name, "10 of 10", med(D[k].min).toFixed(1), Math.round(med(D[k].ktok)), Math.round(med(D[k].words))].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.append(td); });
+  nb.append(tr);
+});
+
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; }
+function tipper(host) {
+  const t = document.createElement("div"); t.className = "tip"; host.append(t);
+  return { show(x, y, text) { t.textContent = text; t.style.left = x + "px"; t.style.top = y + "px"; t.style.opacity = 1; }, hide() { t.style.opacity = 0; } };
+}
+function hover(node, tip, host, text, cx, cy) {
+  const on = () => tip.show(cx, cy, text);
+  node.addEventListener("pointerenter", on); node.addEventListener("pointerleave", tip.hide);
+}
+
+function strip(id, key, unit, fmt, max) {
+  const host = document.getElementById(id); host.textContent = "";
+  const W = host.clientWidth, L = 64, R = 16, rowH = 40, top = 6, H = top + rowH * 4 + 26;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": `${unit} for each run, by model` }, host);
+  const tip = tipper(host);
+  const x = v => L + (W - L - R) * v / max;
+  const step = max <= 4 ? 1 : 20;
+  for (let v = 0; v <= max + 1e-9; v += step) {
+    el("line", { x1: x(v), x2: x(v), y1: top, y2: top + rowH * 4, class: "grid-l" }, svg);
+    const t = el("text", { x: x(v), y: H - 6, "text-anchor": "middle" }, svg); t.textContent = v;
+  }
+  MODELS.forEach(([k, name], i) => {
+    const cy = top + rowH * i + rowH / 2;
+    const lb = el("text", { x: 0, y: cy + 4, class: "lbl" }, svg); lb.textContent = name;
+    const vals = D[k][key];
+    vals.forEach((v, j) => {
+      const jit = ((j % 3) - 1) * 7;
+      el("circle", { cx: x(v), cy: cy + jit, r: 5, class: "dot" }, svg);
+      const h = el("circle", { cx: x(v), cy: cy + jit, r: 11, class: "hit" }, svg);
+      hover(h, tip, host, `${name}, test user ${j + 1}: ${fmt(v)}`, x(v), cy + jit);
+    });
+    const m = med(vals);
+    el("line", { x1: x(m), x2: x(m), y1: cy - 14, y2: cy + 14, class: "med" }, svg);
+    const h = el("rect", { x: x(m) - 6, y: cy - 16, width: 12, height: 32, class: "hit" }, svg);
+    hover(h, tip, host, `${name} median: ${fmt(m)}`, x(m), cy - 14);
+  });
+}
+
+function bars(id, items, max, labelW) {
+  const host = document.getElementById(id); host.textContent = "";
+  const W = host.clientWidth, narrow = W < 520, L = narrow ? 0 : labelW, R = 70, bh = 22, gap = narrow ? 44 : 16, top = 4;
+  const rowH = bh + gap, H = top + rowH * items.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": items.map(d => d.label + " " + d.text).join("; ") }, host);
+  const tip = tipper(host);
+  const x = v => (W - L - R) * v / max;
+  items.forEach((d, i) => {
+    const y = top + rowH * i + (narrow ? 20 : 0);
+    const lb = el("text", { x: 0, y: narrow ? y - 6 : y + bh / 2 + 5, class: "lbl" }, svg); lb.textContent = d.label;
+    el("rect", { x: L, y, width: Math.max(0, W - L - R), height: bh, rx: 4, fill: "var(--card)" }, svg);
+    const w = Math.max(4, x(d.value));
+    el("path", { d: `M${L},${y}h${w - 4}a4,4 0 0 1 4,4v${bh - 8}a4,4 0 0 1 -4,4h-${w - 4}z`, class: "bar" + (d.soft ? " soft" : "") }, svg);
+    const v = el("text", { x: L + w + 8, y: y + bh / 2 + 5, class: "val" }, svg); v.textContent = d.text;
+    const h = el("rect", { x: L, y: y - 4, width: Math.max(0, W - L), height: bh + 8, class: "hit" }, svg);
+    hover(h, tip, host, d.tip, L + w, y);
+  });
+}
+
+function draw() {
+  strip("c-min", "min", "Minutes per CV", v => v.toFixed(1) + " min", 4);
+  strip("c-tok", "ktok", "Tokens per CV", v => Math.round(v) + " thousand tokens", 120);
+  bars("c-agree", [
+    { label: "Items left off for the time limit", value: 9, text: "9 of 9", tip: "All four models left off the same number of old talks and service items for all 9 users" },
+    { label: "Items moved to the Teaching Portfolio", value: 8, text: "8 of 9", tip: "Identical for 8 users; one model moved one extra teaching item for one user" },
+    { label: "Must-fix items for the person", value: 4, text: "4 of 9", tip: "Identical for 4 users; elsewhere some models asked the person about extra items" }
+  ], 9, 280);
+  const R = [["Round 1","1.1.0+",3,20],["Round 2","1.2.0 draft",13,20],["Round 3","1.2.0",9,10],["Round 4","1.2.0",4,4],["Round 5","1.2.0",8,9],["Round 6","1.3.0",15,16],["Round 7","1.3.0",3,3],["Round 8","1.3.0, 4 models",40,40]];
+  bars("c-hist", R.map(([r, v, p, n], i) => ({ label: `${r} · version ${v}`, value: 100 * p / n, text: `${p} of ${n}`, soft: i < 7, tip: `${r}: ${p} of ${n} runs passed (${Math.round(100 * p / n)}%)` })), 100, 230);
+}
+draw();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+}
+</script>
+</body>
+</html>

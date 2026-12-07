@@ -78,6 +78,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 5 | 1.2.0, 9 Haiku users, no reviewer help | 8 of 9 raw, 9 of 9 after a scorer fix | the one failure was a scorer mistake on a leave (see below) |
 | 6 | 1.3.0, 9 Haiku + 7 fresh Sonnet users, no reviewer help | 15 of 16 | one run saved the Word files in a subfolder of the download area |
 | 7 | 1.3.0 with the output-folder line, case 1 three times on Haiku | 3 of 3 | none; all files saved straight into the download area |
+| 8 | 1.3.0, the 10 fresh users on each of Haiku, Sonnet, Opus and Fable, no reviewer help | 40 of 40 | none; see Round 8 below |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted. See
@@ -180,6 +181,24 @@ flag hide a real drop. The scorer self-check covers both changes (a dropped leav
 a leave moved to education must pass). Rounds 5 and 6 were rescored with the final scorer;
 round 6 was 15 of 16 under both versions. `cases/case_01` was regenerated with the fixed answer key; the version rounds 1
 and 2 saw is in git history (commit c1c6d74).
+
+### Round 8: four models
+
+The same 10 fresh users (cases_fresh, including the ChatGPT Project and the Gemini Gem) were run
+on each of the four Claude models available on 7 December 2026: Haiku, Sonnet, Opus and Fable.
+All 40 runs passed, with full recall and no silent drops, invented details or wrong placements.
+The run logs show no reviewer-model calls, and in the Gemini case no model ran a script (the
+shell was used only to list and read files and, once, to write the reply). Every reply was at
+most 200 words and asked the person to read the CV before submitting it.
+
+Medians per run in this test setup: Sonnet 0.9 minutes and 70 thousand tokens, Haiku 1.6 and
+92, Opus 1.8 and 80, Fable 2.6 and 95. Across the 9 code-running users, all four models left off
+the same items for the time limit (9 of 9 users) and moved the same teaching items (8 of 9).
+Must-fix counts matched for 4 of 9: Sonnet left indirect amounts as gaps where the source gave
+total and direct (3 users), and Haiku (2 users) and Opus (1) left a state grant's category for
+the person. Results: `results/round8_model_comparison.json`; team report:
+`results/round8_report.html` and `.pdf`. Ten users per model is a small sample, and these users
+were seen in rounds 3, 4 and 6.
 
 ### Limits
 
