@@ -195,10 +195,10 @@ Medians per run in this test setup: Sonnet 0.9 minutes and 70 thousand tokens, H
 92, Opus 1.8 and 80, Fable 2.6 and 95. Across the 9 code-running users, all four models left off
 the same items for the time limit (9 of 9 users) and moved the same teaching items (8 of 9).
 Must-fix counts matched for 4 of 9: Sonnet left indirect amounts as gaps where the source gave
-total and direct (3 users), and Haiku (2 users) and Opus (1) left a state grant's category for
+total and direct (3 users; the other three models subtracted and flagged it in all 9 runs), and Haiku (2 users) and Opus (1) left a state grant's category for
 the person. Results: `results/round8_model_comparison.json`; team report:
 `results/round8_report.html` and `.pdf`. Ten users per model is a small sample, and these users
-were seen in rounds 3, 4 and 6.
+were seen in rounds 3, 4 and 6; the batches overlapped in time, so minutes are rough.
 
 ### Limits
 
