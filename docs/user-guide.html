@@ -316,7 +316,7 @@ footer p{max-width:none;margin:0}
 </div>
 </div>
 <div class="two tips">
-<div class="card" style="background:var(--group)"><h3>Good to know</h3><ul><li>Attach everything you have: CV, biosketch, Other Support, lists of talks. Scans and PDFs are fine.</li><li>It won't guess missing details, even if you ask. It leaves a yellow highlight so you can add the true ones.</li><li>It follows the official rules even if you ask otherwise, and tells you when it did.</li></ul></div>
+<div class="card" style="background:var(--group)"><h3>Good to know</h3><ul><li>Attach everything you have: CV, biosketch, Other Support, lists of talks. Scans and PDFs are fine.</li><li>It won't guess missing details, even if you ask. It leaves a yellow highlight so you can add the true ones.</li><li>It follows the official rules even if you ask otherwise, and tells you when it did.</li><li>Date of birth, citizenship and similar personal details are left off, because the dossier CV does not ask for them. The checklist lists what was left off.</li><li>If your CV still says Department of Medical Imaging, it uses the current name, Radiology and Imaging Sciences, and notes this in the checklist.</li></ul></div>
 <div class="card" style="background:var(--group)"><h3>Later messages that work well</h3><ul><li>"Here are the missing PMIDs: …" then a list.</li><li>"The co-PI on the R01 is Dr. Lee. The other grants had none."</li><li>"Please switch to the non-clinical format."</li><li>"Show me what you left off and why."</li></ul></div>
 </div>
 </div>
@@ -338,10 +338,11 @@ footer p{max-width:none;margin:0}
 </div></div>
 <div><h3>The checklist</h3><p class="hint" style="margin:0">Named like <span class="k">Rivera_CV_review_report.docx</span></p>
 <div class="page rep" aria-label="Example of the checklist">
-<div class="glance"><b>At a glance:</b> 7 must fix; 23 to check; 2 left off for the time limit; 2 moved off the CV</div>
+<div class="glance"><b>At a glance:</b> 7 must fix; 23 to check; 2 left off for the time limit; 2 moved off the CV; citations: 3 of 7 checked online (1 corrected, 0 to confirm, 1 not found)</div>
 <h4>Must fix before submission</h4><div>Gaps the committee will notice, such as missing dates, co-PIs or entries that look missed.</div>
 <h4>Flagged while reading the original CV</h4><div>Choices the AI made, such as where it placed an item.</div>
 <h4>Please check</h4><div>Things it was unsure about, like a guessed category.</div>
+<h4>Citation check</h4><div>Each correction, old value then new. Likely matches to confirm, with a link. Papers it could not find.</div>
 <h4>Left off the CV: outside the time limit</h4><div>Older service and talks, each listed so you can check.</div>
 <h4>Not CV content</h4><div>Teaching and mentoring, which go in your Teaching Portfolio instead.</div>
 </div></div>
@@ -372,7 +373,9 @@ footer p{max-width:none;margin:0}
 <details><summary>It asked me a question. What do I do?</summary><p>Answer it in your own words. It asks at most one message of questions, usually about the format, your rank and when it started, your track or your submission month. If you don't know, say so and it will carry on and mark the gap.</p></details>
 <details><summary>It said it cannot make a Word file</summary><p>Code execution is probably off. In Claude, switch on Code execution and file creation in Settings. In ChatGPT, use a Project or a plan with skills. In Gemini this is normal: copy the text into the blank template.</p></details>
 <details><summary>My CV is a scanned PDF or a photo</summary><p>Attach it anyway. The app reads scans, but check names, dates and numbers closely, because scanning can blur them.</p></details>
-<details><summary>Does it fix my citations?</summary><p>Yes, if your chat app can search the web (turn web search on). It looks each paper up in <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, Europe PMC, Crossref or the journal's own page, and abstracts in the meeting program. It corrects a citation, and adds missing PMIDs and DOIs, only when the title, first author, year and your name all match the official record. Every change is listed in the checklist, old value then new, so you can undo it. Google Scholar is used only to find the official page. Talks and posters are often not indexed anywhere, so they stay as you wrote them unless an official page is found. It never fills in identifiers from memory.</p></details>
+<details><summary>Does it fix my citations?</summary><p>Yes, if your chat app can search the web (turn web search on). It looks each paper up in <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, Europe PMC, Crossref or the journal's own page, and abstracts in the meeting program. It corrects a citation, and adds missing PMIDs and DOIs, only when the title, first author, year and your name all match the official record. Every change is listed in the checklist, old value then new, so you can undo it. Google Scholar is used only to find the official page. Talks and posters are often not indexed anywhere, so they stay as you wrote them unless an official page is found. It never fills in identifiers from memory. A paper that came out online first is cited with the year of its print issue once it has one.</p></details>
+<details><summary>What does "to confirm" mean in the checklist?</summary><p>It found a paper that is probably yours but does not match on everything, for example a different title or year. This happens when a title changed before publication. Nothing in the CV is changed. The checklist gives the link and what differs, so you can open it and decide. If it is your paper, correct the citation in the Word file, or send the right details in the chat and ask it to rebuild.</p></details>
+<details><summary>The citation check is taking a long time</summary><p>In Claude, and in ChatGPT with the skill, a small program looks each paper up one at a time, so a long list with many abstracts can take 20 minutes or more. Its progress is saved after every paper. If it stops part way, type "Please continue the citation check" and it carries on where it stopped.</p></details>
 <details><summary>It refused something I asked for</summary><p>It keeps to the official university rules, for example oldest to newest order, teaching in the Teaching Portfolio and the exact signed statement. It tells you when it did this. You can still change the Word file yourself if your office agrees.</p></details>
 <details><summary>Is this an official university tool?</summary><p>No. It is a helper built from the official College of Medicine and Faculty Affairs documents, which are linked in the skill. Your promotions office has the final word.</p></details>
 </div>
@@ -389,6 +392,7 @@ footer p{max-width:none;margin:0}
 <div class="term"><dt>Checklist</dt><dd>The review report that comes with your CV. It lists every gap and every item left off, with the reason.</dd></div>
 <div class="term"><dt>Time limit</dt><dd>The date range some CV sections cover, set by the university rules.</dd></div>
 <div class="term"><dt>PMID</dt><dd>The PubMed number of a paper, used to find it quickly.</dd></div>
+<div class="term"><dt>To confirm</dt><dd>A likely match for one of your citations that the app found but did not apply. You decide.</dd></div>
 <div class="term"><dt>PI and co-PI</dt><dd>The lead investigator on a grant, and the other lead investigators.</dd></div>
 <div class="term"><dt>Rank and track</dt><dd>Your title (for example Associate Professor) and your faculty series (for example clinical scholar, tenure or career track).</dd></div>
 <div class="term"><dt>.docx</dt><dd>A Word file. It opens in Microsoft Word, Google Docs or Pages.</dd></div>

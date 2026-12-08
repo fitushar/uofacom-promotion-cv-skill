@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.3"
+__version__ = "1.4.4"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -105,6 +105,8 @@ def today():
 
 def month_range(start, end, ongoing_label="present"):
     """Date-column runs; a missing start date is shown as a yellow [?]."""
+    if start and end and start.my() == end.my():
+        return [start.my()]
     tail = f" – {end.my() if end else ongoing_label}"
     if start:
         return [start.my() + tail]

@@ -259,6 +259,16 @@ class BadInput(unittest.TestCase):
             text, _ = docx_text(next(os.path.join(d, f) for f in os.listdir(d) if f.endswith("_Clinical.docx")))
         self.assertIn(", #75571", text)
 
+    def test_same_start_and_end_shown_once(self):
+        cv = load("rivera")
+        cv["employment"].append({"title": "Laboratory Assistant", "institution": "Example Institute",
+                                 "start": "2009", "end": "2009"})
+        with tempfile.TemporaryDirectory() as d:
+            run_build(cv, d)
+            text, _ = docx_text(next(os.path.join(d, f) for f in os.listdir(d) if f.endswith("_Clinical.docx")))
+        self.assertNotIn("2009 – 2009", text)
+        self.assertIn("2009", text)
+
     def test_missing_dates_are_highlighted(self):
         b, doc, rep = build(load("rivera"))
         body = "".join(doc.body)

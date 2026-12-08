@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.4.4 (2026-12-08)
+
+- A citation check that was stopped and started again no longer repeats papers it already looked
+  up and could not find; it goes on from the next one (`--redo` still looks everything up again).
+- User guide: what "to confirm" means, why the citation check can take several minutes and how
+  to continue it, the print issue year, personal details and the department name.
+- Overview slides: version and example pictures brought up to date.
+- A second citation lookup on the same cv.json refuses to start while the first is still running,
+  and cv.json is saved through a temporary file, so two runs or a stopped run cannot lose results.
+- A record with a different title that does not name the candidate and differs in year or first
+  author is "not found", not "to confirm" (in one test run this removed 2 of 3 unrelated matches).
+- Meeting abstracts printed in a journal with a label such as "Abstract No. 124" now match their
+  CV title (in one test run, 16 of 18 abstracts went from "to confirm" to confirmed, with the DOI and the published author
+  list added; each change is listed in the checklist).
+- A date with the same start and end prints once ("2009", not "2009 – 2009").
+- Five new tests (71 in all).
+
 ## 1.4.3 (2026-12-08)
 
 Rough edges found in the same blind runs.

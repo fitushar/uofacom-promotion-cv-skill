@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -90,6 +91,21 @@ class Matching(unittest.TestCase):
         self.assertTrue(any("earlier title" in n for n in r["notes"]))
         r2 = decide(item(), rec(title=other, matched_by="first author, journal, year", year=2019))
         self.assertEqual(r2["status"], "not_found", "any problem besides the title keeps it out")
+
+    def test_similar_title_by_other_authors_in_another_year_is_not_offered(self):
+        near = TITLE.replace("a", "e", 1)
+        r = decide(item(), rec(title=near, authors=["Smith AB", "Jones C"], year=1980))
+        self.assertEqual(r["status"], "not_found")
+        r2 = decide(item(), rec(title=near, authors=["Smith AB", "Jones C"]))
+        self.assertEqual(r2["status"], "not_found", "first author differs and candidate missing")
+        r3 = decide(item(), rec(title=near, authors=["Rivera JA", "Okafor N"], year=1980))
+        self.assertEqual(r3["status"], "possible", "candidate named: a person decides")
+
+    def test_journal_abstract_number_is_not_part_of_the_title(self):
+        self.assertTrue(cc.same_title("Sequelae of Splenic Embolization by Age",
+                                      "Abstract No. 124 Sequelae of Splenic Embolization by Age"))
+        self.assertTrue(cc.same_title("Thermal ablation", "Poster No. 12 Thermal ablation"))
+        self.assertFalse(cc.same_title("Abstract reasoning in radiology", "Reasoning in radiology"))
 
     def test_two_years(self):
         self.assertEqual(cc.two_years("2023 Dec", "2024 Jan 24"), (2024, 2023))
@@ -254,6 +270,50 @@ class Build(unittest.TestCase):
             res = run_build(cv, d)
             self.assertEqual(res.returncode, 0, res.stderr)
             self.assertIn("must be an object", res.stdout)
+
+
+class Resume(unittest.TestCase):
+    def test_rerun_skips_what_the_script_already_looked_up(self):
+        cv = {"candidate": {"full_name": "Jordan A. Rivera"}, "publications": [item(), item(title="Another paper")]}
+        calls = []
+        orig = cc.online, cc.look_up
+        cc.online = lambda: True
+        cc.look_up = lambda it, kind, v: (calls.append(it["title"]) or (["PubMed"], None))
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                path = os.path.join(d, "cv.json")
+                with open(path, "w") as f:
+                    json.dump(cv, f)
+                cc.main([path])
+                self.assertEqual(len(calls), 2)
+                cc.main([path])
+                self.assertEqual(len(calls), 2, "not-found items are not searched again")
+                cc.main([path, "--redo"])
+                self.assertEqual(len(calls), 4)
+        finally:
+            cc.online, cc.look_up = orig
+
+
+    def test_second_run_waits_while_first_is_running(self):
+        cv = {"candidate": {"full_name": "Jordan A. Rivera"}, "publications": [item()]}
+        orig = cc.online, cc.look_up
+        cc.online = lambda: True
+        cc.look_up = lambda it, kind, v: (["PubMed"], None)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                path = os.path.join(d, "cv.json")
+                with open(path, "w") as f:
+                    json.dump(cv, f)
+                with open(path + ".lock", "w") as f:
+                    f.write(str(os.getppid()))  # a live process
+                self.assertEqual(cc.main([path]), 4)
+                old = time.time() - 3600
+                os.utime(path + ".lock", (old, old))  # stale lock: run goes ahead
+                self.assertEqual(cc.main([path]), 0)
+                self.assertFalse(os.path.exists(path + ".lock"))
+                self.assertEqual(json.loads(read(path))["publications"][0]["check"]["by"], "check_citations")
+        finally:
+            cc.online, cc.look_up = orig
 
 
 class Cli(unittest.TestCase):

@@ -5,7 +5,7 @@ description: Reformat a faculty CV, biosketch or list of activities into the Uni
 
 # UA College of Medicine – Tucson promotion CV formatter
 
-Version 1.4.3. Turns whatever a faculty member already has (their own CV, an NIH
+Version 1.4.4. Turns whatever a faculty member already has (their own CV, an NIH
 biosketch, Other Support, a list of talks, pasted text) into the CV format required for
 the College of Medicine – Tucson promotion dossier. The output is a Word file plus a
 review report that lists everything a person must check. Where the app can search the
@@ -138,7 +138,9 @@ the corrections**, and lists every change in the checklist.
 1. If you can run code, first run `python scripts/check_citations.py cv.json` (same folder
    rules as step 5). It searches PubMed, Europe PMC, Crossref and OpenAlex and writes what it
    finds into cv.json. A long CV can take several minutes; it saves after each citation, so if
-   your tool stops it, run the same command again to continue. If it says there is no
+   your tool stops it, run the same command again to continue. If your tool moved it to the
+   background, wait for "Citation lookup done" instead of starting a second copy (a second
+   copy refuses to start while the first is running). If it says there is no
    internet, use your web search tool instead.
 2. Otherwise, if you have a web search or browsing tool, look up each item yourself:
    (a) PubMed (pubmed.ncbi.nlm.nih.gov) by DOI, PMID or exact title; (b) for work not in

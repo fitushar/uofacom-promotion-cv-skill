@@ -24,13 +24,14 @@ import difflib
 import json
 import os
 import re
+import signal
 import sys
 import time
 import unicodedata
 import urllib.parse
 import urllib.request
 
-__version__ = "1.4.3"
+__version__ = "1.4.4"
 
 # Records from these may correct a citation. Finders only help locate the work.
 AUTHORITATIVE = {"pubmed", "europe pmc", "europepmc", "crossref", "doi", "publisher", "journal website",
@@ -52,12 +53,20 @@ def norm_text(s):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 
 
+ABSTRACT_NO = re.compile(r"^(?:abstract|poster|e?poster|oral)\s*(?:no|number)?\s*[a-z]?\d+[a-z]?\s+")
+
+
+def title_text(s):
+    """norm_text without a journal's abstract label, e.g. 'Abstract No. 124 Title' (JVIR meeting abstracts)."""
+    return ABSTRACT_NO.sub("", norm_text(s))
+
+
 def same_title(a, b):
-    return bool(norm_text(a)) and norm_text(a) == norm_text(b)
+    return bool(title_text(a)) and title_text(a) == title_text(b)
 
 
 def title_similarity(a, b):
-    a, b = norm_text(a), norm_text(b)
+    a, b = title_text(a), title_text(b)
     return difflib.SequenceMatcher(None, a, b).ratio() if a and b else 0.0
 
 
@@ -280,7 +289,9 @@ def decide(item, kind, variants=()):
             rkind, f"the record is a {rkind}, but the CV lists a {kind.replace('_', ' ')}"))
     if problems:
         by_ajy = rec.get("matched_by") == "first author, journal, year" and problems == ["title differs"]
-        out["status"] = "possible" if (sim >= 0.8 or t_same or by_ajy) else "not_found"
+        # A different title without the candidate's name, plus another year or first author: another work.
+        other_work = bool(rec_authors) and not cand_ok and not t_same and (not y_ok or not fa_ok)
+        out["status"] = "possible" if (sim >= 0.8 or t_same or by_ajy) and not other_work else "not_found"
         out["notes"] += problems
         if by_ajy:
             out["notes"].append("found by first author, journal and year; the CV title may be an earlier title")
@@ -567,12 +578,63 @@ def by_author_journal_year(item, kind, variants, searched):
     return keep[0] if len(keep) == 1 else None
 
 
+def lock_held(path, max_age=600):
+    """True if another lookup on the same cv.json is running (its lock is recent and its process is alive)."""
+    try:
+        age = time.time() - os.path.getmtime(path)
+        with open(path, encoding="utf-8") as f:
+            pid = int(f.read().strip() or 0)
+    except (OSError, ValueError):
+        return False
+    if age > max_age or pid <= 0 or pid == os.getpid():
+        return False
+    if os.name == "nt":  # os.kill(pid, 0) would stop the process on Windows; the age check is enough
+        return True
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:
+        pass
+    return True
+
+
+def save(cv, path):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cv, f, indent=1, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Look up citations in cv.json (PubMed, Europe PMC, Crossref, OpenAlex).")
     ap.add_argument("cv_json")
     ap.add_argument("--redo", action="store_true", help="look up items that already have a check block too")
     a = ap.parse_args(argv)
+    lock = a.cv_json + ".lock"
+    if lock_held(lock):
+        print("Another citation lookup is already working on this cv.json. Wait for it to finish "
+              "(it prints \"Citation lookup done\"), then run this again if needed.")
+        return 4
+    with open(lock, "w", encoding="utf-8") as f:
+        f.write(str(os.getpid()))
+    try:
+        prev = signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # so a timeout still removes the lock
+    except ValueError:  # not the main thread
+        prev = None
+    try:
+        return _run(a, lock)
+    finally:
+        if prev is not None:
+            signal.signal(signal.SIGTERM, prev)
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
+
+
+def _run(a, lock):
     with open(a.cv_json, encoding="utf-8") as f:
         cv = json.load(f)
     if not online():
@@ -586,20 +648,22 @@ def main(argv=None):
     todo += [(p, "presentation") for p in cv.get("presentations", [])
              if p.get("type") == "abstract" and p.get("title")]
     counts = {}
-    todo = [(item, kind) for item, kind in todo
-            if a.redo or not (isinstance(item.get("check"), dict) and item["check"].get("record"))]
+    def done(item):
+        ch = item.get("check") if isinstance(item.get("check"), dict) else {}
+        return bool(ch.get("record")) or ch.get("by") == "check_citations"
+    todo = [(item, kind) for item, kind in todo if a.redo or not done(item)]
     if todo:
         print(f"Looking up {len(todo)} citations; this can take several minutes. cv.json is saved after each one, "
               "so if this stops, run the same command again to continue.", flush=True)
     for n, (item, kind) in enumerate(todo, 1):
         searched, rec = look_up(item, kind, variants)
-        item["check"] = {"searched": searched}
+        item["check"] = {"searched": searched, "by": "check_citations"}
         if rec:
             item["check"]["record"] = rec
         st = decide(item, kind, variants)["status"]
         counts[st] = counts.get(st, 0) + 1
-        with open(a.cv_json, "w", encoding="utf-8") as f:
-            json.dump(cv, f, indent=1, ensure_ascii=False)
+        save(cv, a.cv_json)
+        os.utime(lock)
         if n % 5 == 0 or n == len(todo):
             print(f"  {n} of {len(todo)} done", flush=True)
     print("Citation lookup done: " + ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in sorted(counts.items()))
