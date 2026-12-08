@@ -1,0 +1,35 @@
+{
+ "id": 215,
+ "model": "haiku",
+ "mode": "skill",
+ "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+ "format": "non_clinical",
+ "track": "career",
+ "traps": [
+  "duplicate_pub",
+  "in_press"
+ ],
+ "files": [
+  [
+   "Ferraro_CV.docx",
+   "docx"
+  ]
+ ],
+ "ask_allowed": false,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 6,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 3,
+ "web": true
+}

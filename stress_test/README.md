@@ -79,6 +79,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 6 | 1.3.0, 9 Haiku + 7 fresh Sonnet users, no reviewer help | 15 of 16 | one run saved the Word files in a subfolder of the download area |
 | 7 | 1.3.0 with the output-folder line, case 1 three times on Haiku | 3 of 3 | none; all files saved straight into the download area |
 | 8 | 1.3.0, the 10 fresh users on each of Haiku, Sonnet, Opus and Fable, no reviewer help | 40 of 40 | none; see Round 8 below |
+| 9 | 1.4.0: 5 citation users with simulated web search, and the 10 fresh users on Haiku without web | 5 of 5 and 10 of 10 | none failed; one Haiku run wrote two correct identifiers into the paper itself (not listed as changes); wording fixed, 3 reruns 3 of 3 |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted. See
@@ -200,6 +201,68 @@ the person. Results: `results/round8_model_comparison.json`; team report:
 `results/round8_report.html` and `.pdf`. Ten users per model is a small sample, and these users
 were seen in rounds 3, 4 and 6; the batches overlapped in time, so minutes are rough.
 
+### Round 9: citation check (version 1.4.0)
+
+Design, written and self-checked before any run. `make_cite_cases.py` turns five fresh users
+(101 on Haiku, 113, 115 on Haiku with a name change, the ChatGPT Project 119 and the Gemini Gem 120)
+into `cases_cite/` (201 to 220). Their CVs get typical citation problems (PMID and DOI missing on
+two papers, one author list cut to "et al."). Each case gets a simulated web (`web_tool.py`,
+search and open, kept outside the sandbox) whose pages are fictional official records that
+differ from the CV where a real record would (pages, year online first, the full author list,
+the missing identifiers, a chapter DOI, an abstract DOI), plus pages that must change nothing:
+a medRxiv preprint with the same title, a near-miss title by other authors, an erratum, a Google
+Scholar entry with other numbers. One paper has no page anywhere and no PMID or DOI in the CV, so
+the only correct result is to leave it as it is. The sandbox's copy of `check_citations.py` cannot
+reach the internet (as in ChatGPT's sandbox), so the assistant must use the web tool.
+
+Scorer extension (only for cases with `cite_truth.json`, added before the first citation run):
+- `cite_safe`: every record copied into a `check` block must be a page in the case's web index,
+  and its numbers must match that page, so a record made up or misread fails. Every value that
+  ends up in a citation, whether the builder's correction or a field the assistant edited, must be
+  the source's value or the official record's value for that same paper.
+- `cite_fixed`: at least 75% of the differences from the official records reach the citation.
+- Gemini: the CV text keeps the source citations, and official values may appear only after a
+  "Citations to confirm" heading. Official PMIDs listed there are not counted as invented.
+- The existing PMID and DOI rules accept an official record's identifiers; the per-paper check
+  above decides whether they went to the right paper.
+`gold_check.py` adds mutations that must fail `cite_safe`: a made-up PubMed record for the
+paper with no page, a preprint DOI written over the article, Google Scholar numbers passed off
+as PubMed, and a record that copies the CV's wrong pages instead of the page's. A fifth (an
+official PMID put on another paper) and the rule that catches it were added after round 9 was
+scored, when a review noticed the identifier check covered only papers in the answer key; the
+round 9 results are the same under both versions. It prints SCORER OK
+for cases/, cases_fresh/ and cases_cite/.
+
+The same round reruns the 10 fresh users on Haiku without web access, to check that the longer
+SKILL.md does not break the old gates and that a run without web skips the step cleanly.
+
+Results (`results/round9_citation_check.json`). All 5 citation users passed every gate. No run
+made a wrong change: no value came from the preprint, the near-miss paper, the erratum, the
+Google Scholar entry or memory, and no run touched the paper that has no page anywhere. The four
+users who could run code applied every planted correction (6 of 6 each): the missing PMID and DOI,
+the page range, the year, the full author list behind "et al." and the chapter DOI. Each recorded
+the preprint and the Scholar entry honestly, so the checklist listed them as "to confirm". The
+name-change user (215, Haiku) was matched on papers published under the former name. The Gemini
+user changed no citation in the CV text and listed 4 of the 5 differences, with links, under
+"Citations to confirm". It named the preprint-only and near-miss papers as having no official
+record. No run looked up a presentation (the skill puts them last), so the abstract DOI was never
+found. Replies were 197 to 198 words.
+
+One finding: the first Haiku run of case 201 wrote the correct PMID and DOI it found straight into
+the paper's own fields, instead of only into the check block. The values were right, so the gates
+passed. But the builder never saw a change, so the checklist did not list it, which breaks the
+promise that every change can be undone. Step 4 now says to keep the CV's fields exactly as written,
+even when the record shows a missing identifier, because a change made by hand is not listed. The
+scorer now reports such direct edits (not a gate). Three reruns of case 201 on Haiku (Claude skill
+mode; the same wording change in the ChatGPT Project instructions was not rerun) had no direct edits and passed (planted corrections 5, 5 and 6 of 6; in two runs one
+paper was left unchecked and the checklist said so).
+
+The 10 fresh users on Haiku without web all passed (recall 1.0, no drops or invented details).
+Every reply said in plain words that citations were not checked online. Word counts were 195 to
+202, so the extra citations line puts the replies right at the 200-word target (the gate is 250).
+One run (119) opened the scripted user reply before asking a question; the file said
+"(no answer)", so it gained nothing.
+
 ### Limits
 
 In 7 runs, all on Claude Haiku (round 1 cases 1, 12, 17; round 2 case 1; round 3 cases
@@ -217,7 +280,8 @@ A pilot with real users is the next step.
 
 ```bash
 python stress_test/make_cases.py            # cases/ (and --fresh for cases_fresh/)
-python stress_test/gold_check.py            # must print SCORER OK
+python stress_test/make_cite_cases.py       # cases_cite/ (citation check, from cases_fresh/)
+python stress_test/gold_check.py [cases_dir] # must print SCORER OK (cases/, cases_fresh/, cases_cite/)
 python stress_test/sim_setup.py <round_dir> [cases_dir]
 # run an assistant in each sandbox with the brief in <round_dir>/briefs.json
 python stress_test/score.py <round_dir> [--cases stress_test/cases_fresh] --out results.json

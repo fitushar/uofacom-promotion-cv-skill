@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.4.0 (2026-12-08)
+
+Citation check, from the promotions office's main concern: citations in faculty CVs are often
+wrong or badly structured.
+
+- New step 4 in SKILL.md and the project instructions: before building, the AI looks each
+  publication up and copies what it finds into the item's `check` block (sources searched, and
+  the record with its link). It never edits the item's own fields.
+- New `scripts/check_citations.py`. `decide()` compares the CV entry with the record and alone
+  decides what changes. A correction needs an authoritative source (PubMed, Europe PMC,
+  Crossref, DOI, publisher, journal or meeting page, abstract archive) and a certain match:
+  same title, year within one, same first author, the candidate in the record, a record type
+  that fits, and a link. Google Scholar, Semantic Scholar, OpenAlex, ResearchGate and general
+  web search only help find the official page; on their own they give "unconfirmed".
+  Preprints, meeting abstracts and errata never replace the published paper.
+- Fields it can correct: authors (NLM style, only when the record does not list fewer),
+  journal (full readable name, never an abbreviation), year, volume, issue, pages (PubMed's
+  short ranges expanded), DOI, PMID, PMCID. Presentations with an official abstract page can
+  gain the full meeting name, location, date, DOI and the supplement they appear in.
+- Where code can reach the internet (Claude with network egress, Claude Code, a coordinator's
+  own computer) the script looks citations up itself in PubMed, Europe PMC and Crossref, sending
+  only titles, DOIs, PMIDs and surnames. Without internet it changes nothing and says to use
+  the app's web search.
+- The checklist has a Citation check section listing every change (old value, then new), the
+  likely matches that were not applied, the citations not found, and those not checked. "At a
+  glance" carries the counts. Presentations not found online are expected and called normal.
+- Without code (Gemini Gem) nothing decides a match safely, so the Gem changes no citation in
+  the CV text and lists the differences under "Citations to confirm" with links.
+- Privacy wording in the README, setup guide and user guide now says what leaves for the check:
+  publication titles, DOIs, PMIDs and author surnames, nothing else from the CV.
+- Setup steps tell users to turn on web search (and, in Claude, network egress if offered).
+- Presentations render authors, the published-in supplement and DOI when given.
+- The Rivera example shows a correction, a match and a citation not found (fictional records).
+- 27 new unit tests (54 in all).
+
+Stress test
+- Round 9: `make_cite_cases.py` builds five citation users (`cases_cite/`) with planted citation
+  errors and a simulated web (`web_tool.py`) of official records and look-alike pages. Scorer
+  extension (`cite_safe`, `cite_fixed`, Gemini "Citations to confirm"), written and gold-checked
+  before the first run, with four new mutations. 5 of 5 passed; the 10 fresh users on Haiku without
+  web passed 10 of 10. One Haiku run edited two identifiers by hand (correct values, but not
+  listed); step 4 wording fixed, three reruns passed with no hand edits. The scorer now reports
+  hand edits (not a gate).
+
 ## 1.3.0 (2026-12-06)
 
 Changes from the stress-test findings.

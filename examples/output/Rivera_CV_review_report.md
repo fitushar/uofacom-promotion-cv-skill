@@ -1,11 +1,11 @@
 # Review report: Jordan A. Rivera, MD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Clinical faculty: Clinical Scholar and Clinician Educator series)
-- **Generated:** 2026-12-06 by build_cv.py 1.3.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.4.0 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Associate Professor, Clinical Scholar Track, Department of Medical Imaging since 07/2020
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations include items from 07/2020 onward. Limited to time in current rank (Clinical Dossier Appendix B, for Service/Outreach and Presentations). No fixed number of years.
-- **At a glance:** 7 must fix; 23 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV
+- **At a glance:** 7 must fix; 22 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV; citations: 3 of 7 checked online (1 corrected, 0 to confirm, 1 not found)
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
@@ -32,7 +32,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Presentations:** No talk title in source (excluded anyway: before the time window). (Feb 2019 UNM Grand Rounds)
 - **Certifications:** Expanded 'CAQ' to Certificate of Added Qualification; ABR now calls this subspecialty certification, so confirm the preferred wording. (Neuroradiology CAQ 2015)
 
-## Please check (13)
+## Please check (12)
 
 - **Education:** Month missing (Month/Year required): Bachelor of Science (BS), University of Texas at Austin
 - **Education:** Month missing (Month/Year required): Transitional Internship, St. Joseph Mercy Hospital
@@ -42,11 +42,39 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Certifications:** Month missing (guidelines ask for month/year): Neuroradiology Certificate of Added Qualification
 - **Certifications:** Month missing (guidelines ask for month/year): Medical License
 - **Service:** No date, so time-in-rank could not be checked: Ad hoc reviewer, American Journal of Neuroradiology; Radiology; Journal of the American C…
-- **Publications:** PMID missing (required if indexed in PubMed): Reducing gadolinium use in routine follow-up of meningioma
 - **Awarded Grants:** Add if known: direct amount, indirect amount: Reader study of large vessel occlusion detection software
 - **Awarded Grants:** Add if known: direct amount, indirect amount: Gadolinium dose reduction
 - **Submitted Grants:** Add if known: indirect amount: R21 (submitted) Low-field portable MRI for stroke triage in rural Arizona
 - **Submitted Grants:** Proposed project period not stated: R21 (submitted) Low-field portable MRI for stroke triage in rural Arizona
+
+## Citation check
+
+Citations were compared with the official record of the same work (PubMed, Europe PMC, Crossref, or the journal's or meeting's own page). A citation was changed only when the title, first author, year and the candidate's name all matched. Every change is listed here, old value then new, so it can be undone in the Word file.
+
+**Corrected from the official record (1)**
+
+- Reducing gadolinium use in routine follow-up of meningioma (PubMed: https://pubmed.ncbi.nlm.nih.gov/99100003/): DOI added: 10.0000/ex.jacr.2023.3; PMID added: 99100003
+
+**To confirm: a likely match was found but nothing was changed (0)**
+
+None.
+
+**Not found in the sources searched (1)**
+
+- Intracranial hemorrhage
+
+Not every paper is indexed, especially older, non-English or non-medical ones. Check these against the journal's page or the PDF.
+
+**Not checked online (4)**
+
+- Imaging of spontaneous intracranial hypotension: a pictorial review
+- Inter-reader agreement for ASPECTS on CT vs DWI
+- Fast MRI protocols for pediatric hydrocephalus follow-up
+- Deep learning detection of large vessel occlusion on CTA
+
+Matched with no change needed: 1 publication(s).
+
+Presentations and abstracts: none looked up online (5 on the CV). Most talks and posters are not indexed anywhere, so not finding them is normal; check their titles, meetings, places and dates yourself.
 
 ## Left off the CV: outside the time limit (2)
 

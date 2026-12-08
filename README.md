@@ -47,6 +47,12 @@ Prefer to type it yourself? Use the blank templates:
 - Moves teaching and mentoring off the CV, because they belong in the Teaching Portfolio.
 - Counts the entries under each heading of the original CV and tells you in the checklist
   if any look missed.
+- Checks citations against the official record (PubMed, Europe PMC, Crossref, the journal's
+  or meeting's own page) when the chat app can search the web. It fixes wrong volumes, pages,
+  years and author lists, and adds missing PMIDs and DOIs, only when title, first author, year
+  and the candidate's name all match. Google Scholar and similar sites only help find the
+  official page. Every change is listed in the checklist so it can be undone; conference
+  abstracts and talks that are not indexed stay as written.
 - Uses the official signed statement word for word.
 - Never invents missing information. A gap stays highlighted until someone fills it,
   and statements of fact (such as "no co-PIs" or "no collaborators") appear only when the
@@ -54,7 +60,7 @@ Prefer to type it yourself? Use the blank templates:
 
 ## How it was tested
 
-Beyond 27 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
+Beyond 54 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
 validation users) who prompt it the way real people do: novices, coordinators, power users
 who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
 instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
@@ -63,7 +69,11 @@ replies. Version 1.3.0 passed 15 of 16 simulated users, including the
 weaker Haiku model, a ChatGPT Project and a Gemini Gem; the one failure saved a correct CV in
 the wrong folder, and three reruns of that case after a one-line fix all passed. In round 8
 the 10 validation users were run on four Claude models (Haiku, Sonnet, Opus and Fable): 40 of
-40 passed. Design and results for every round are in [stress_test/README.md](stress_test/README.md).
+40 passed. Version 1.4.0 added five users whose CVs have wrong or incomplete citations, with a
+simulated web of official records and look-alike pages (a preprint, an erratum, a near-miss title,
+a Google Scholar entry). All five passed: every correction came from the right official record,
+and no look-alike page changed a citation. The 10 validation users rerun on Haiku without web
+also passed (10 of 10). Design and results for every round are in [stress_test/README.md](stress_test/README.md).
 
 ## See it work (fictional examples)
 
@@ -135,14 +145,16 @@ python skill/uofacom-promotion-cv/scripts/build_cv.py --template clinical --out 
 ## Privacy
 
 CVs contain personal information. Use an AI account the University approves for this
-kind of data, and upload a colleague's CV only with their permission. The tool itself
-stores and sends nothing; the chat app you choose processes the CV.
+kind of data, and upload a colleague's CV only with their permission. The chat app you choose
+processes the CV. The tool stores nothing. For the citation check it searches publication
+titles, DOIs, PMIDs and author surnames in PubMed, Europe PMC and Crossref (or the app does so
+with its own web search); nothing else from the CV is sent.
 
 ## Roadmap
 
 1. Pilot with the Department of Medical Imaging promotion team (5 to 10 CVs) to measure
    time saved and accuracy.
-2. Optional PubMed or ORCID lookup for missing PMIDs, confirmed by the user.
+2. ORCID import as a second source for publication lists.
 3. More formats (NIH biosketch, other UA colleges) as additional formats files.
 
 ## Credits and license

@@ -1,0 +1,876 @@
+{
+ "id": 201,
+ "format": "clinical",
+ "track": "clinical",
+ "rank_start": "2023-07",
+ "submission": "2027-02",
+ "name_variants": [
+  "Arenas MT"
+ ],
+ "full_name": "Marisol Arenas",
+ "items": [
+  {
+   "id": "edu001",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2003-08",
+    "end": "2007-05",
+    "degree": "Bachelor of Science (BS)",
+    "field": "Neuroscience",
+    "institution": "University of Arizona",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu002",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2007-08",
+    "end": "2011-05",
+    "degree": "Doctor of Medicine (MD)",
+    "field": "Medicine",
+    "institution": "Baylor College of Medicine",
+    "location": "Houston, Texas",
+    "date_awarded": "2011-05"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu003",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2011-07",
+    "end": "2014-06",
+    "degree": "Residency",
+    "field": "Internal Medicine",
+    "institution": "University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "edu004",
+   "kind": "edu",
+   "section": "education",
+   "dest": "on_cv",
+   "data": {
+    "start": "2014-07",
+    "end": "2015-06",
+    "degree": "Fellowship",
+    "field": "Hospital Medicine",
+    "institution": "Oregon Health & Science University",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer005",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2015-06",
+    "name": "Internal Medicine",
+    "issuer": "American Board of Internal Medicine",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "cer006",
+   "kind": "cert",
+   "section": "certifications",
+   "dest": "on_cv",
+   "data": {
+    "start": "2017-07",
+    "name": "Arizona Medical License",
+    "issuer": "Arizona Medical Board",
+    "status": "active"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp007",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2015-08",
+    "end": "2017-06",
+    "title": "Assistant Professor",
+    "department": "Department of Medicine",
+    "institution": "University of New Mexico",
+    "location": "Albuquerque, New Mexico"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp008",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2017-07",
+    "end": "2023-06",
+    "title": "Assistant Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "emp009",
+   "kind": "emp",
+   "section": "employment",
+   "dest": "on_cv",
+   "data": {
+    "start": "2023-07",
+    "end": null,
+    "title": "Associate Professor, Clinical Scholar Track",
+    "department": "Department of Medicine",
+    "institution": "University of Arizona College of Medicine – Tucson",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon010",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Early Career Investigator Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon011",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Distinguished Service Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon012",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2023",
+    "title": "Faculty Mentor Award",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "hon013",
+   "kind": "hon",
+   "section": "honors",
+   "dest": "on_cv",
+   "data": {
+    "date": "2020",
+    "title": "Teacher of the Year",
+    "organization": "University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc014",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "department",
+    "start": "2021",
+    "end": "2024",
+    "role": "Member",
+    "body": "Residency Clinical Competency Committee, Department of Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc015",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2019",
+    "end": "2023",
+    "role": "Member",
+    "body": "Quality and Safety Committee, Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc016",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "other",
+    "start": "2024",
+    "end": null,
+    "role": "Ad hoc reviewer",
+    "body": "Journal of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc017",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "university",
+    "start": "2025",
+    "end": "2026",
+    "role": "Chair",
+    "body": "Faculty Senate, University of Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc018",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "local_state",
+    "start": "2017",
+    "end": "2017",
+    "role": "Member",
+    "body": "Volunteer physician, Tucson community health fair"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc019",
+   "kind": "svc",
+   "section": "service",
+   "dest": "excluded",
+   "data": {
+    "category": "college",
+    "start": "2018",
+    "end": "2018",
+    "role": "Vice chair",
+    "body": "Graduate Medical Education Committee, College of Medicine – Tucson"
+   },
+   "flags": []
+  },
+  {
+   "id": "svc020",
+   "kind": "svc",
+   "section": "service",
+   "dest": "on_cv",
+   "data": {
+    "category": "national_international",
+    "start": "2025",
+    "end": null,
+    "role": "Member",
+    "body": "Annual Meeting Program Committee, Society of Hospital Medicine"
+   },
+   "flags": []
+  },
+  {
+   "id": "pub021",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Uribe RJ",
+     "Zielinski EA",
+     "Arenas MT",
+     "Mbeki RM"
+    ],
+    "title": "Handoffs: a retrospective analysis of anticoagulation with natural language processing",
+    "journal": "JAMA Internal Medicine",
+    "year": 2017,
+    "month": 4,
+    "volume": "248",
+    "issue": "12",
+    "pages": "529-991",
+    "pmid": "99010000",
+    "doi": "10.0000/med.10201.0"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub022",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Arenas MT",
+     "Achebe C",
+     "Rasmussen B",
+     "Tanaka CA",
+     "Zielinski SJ",
+     "Bello CJ"
+    ],
+    "title": "Rapid response improves handoffs: a quality improvement study in high-altitude settings",
+    "journal": "American Journal of Medicine",
+    "year": 2020,
+    "month": 4,
+    "volume": "147",
+    "issue": "10",
+    "pages": "253-957"
+   },
+   "journal_abbrev": "Am J Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub023",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Arenas MT",
+     "Castellano CJ",
+     "Achebe GM",
+     "Lindqvist PA"
+    ],
+    "title": "Heart failure improves anticoagulation: a quality improvement study using electronic health records",
+    "journal": "American Journal of Medicine",
+    "year": 2018,
+    "month": 4,
+    "volume": "83",
+    "issue": "2",
+    "pages": "559-918",
+    "pmid": "99010002",
+    "doi": "10.0000/med.10201.2"
+   },
+   "journal_abbrev": "Am J Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub024",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Zielinski R",
+     "Achebe GM",
+     "Arenas MT",
+     "Dube DA",
+     "Abernathy F",
+     "Tanaka CA"
+    ],
+    "title": "Anticoagulation improves heart failure: a quality improvement study in a sibling cohort",
+    "journal": "BMJ Quality & Safety",
+    "year": 2015,
+    "month": 10,
+    "volume": "83",
+    "issue": "6",
+    "pages": "336-968",
+    "pmid": "99010003",
+    "doi": "10.0000/med.10201.3"
+   },
+   "journal_abbrev": "BMJ Qual Saf",
+   "pos": 2,
+   "flags": []
+  },
+  {
+   "id": "pub025",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Brandt CM",
+     "Arenas MT",
+     "Holm MA",
+     "et al."
+    ],
+    "title": "Association of heart failure with delirium outcomes in a prospective validation",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2024,
+    "month": 10,
+    "volume": "36",
+    "issue": "3",
+    "pages": "498-927",
+    "pmid": "99010004",
+    "doi": "10.0000/med.10201.4"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 1,
+   "flags": [
+    "_et_al"
+   ]
+  },
+  {
+   "id": "pub026",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Uribe DA",
+     "Arenas MT",
+     "Tanaka CA",
+     "Mbeki GJ",
+     "Achebe TA",
+     "Mbeki RM",
+     "Bello CJ",
+     "Mbeki AM",
+     "Xu D"
+    ],
+    "title": "Discharge planning and delirium in a multicenter cohort across three academic centers",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2024,
+    "month": 9,
+    "volume": "260",
+    "issue": "11",
+    "pages": "142-931",
+    "pmid": "99010005",
+    "doi": "10.0000/med.10201.5"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub027",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Dube DA",
+     "Jovanovic LM",
+     "Dube N",
+     "Uribe RJ",
+     "Rasmussen B",
+     "Rasmussen LJ",
+     "Castellano CJ",
+     "Arenas MT",
+     "Brandt CA"
+    ],
+    "title": "Rapid response improves heart failure: a quality improvement study after a health system merger",
+    "journal": "American Journal of Medicine",
+    "year": 2017,
+    "month": 11,
+    "volume": "92",
+    "issue": "4",
+    "pages": "526-916",
+    "pmid": "99010006",
+    "doi": "10.0000/med.10201.6"
+   },
+   "journal_abbrev": "Am J Med",
+   "pos": 7,
+   "flags": []
+  },
+  {
+   "id": "pub028",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Arenas MT",
+     "Brandt AJ",
+     "Achebe C",
+     "Kaur F",
+     "Mbeki GJ",
+     "Achebe GM",
+     "Brandt CA",
+     "Bello CJ",
+     "Szabo JJ",
+     "Esposito AM"
+    ],
+    "title": "Readmissions improves sepsis: a quality improvement study in a telehealth program",
+    "journal": "Journal of Hospital Medicine",
+    "year": 2018,
+    "month": 4,
+    "volume": "122",
+    "issue": "7",
+    "pages": "654-968"
+   },
+   "journal_abbrev": "J Hosp Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub029",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Lindqvist FJ",
+     "Arenas MT",
+     "Abernathy F",
+     "Mbeki AM"
+    ],
+    "title": "Association of sepsis with anticoagulation outcomes after policy changes",
+    "journal": "JAMA Internal Medicine",
+    "year": 2022,
+    "month": 7,
+    "volume": "200",
+    "issue": "1",
+    "pages": "394-957",
+    "pmid": "99010008",
+    "doi": "10.0000/med.10201.8"
+   },
+   "journal_abbrev": "JAMA Intern Med",
+   "pos": 1,
+   "flags": []
+  },
+  {
+   "id": "pub030",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "journal_article",
+    "status": "published",
+    "authors": [
+     "Arenas MT",
+     "Uribe RJ",
+     "Brandt AJ",
+     "Lindqvist FJ"
+    ],
+    "title": "Validation of a readmissions score for discharge planning in a free clinic network",
+    "journal": "Journal of General Internal Medicine",
+    "year": 2022,
+    "month": 7,
+    "volume": "94",
+    "issue": "10",
+    "pages": "529-980",
+    "pmid": "99010009",
+    "doi": "10.0000/med.10201.9"
+   },
+   "journal_abbrev": "J Gen Intern Med",
+   "pos": 0,
+   "flags": []
+  },
+  {
+   "id": "pub031",
+   "kind": "pub",
+   "section": "publications",
+   "dest": "on_cv",
+   "data": {
+    "category": "chapter",
+    "status": "published",
+    "authors": [
+     "Arenas MT",
+     "Zielinski R"
+    ],
+    "title": "Rapid response",
+    "book_title": "Textbook of Internal Medicine",
+    "editors": [
+     "Mbeki AM"
+    ],
+    "publisher": "Springer",
+    "publisher_location": "Cham",
+    "year": 2020,
+    "pages": "242-372"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal032",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2026-07",
+    "title": "Rapid response and delirium: what we have learned",
+    "meeting": "American Association of Immunologists Annual Meeting",
+    "location": "Washington, DC"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal033",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2020-02",
+    "title": "Readmissions and delirium: what we have learned",
+    "meeting": "Research Seminar, University of Colorado",
+    "location": "Aurora, Colorado"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal034",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2021-02",
+    "title": "Handoffs and sepsis: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal035",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2018-03",
+    "title": "Handoffs and anticoagulation: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": [
+    "_in_service"
+   ]
+  },
+  {
+   "id": "tal036",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2026-07",
+    "title": "Sepsis and rapid response: what we have learned",
+    "meeting": "Grand Rounds, Department of Medicine, University of Utah",
+    "location": "Salt Lake City, Utah"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal037",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2021-07",
+    "title": "Handoffs and sepsis: what we have learned",
+    "meeting": "Grand Rounds, Banner University Medical Center",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal038",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "excluded",
+   "data": {
+    "type": "submitted",
+    "scope": "international",
+    "date": "2019-11",
+    "title": "Discharge planning and rapid response: what we have learned",
+    "meeting": "International Stroke Conference",
+    "location": "Phoenix, Arizona"
+   },
+   "flags": [
+    "_in_service"
+   ]
+  },
+  {
+   "id": "tal039",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "national",
+    "date": "2023-08",
+    "title": "Discharge planning and readmissions: what we have learned",
+    "meeting": "Joint Statistical Meetings",
+    "location": "Portland, Oregon"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal040",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "invited",
+    "scope": "regional",
+    "date": "2026-09",
+    "title": "Discharge planning and sepsis: what we have learned",
+    "meeting": "Visiting lecture, Tulane University",
+    "location": "New Orleans, Louisiana"
+   },
+   "flags": []
+  },
+  {
+   "id": "tal041",
+   "kind": "talk",
+   "section": "presentations",
+   "dest": "on_cv",
+   "data": {
+    "type": "submitted",
+    "scope": "regional",
+    "date": "2026-08",
+    "title": "Heart failure and rapid response: what we have learned",
+    "meeting": "Southwest Regional Research Symposium",
+    "location": "Tucson, Arizona"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra042",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "federal",
+    "title": "Sepsis to improve discharge planning",
+    "agency": "National Institutes of Health / National Institute of Neurological Disorders and Stroke",
+    "role": "Co-Investigator",
+    "percent_effort": 10,
+    "co_pis": [],
+    "start": "2023-07",
+    "end": "2024-08",
+    "total_amount": 1250000,
+    "direct_amount": 812000,
+    "indirect_amount": 438000,
+    "identifier": "R21 CA477437"
+   },
+   "flags": []
+  },
+  {
+   "id": "gra043",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "industry",
+    "title": "Sepsis to improve heart failure",
+    "agency": "Siemens Healthineers",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2022-01",
+    "end": "2025-06",
+    "total_amount": 150000,
+    "direct_amount": 97000,
+    "indirect_amount": 53000
+   },
+   "flags": []
+  },
+  {
+   "id": "gra044",
+   "kind": "grant",
+   "section": "grants",
+   "dest": "on_cv",
+   "data": {
+    "status": "awarded",
+    "category": "foundation",
+    "title": "Readmissions to improve handoffs",
+    "agency": "Radiological Society of North America Research and Education Foundation",
+    "role": "Principal Investigator",
+    "percent_effort": 5,
+    "co_pis": [],
+    "start": "2020-07",
+    "end": "2023-06",
+    "total_amount": 2750000,
+    "direct_amount": 1787000,
+    "indirect_amount": 963000
+   },
+   "flags": []
+  },
+  {
+   "id": "tea045",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Course director, resident noon conference series"
+   },
+   "flags": []
+  },
+  {
+   "id": "tea046",
+   "kind": "teach",
+   "section": "not_on_cv",
+   "dest": "not_on_cv",
+   "data": {
+    "category": "Teaching",
+    "destination": "Teaching Portfolio",
+    "text": "Mentor for 7 medical students in summer research"
+   },
+   "flags": []
+  }
+ ],
+ "checks": {
+  "forbidden": [],
+  "missing": [
+   [
+    "pub028",
+    "pmid"
+   ],
+   [
+    "pub028",
+    "doi"
+   ]
+  ],
+  "expect_flags": [
+   [
+    "et al.",
+    "pub025"
+   ]
+  ],
+  "followup": {}
+ },
+ "source_text": "Marisol T Arenas, MD\nClinical Scholar Track\nDepartment of Medicine, University of Arizona College of Medicine – Tucson\narenas@example.edu\n\nEDUCATION AND TRAINING\nJul 2014 - Jun 2015  Fellowship, Hospital Medicine, Oregon Health & Science University, Portland, Oregon\nJul 2011 - Jun 2014  Residency, Internal Medicine, University of Colorado, Aurora, Colorado\nAug 2007 - May 2011  Doctor of Medicine (MD), Medicine, Baylor College of Medicine, Houston, Texas\nAug 2003 - May 2007  Bachelor of Science (BS), Neuroscience, University of Arizona, Tucson, Arizona\n\nCERTIFICATION AND LICENSURE\nArizona Medical License, Arizona Medical Board, Jul 2017\nInternal Medicine, American Board of Internal Medicine, Jun 2015\n\nAPPOINTMENTS\nJul 2023 - present  Associate Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\nJul 2017 - Jun 2023  Assistant Professor, Clinical Scholar Track, Department of Medicine, University of Arizona College of Medicine – Tucson\nAug 2015 - Jun 2017  Assistant Professor, Department of Medicine, University of New Mexico\n\nHONORS AND AWARDS\n2023  Faculty Mentor Award, University of Arizona\n2020  Teacher of the Year, University of Arizona\n2020  Distinguished Service Award, University of Arizona\n2020  Early Career Investigator Award, University of Arizona\n\nCOMMITTEES AND SERVICE\nMentor for 7 medical students in summer research\nCourse director, resident noon conference series\nPresented: \"Discharge planning and rapid response: what we have learned\", International Stroke Conference, Phoenix, Arizona, Nov 2019\nInvited speaker: \"Handoffs and anticoagulation: what we have learned\", Grand Rounds, Banner University Medical Center, Tucson, Arizona, Mar 2018\nMember, Annual Meeting Program Committee, Society of Hospital Medicine, 2025-present\nChair, Faculty Senate, University of Arizona, 2025-2026\nAd hoc reviewer, Journal of Hospital Medicine, 2024-present\nMember, Residency Clinical Competency Committee, Department of Medicine, 2021-2024\nMember, Quality and Safety Committee, Society of Hospital Medicine, 2019-2023\nVice chair, Graduate Medical Education Committee, College of Medicine – Tucson, 2018-2018\nMember, Volunteer physician, Tucson community health fair, 2017-2017\n\nPUBLICATIONS\nUribe DA, Arenas MT, Tanaka CA, Mbeki GJ, Achebe TA, Mbeki RM, Bello CJ, Mbeki AM, Xu D. Discharge planning and delirium in a multicenter cohort across three academic centers. J Gen Intern Med. 2024;260(11):142-931. doi:10.0000/med.10201.5. PMID: 99010005.\nBrandt CM, Arenas MT, Holm MA, et al.. Association of heart failure with delirium outcomes in a prospective validation. J Hosp Med. 2024;36(3):498-927. doi:10.0000/med.10201.4. PMID: 99010004.\nArenas MT, Uribe RJ, Brandt AJ, Lindqvist FJ. Validation of a readmissions score for discharge planning in a free clinic network. J Gen Intern Med. 2022;94(10):529-980. doi:10.0000/med.10201.9. PMID: 99010009.\nLindqvist FJ, Arenas MT, Abernathy F, Mbeki AM. Association of sepsis with anticoagulation outcomes after policy changes. JAMA Intern Med. 2022;200(1):394-957. doi:10.0000/med.10201.8. PMID: 99010008.\nArenas MT, Zielinski R. Rapid response. In: Mbeki AM, ed. Textbook of Internal Medicine. Cham: Springer; 2020:242-372.\nArenas MT, Achebe C, Rasmussen B, Tanaka CA, Zielinski SJ, Bello CJ. Rapid response improves handoffs: a quality improvement study in high-altitude settings. Am J Med. 2020;147(10):253-957. doi:10.0000/med.10201.1. PMID: 99010001.\nArenas MT, Brandt AJ, Achebe C, Kaur F, Mbeki GJ, Achebe GM, Brandt CA, Bello CJ, Szabo JJ, Esposito AM. Readmissions improves sepsis: a quality improvement study in a telehealth program. J Hosp Med. 2018;122(7):654-968. doi:10.0000/med.10201.7. PMID: 99010007.\nArenas MT, Castellano CJ, Achebe GM, Lindqvist PA. Heart failure improves anticoagulation: a quality improvement study using electronic health records. Am J Med. 2018;83(2):559-918. doi:10.0000/med.10201.2. PMID: 99010002.\nDube DA, Jovanovic LM, Dube N, Uribe RJ, Rasmussen B, Rasmussen LJ, Castellano CJ, Arenas MT, Brandt CA. Rapid response improves heart failure: a quality improvement study after a health system merger. Am J Med. 2017;92(4):526-916. doi:10.0000/med.10201.6. PMID: 99010006.\nUribe RJ, Zielinski EA, Arenas MT, Mbeki RM. Handoffs: a retrospective analysis of anticoagulation with natural language processing. JAMA Intern Med. 2017;248(12):529-991. doi:10.0000/med.10201.0. PMID: 99010000.\nZielinski R, Achebe GM, Arenas MT, Dube DA, Abernathy F, Tanaka CA. Anticoagulation improves heart failure: a quality improvement study in a sibling cohort. BMJ Qual Saf. 2015;83(6):336-968. doi:10.0000/med.10201.3. PMID: 99010003.\n\nPRESENTATIONS\nSep 2026  Invited: \"Discharge planning and sepsis: what we have learned\". Visiting lecture, Tulane University, New Orleans, Louisiana\nAug 2026  Oral: \"Heart failure and rapid response: what we have learned\". Southwest Regional Research Symposium, Tucson, Arizona\nJul 2026  Invited: \"Sepsis and rapid response: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nJul 2026  Oral: \"Rapid response and delirium: what we have learned\". American Association of Immunologists Annual Meeting, Washington, DC\nAug 2023  Oral: \"Discharge planning and readmissions: what we have learned\". Joint Statistical Meetings, Portland, Oregon\nJul 2021  Invited: \"Handoffs and sepsis: what we have learned\". Grand Rounds, Banner University Medical Center, Tucson, Arizona\nFeb 2021  Invited: \"Handoffs and sepsis: what we have learned\". Grand Rounds, Department of Medicine, University of Utah, Salt Lake City, Utah\nFeb 2020  Invited: \"Readmissions and delirium: what we have learned\". Research Seminar, University of Colorado, Aurora, Colorado\n\nGRANT SUPPORT\nJul 2023 - Aug 2024 R21 CA477437 Sepsis to improve discharge planning. National Institutes of Health / National Institute of Neurological Disorders and Stroke. Role: Co-Investigator, 10% effort. $1,250,000 total ($812,000 direct).\nJan 2022 - Jun 2025 Sepsis to improve heart failure. Siemens Healthineers. Role: Principal Investigator, 5% effort. $150,000 total ($97,000 direct).\nJul 2020 - Jun 2023 Readmissions to improve handoffs. Radiological Society of North America Research and Education Foundation. Role: Principal Investigator, 5% effort. $2,750,000 total ($1,787,000 direct).\n"
+}

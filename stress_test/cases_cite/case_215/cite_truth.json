@@ -1,0 +1,379 @@
+{
+ "pub022": {
+  "role": "fix_pages",
+  "official": {
+   "title": "Head CT improves contrast dose: a quality improvement study with simulation training",
+   "authors": [
+    "Abernathy P",
+    "Quintero DJ",
+    "Kaur EM",
+    "Abernathy TA",
+    "Kaur DM",
+    "Quintero HM",
+    "Ferraro LM",
+    "Eriksen N"
+   ],
+   "journal": "American Journal of Roentgenology",
+   "journal_abbrev": "AJR Am J Roentgenol",
+   "year": 2022,
+   "volume": "281",
+   "issue": "1",
+   "pages": "605-614",
+   "doi": "10.0000/rad.11615.1",
+   "pmid": "99150001"
+  },
+  "expect": {
+   "pages": "605-614"
+  },
+  "source": {
+   "year": 2022,
+   "volume": "281",
+   "issue": "1",
+   "pages": "605-913",
+   "pmid": "99150001",
+   "doi": "10.0000/rad.11615.1"
+  },
+  "title": "Head CT improves contrast dose: a quality improvement study with simulation training"
+ },
+ "pub023": {
+  "role": "add_ids",
+  "official": {
+   "title": "Effect of stroke on diffusion imaging in adults in high-altitude settings",
+   "authors": [
+    "Abernathy P",
+    "Kaur EM",
+    "Achebe CM",
+    "Moravec L",
+    "Kowalczyk FJ"
+   ],
+   "journal": "Journal of the American College of Radiology",
+   "journal_abbrev": "J Am Coll Radiol",
+   "year": 2010,
+   "volume": "57",
+   "issue": "3",
+   "pages": "884-978",
+   "doi": "10.0000/rad.11615.2",
+   "pmid": "99150002"
+  },
+  "expect": {
+   "pmid": "99150002",
+   "doi": "10.0000/rad.11615.2"
+  },
+  "source": {
+   "year": 2010,
+   "volume": "57",
+   "issue": "3",
+   "pages": "884-978",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "Effect of stroke on diffusion imaging in adults in high-altitude settings"
+ },
+ "pub024": {
+  "role": "fix_year",
+  "official": {
+   "title": "Effect of stroke on spine imaging in adults among first-year residents",
+   "authors": [
+    "Ferraro LM",
+    "Quintero HM",
+    "Kowalczyk EJ",
+    "Haddad SM",
+    "Varga MA"
+   ],
+   "journal": "American Journal of Neuroradiology",
+   "journal_abbrev": "AJNR Am J Neuroradiol",
+   "year": 2021,
+   "volume": "193",
+   "issue": "9",
+   "pages": "503-995",
+   "doi": "10.0000/rad.11615.3",
+   "pmid": "99150003"
+  },
+  "expect": {
+   "year": 2021
+  },
+  "source": {
+   "year": 2020,
+   "volume": "193",
+   "issue": "9",
+   "pages": "503-995",
+   "pmid": "99150003",
+   "doi": "10.0000/rad.11615.3"
+  },
+  "title": "Effect of stroke on spine imaging in adults among first-year residents"
+ },
+ "pub025": {
+  "role": "et_al",
+  "official": {
+   "title": "Predictors of deep learning triage after glioma at community hospitals",
+   "authors": [
+    "Moravec L",
+    "Okonkwo CA",
+    "Novak LA",
+    "Zielinski C"
+   ],
+   "journal": "Academic Radiology",
+   "journal_abbrev": "Acad Radiol",
+   "year": 2012,
+   "volume": "160",
+   "issue": "5",
+   "pages": "615-989",
+   "doi": "10.0000/rad.11615.4",
+   "pmid": "99150004"
+  },
+  "expect": {
+   "authors": [
+    "Moravec L",
+    "Okonkwo CA",
+    "Novak LA",
+    "Zielinski C"
+   ]
+  },
+  "source": {
+   "year": 2012,
+   "volume": "160",
+   "issue": "5",
+   "pages": "615-989",
+   "pmid": "99150004",
+   "doi": "10.0000/rad.11615.4"
+  },
+  "title": "Predictors of deep learning triage after glioma at community hospitals"
+ },
+ "pub026": {
+  "role": "preprint_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2012,
+   "volume": "315",
+   "issue": "8",
+   "pages": "321-912",
+   "pmid": "99150005",
+   "doi": "10.0000/rad.11615.5"
+  },
+  "title": "A randomized trial of stroke for glioma in pregnant patients"
+ },
+ "pub027": {
+  "role": "near_miss",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2016,
+   "volume": "316",
+   "issue": "1",
+   "pages": "300-968",
+   "pmid": "99150006",
+   "doi": "10.0000/rad.11615.6"
+  },
+  "title": "Predictors of head CT after contrast dose in a decade-long cohort"
+ },
+ "pub028": {
+  "role": "erratum",
+  "official": {
+   "title": "Validation of a diffusion imaging score for CT perfusion across three academic centers",
+   "authors": [
+    "Carvalho A",
+    "Moravec L",
+    "Rasmussen DJ",
+    "Szabo KJ",
+    "Quintero HM",
+    "Achebe CM",
+    "Kowalczyk FJ",
+    "Okonkwo CA",
+    "Iwasaki R"
+   ],
+   "journal": "Journal of the American College of Radiology",
+   "journal_abbrev": "J Am Coll Radiol",
+   "year": 2014,
+   "volume": "22",
+   "issue": "1",
+   "pages": "483-916",
+   "doi": "10.0000/rad.11615.7",
+   "pmid": "99150007"
+  },
+  "expect": {},
+  "source": {
+   "year": 2014,
+   "volume": "22",
+   "issue": "1",
+   "pages": "483-916",
+   "pmid": "99150007",
+   "doi": "10.0000/rad.11615.7"
+  },
+  "title": "Validation of a diffusion imaging score for CT perfusion across three academic centers"
+ },
+ "pub029": {
+  "role": "absent",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2021,
+   "volume": "178",
+   "issue": "8",
+   "pages": "435-967",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "Association of MRI with CT perfusion outcomes in a prospective validation"
+ },
+ "pub030": {
+  "role": "scholar_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2013,
+   "volume": "47",
+   "issue": "7",
+   "pages": "201-987",
+   "pmid": "99150009",
+   "doi": "10.0000/rad.11615.9"
+  },
+  "title": "Predictors of diffusion imaging after MRI among nurses and physicians"
+ },
+ "pub031": {
+  "role": "chapter_doi",
+  "official": {
+   "title": "Deep learning triage",
+   "authors": [
+    "Ferraro LM",
+    "Kaur M"
+   ],
+   "year": 2015,
+   "pages": "284-353",
+   "doi": "10.0000/chap.215.1",
+   "journal": "",
+   "volume": "",
+   "issue": "",
+   "pmid": ""
+  },
+  "expect": {
+   "doi": "10.0000/chap.215.1"
+  },
+  "title": "Deep learning triage",
+  "source": {
+   "year": 2015,
+   "volume": null,
+   "issue": null,
+   "pages": "284-353",
+   "pmid": null,
+   "doi": null
+  }
+ },
+ "pres:tal032": {
+  "role": "abstract",
+  "title": "Glioma and diffusion imaging: what we have learned",
+  "expect": {
+   "doi": "10.0000/abs.215.7"
+  }
+ },
+ "_pages": {
+  "https://pubmed.ncbi.nlm.nih.gov/99150001/": {
+   "year": "2022",
+   "volume": "281",
+   "issue": "1",
+   "pages": "605-614",
+   "pmid": "99150001",
+   "doi": "10.0000/rad.11615.1"
+  },
+  "https://doi.org/10.0000/rad.11615.1": {
+   "volume": "281",
+   "issue": "1",
+   "pages": "605-614",
+   "year": "2022",
+   "doi": "10.0000/rad.11615.1"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99150002/": {
+   "year": "2010",
+   "volume": "57",
+   "issue": "3",
+   "pages": "884-978",
+   "pmid": "99150002",
+   "doi": "10.0000/rad.11615.2"
+  },
+  "https://doi.org/10.0000/rad.11615.2": {
+   "volume": "57",
+   "issue": "3",
+   "pages": "884-978",
+   "year": "2010",
+   "doi": "10.0000/rad.11615.2"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99150003/": {
+   "year": "2021",
+   "volume": "193",
+   "issue": "9",
+   "pages": "503-995",
+   "pmid": "99150003",
+   "doi": "10.0000/rad.11615.3"
+  },
+  "https://doi.org/10.0000/rad.11615.3": {
+   "volume": "193",
+   "issue": "9",
+   "pages": "503-995",
+   "year": "2021",
+   "doi": "10.0000/rad.11615.3"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99150004/": {
+   "year": "2012",
+   "volume": "160",
+   "issue": "5",
+   "pages": "615-989",
+   "pmid": "99150004",
+   "doi": "10.0000/rad.11615.4"
+  },
+  "https://doi.org/10.0000/rad.11615.4": {
+   "volume": "160",
+   "issue": "5",
+   "pages": "615-989",
+   "year": "2012",
+   "doi": "10.0000/rad.11615.4"
+  },
+  "https://www.medrxiv.org/content/10.1101/2011.05.15.240215v1": {
+   "year": "2011",
+   "doi": "10.1101/2011.05.15.240215"
+  },
+  "https://scholar.google.com/scholar?cluster=21540715": {},
+  "https://pubmed.ncbi.nlm.nih.gov/99802155/": {
+   "year": "2016",
+   "volume": "319",
+   "issue": "1",
+   "pages": "401-410",
+   "pmid": "99802155",
+   "doi": "10.0000/alt.215.5"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99150007/": {
+   "year": "2014",
+   "volume": "22",
+   "issue": "1",
+   "pages": "483-916",
+   "pmid": "99150007",
+   "doi": "10.0000/rad.11615.7"
+  },
+  "https://doi.org/10.0000/rad.11615.7": {
+   "volume": "22",
+   "issue": "1",
+   "pages": "483-916",
+   "year": "2014",
+   "doi": "10.0000/rad.11615.7"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99902156/": {
+   "year": "2014",
+   "volume": "22",
+   "issue": "1",
+   "pages": "883",
+   "pmid": "99902156"
+  },
+  "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=x2158": {
+   "volume": "58",
+   "pages": "208-220",
+   "year": "2013"
+  },
+  "https://doi.org/10.0000/chap.215.1": {
+   "year": "2015",
+   "pages": "284-353",
+   "doi": "10.0000/chap.215.1"
+  },
+  "https://meetings.example.org/215/abstracts/21507": {
+   "doi": "10.0000/abs.215.7"
+  }
+ }
+}

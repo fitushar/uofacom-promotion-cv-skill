@@ -1,0 +1,437 @@
+{
+ "pub021": {
+  "role": "fix_pages",
+  "official": {
+   "title": "Association of epilepsy surgery with thrombectomy outcomes in a quality collaborative",
+   "authors": [
+    "Nwosu A",
+    "Bello JM",
+    "Eriksen N",
+    "Quintero NA",
+    "Abernathy N",
+    "Ibarra B",
+    "Fontaine DA",
+    "Varga H",
+    "Zielinski J"
+   ],
+   "journal": "JAMA Neurology",
+   "journal_abbrev": "JAMA Neurol",
+   "year": 2023,
+   "volume": "170",
+   "issue": "4",
+   "pages": "739-748",
+   "doi": "10.0000/neu.12019.0",
+   "pmid": "99190000"
+  },
+  "expect": {
+   "pages": "739-748"
+  },
+  "source": {
+   "year": 2023,
+   "volume": "170",
+   "issue": "4",
+   "pages": "739-935",
+   "pmid": "99190000",
+   "doi": "10.0000/neu.12019.0"
+  },
+  "title": "Association of epilepsy surgery with thrombectomy outcomes in a quality collaborative"
+ },
+ "pub022": {
+  "role": "add_ids",
+  "official": {
+   "title": "Migraine improves aphasia recovery: a quality improvement study in a free clinic network",
+   "authors": [
+    "Kaur FJ",
+    "Nwosu A",
+    "Achebe NA",
+    "Ibarra B",
+    "Zielinski FM",
+    "Kaur TJ"
+   ],
+   "journal": "JAMA Neurology",
+   "journal_abbrev": "JAMA Neurol",
+   "year": 2013,
+   "volume": "36",
+   "issue": "5",
+   "pages": "483-955",
+   "doi": "10.0000/neu.12019.1",
+   "pmid": "99190001"
+  },
+  "expect": {
+   "pmid": "99190001",
+   "doi": "10.0000/neu.12019.1"
+  },
+  "source": {
+   "year": 2013,
+   "volume": "36",
+   "issue": "5",
+   "pages": "483-955",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "Migraine improves aphasia recovery: a quality improvement study in a free clinic network"
+ },
+ "pub023": {
+  "role": "fix_year",
+  "official": {
+   "title": "Validation of a thrombectomy score for migraine among adolescents",
+   "authors": [
+    "Nwosu A",
+    "Quintero KJ",
+    "Ibarra MA",
+    "Fontaine RA",
+    "Zielinski AM",
+    "Ferreira BA",
+    "Haddad A",
+    "Kaur TJ"
+   ],
+   "journal": "Annals of Neurology",
+   "journal_abbrev": "Ann Neurol",
+   "year": 2012,
+   "volume": "246",
+   "issue": "5",
+   "pages": "325-989",
+   "doi": "10.0000/neu.12019.2",
+   "pmid": "99190002"
+  },
+  "expect": {
+   "year": 2012
+  },
+  "source": {
+   "year": 2011,
+   "volume": "246",
+   "issue": "5",
+   "pages": "325-989",
+   "pmid": "99190002",
+   "doi": "10.0000/neu.12019.2"
+  },
+  "title": "Validation of a thrombectomy score for migraine among adolescents"
+ },
+ "pub024": {
+  "role": "et_al",
+  "official": {
+   "title": "Effect of migraine on small vessel disease in adults among first-year residents",
+   "authors": [
+    "Zielinski J",
+    "Nwosu A",
+    "Haddad EM",
+    "Whitlock C",
+    "Achebe KJ",
+    "Eriksen CJ"
+   ],
+   "journal": "JAMA Neurology",
+   "journal_abbrev": "JAMA Neurol",
+   "year": 2022,
+   "volume": "314",
+   "issue": "4",
+   "pages": "229-949",
+   "doi": "10.0000/neu.12019.3",
+   "pmid": "99190003"
+  },
+  "expect": {
+   "authors": [
+    "Zielinski J",
+    "Nwosu A",
+    "Haddad EM",
+    "Whitlock C",
+    "Achebe KJ",
+    "Eriksen CJ"
+   ]
+  },
+  "source": {
+   "year": 2022,
+   "volume": "314",
+   "issue": "4",
+   "pages": "229-949",
+   "pmid": "99190003",
+   "doi": "10.0000/neu.12019.3"
+  },
+  "title": "Effect of migraine on small vessel disease in adults among first-year residents"
+ },
+ "pub025": {
+  "role": "preprint_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2014,
+   "volume": "281",
+   "issue": "11",
+   "pages": "646-965",
+   "pmid": "99190004",
+   "doi": "10.0000/neu.12019.4"
+  },
+  "title": "Migraine and thrombectomy in a multicenter cohort at an urban trauma center"
+ },
+ "pub026": {
+  "role": "near_miss",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2017,
+   "volume": "108",
+   "issue": "7",
+   "pages": "526-920",
+   "pmid": "99190005",
+   "doi": "10.0000/neu.12019.5"
+  },
+  "title": "Small vessel disease improves tele-stroke: a quality improvement study in older veterans"
+ },
+ "pub027": {
+  "role": "erratum",
+  "official": {
+   "title": "Migraine and epilepsy surgery in a multicenter cohort in a tribal health partnership",
+   "authors": [
+    "Nwosu A",
+    "Kowalczyk RM",
+    "Varga H",
+    "Kaur FJ",
+    "Castellano HA",
+    "Ibarra MA",
+    "Jovanovic F",
+    "Abernathy N",
+    "Zielinski PJ",
+    "Abernathy TJ"
+   ],
+   "journal": "Stroke",
+   "journal_abbrev": "Stroke",
+   "year": 2012,
+   "volume": "97",
+   "issue": "1",
+   "pages": "814-943",
+   "doi": "10.0000/neu.12019.6",
+   "pmid": "99190006"
+  },
+  "expect": {},
+  "source": {
+   "year": 2012,
+   "volume": "97",
+   "issue": "1",
+   "pages": "814-943",
+   "pmid": "99190006",
+   "doi": "10.0000/neu.12019.6"
+  },
+  "title": "Migraine and epilepsy surgery in a multicenter cohort in a tribal health partnership"
+ },
+ "pub028": {
+  "role": "absent",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2020,
+   "volume": "312",
+   "issue": "3",
+   "pages": "226-969",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "A randomized trial of tele-stroke for small vessel disease using electronic health records"
+ },
+ "pub029": {
+  "role": "scholar_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2014,
+   "volume": "104",
+   "issue": "10",
+   "pages": "194-981",
+   "pmid": "99190008",
+   "doi": "10.0000/neu.12019.8"
+  },
+  "title": "Predictors of tele-stroke after small vessel disease with wearable sensors"
+ },
+ "pub030": {
+  "role": "exact",
+  "official": {
+   "title": "Epilepsy surgery: a retrospective analysis of tele-stroke among night-shift clinicians",
+   "authors": [
+    "Yilmaz FM",
+    "Zielinski FM",
+    "Bello JM",
+    "Ibarra B",
+    "Zielinski P",
+    "Nwosu A",
+    "Zielinski AM"
+   ],
+   "journal": "Stroke",
+   "journal_abbrev": "Stroke",
+   "year": 2025,
+   "volume": "314",
+   "issue": "9",
+   "pages": "186-956",
+   "doi": "10.0000/neu.12019.9",
+   "pmid": "99190009"
+  },
+  "expect": {},
+  "source": {
+   "year": 2025,
+   "volume": "314",
+   "issue": "9",
+   "pages": "186-956",
+   "pmid": "99190009",
+   "doi": "10.0000/neu.12019.9"
+  },
+  "title": "Epilepsy surgery: a retrospective analysis of tele-stroke among night-shift clinicians"
+ },
+ "pub031": {
+  "role": "chapter_doi",
+  "official": {
+   "title": "Thrombectomy",
+   "authors": [
+    "Nwosu A",
+    "Fontaine B"
+   ],
+   "year": 2015,
+   "pages": "47-311",
+   "doi": "10.0000/chap.219.1",
+   "journal": "",
+   "volume": "",
+   "issue": "",
+   "pmid": ""
+  },
+  "expect": {
+   "doi": "10.0000/chap.219.1"
+  },
+  "title": "Thrombectomy",
+  "source": {
+   "year": 2015,
+   "volume": null,
+   "issue": null,
+   "pages": "47-311",
+   "pmid": null,
+   "doi": null
+  }
+ },
+ "pres:tal032": {
+  "role": "abstract",
+  "title": "Dementia care and tele-stroke: what we have learned",
+  "expect": {
+   "doi": "10.0000/abs.219.7"
+  }
+ },
+ "_pages": {
+  "https://pubmed.ncbi.nlm.nih.gov/99190000/": {
+   "year": "2023",
+   "volume": "170",
+   "issue": "4",
+   "pages": "739-748",
+   "pmid": "99190000",
+   "doi": "10.0000/neu.12019.0"
+  },
+  "https://doi.org/10.0000/neu.12019.0": {
+   "volume": "170",
+   "issue": "4",
+   "pages": "739-748",
+   "year": "2023",
+   "doi": "10.0000/neu.12019.0"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99190001/": {
+   "year": "2013",
+   "volume": "36",
+   "issue": "5",
+   "pages": "483-955",
+   "pmid": "99190001",
+   "doi": "10.0000/neu.12019.1"
+  },
+  "https://doi.org/10.0000/neu.12019.1": {
+   "volume": "36",
+   "issue": "5",
+   "pages": "483-955",
+   "year": "2013",
+   "doi": "10.0000/neu.12019.1"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99190002/": {
+   "year": "2012",
+   "volume": "246",
+   "issue": "5",
+   "pages": "325-989",
+   "pmid": "99190002",
+   "doi": "10.0000/neu.12019.2"
+  },
+  "https://doi.org/10.0000/neu.12019.2": {
+   "volume": "246",
+   "issue": "5",
+   "pages": "325-989",
+   "year": "2012",
+   "doi": "10.0000/neu.12019.2"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99190003/": {
+   "year": "2022",
+   "volume": "314",
+   "issue": "4",
+   "pages": "229-949",
+   "pmid": "99190003",
+   "doi": "10.0000/neu.12019.3"
+  },
+  "https://doi.org/10.0000/neu.12019.3": {
+   "volume": "314",
+   "issue": "4",
+   "pages": "229-949",
+   "year": "2022",
+   "doi": "10.0000/neu.12019.3"
+  },
+  "https://www.medrxiv.org/content/10.1101/2013.05.19.240219v1": {
+   "year": "2013",
+   "doi": "10.1101/2013.05.19.240219"
+  },
+  "https://scholar.google.com/scholar?cluster=21940715": {},
+  "https://pubmed.ncbi.nlm.nih.gov/99802195/": {
+   "year": "2017",
+   "volume": "111",
+   "issue": "7",
+   "pages": "627-636",
+   "pmid": "99802195",
+   "doi": "10.0000/alt.219.5"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99190006/": {
+   "year": "2012",
+   "volume": "97",
+   "issue": "1",
+   "pages": "814-943",
+   "pmid": "99190006",
+   "doi": "10.0000/neu.12019.6"
+  },
+  "https://doi.org/10.0000/neu.12019.6": {
+   "volume": "97",
+   "issue": "1",
+   "pages": "814-943",
+   "year": "2012",
+   "doi": "10.0000/neu.12019.6"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99902196/": {
+   "year": "2012",
+   "volume": "97",
+   "issue": "1",
+   "pages": "1214",
+   "pmid": "99902196"
+  },
+  "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=x2198": {
+   "volume": "115",
+   "pages": "201-213",
+   "year": "2014"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99190009/": {
+   "year": "2025",
+   "volume": "314",
+   "issue": "9",
+   "pages": "186-956",
+   "pmid": "99190009",
+   "doi": "10.0000/neu.12019.9"
+  },
+  "https://doi.org/10.0000/neu.12019.9": {
+   "volume": "314",
+   "issue": "9",
+   "pages": "186-956",
+   "year": "2025",
+   "doi": "10.0000/neu.12019.9"
+  },
+  "https://doi.org/10.0000/chap.219.1": {
+   "year": "2015",
+   "pages": "47-311",
+   "doi": "10.0000/chap.219.1"
+  },
+  "https://meetings.example.org/219/abstracts/21907": {
+   "doi": "10.0000/abs.219.7"
+  }
+ }
+}

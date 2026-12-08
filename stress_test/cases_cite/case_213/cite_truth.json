@@ -1,0 +1,432 @@
+{
+ "pub020": {
+  "role": "fix_pages",
+  "official": {
+   "title": "Trends in bedside teaching and communication skills, 2010 to 2020 at an urban trauma center",
+   "authors": [
+    "Szabo AM",
+    "Iwasaki N",
+    "Kristiansen I",
+    "Xu JM"
+   ],
+   "journal": "MedEdPORTAL",
+   "journal_abbrev": "MedEdPORTAL",
+   "year": 2018,
+   "volume": "34",
+   "issue": "1",
+   "pages": "391-400",
+   "doi": "10.0000/ped.11413.0",
+   "pmid": "99130000"
+  },
+  "expect": {
+   "pages": "391-400"
+  },
+  "source": {
+   "year": 2018,
+   "volume": "34",
+   "issue": "1",
+   "pages": "391-955",
+   "pmid": "99130000",
+   "doi": "10.0000/ped.11413.0"
+  },
+  "title": "Trends in bedside teaching and communication skills, 2010 to 2020 at an urban trauma center"
+ },
+ "pub021": {
+  "role": "add_ids",
+  "official": {
+   "title": "Validation of a communication skills score for bedside teaching among nurses and physicians",
+   "authors": [
+    "Larsen DA",
+    "Kowalczyk C",
+    "Bello KA",
+    "Kristiansen I",
+    "Castellano KJ",
+    "Tanaka M",
+    "Xu JM",
+    "Gunawardena P"
+   ],
+   "journal": "Academic Pediatrics",
+   "journal_abbrev": "Acad Pediatr",
+   "year": 2024,
+   "volume": "285",
+   "issue": "2",
+   "pages": "599-966",
+   "doi": "10.0000/ped.11413.1",
+   "pmid": "99130001"
+  },
+  "expect": {
+   "pmid": "99130001",
+   "doi": "10.0000/ped.11413.1"
+  },
+  "source": {
+   "year": 2024,
+   "volume": "285",
+   "issue": "2",
+   "pages": "599-966",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "Validation of a communication skills score for bedside teaching among nurses and physicians"
+ },
+ "pub022": {
+  "role": "fix_year",
+  "official": {
+   "title": "Effect of well-child visits on communication skills in adults in a free clinic network",
+   "authors": [
+    "Petrakis MM",
+    "Szabo L",
+    "Kristiansen I",
+    "Larsen DA",
+    "Eriksen AA",
+    "Gunawardena P"
+   ],
+   "journal": "Medical Teacher",
+   "journal_abbrev": "Med Teach",
+   "year": 2017,
+   "volume": "144",
+   "issue": "8",
+   "pages": "868-988",
+   "doi": "10.0000/ped.11413.2",
+   "pmid": "99130002"
+  },
+  "expect": {
+   "year": 2017
+  },
+  "source": {
+   "year": 2016,
+   "volume": "144",
+   "issue": "8",
+   "pages": "868-988",
+   "pmid": "99130002",
+   "doi": "10.0000/ped.11413.2"
+  },
+  "title": "Effect of well-child visits on communication skills in adults in a free clinic network"
+ },
+ "pub023": {
+  "role": "et_al",
+  "official": {
+   "title": "Well-child visits and bedside teaching in a multicenter cohort in an academic emergency department",
+   "authors": [
+    "Yilmaz PM",
+    "Varga PJ",
+    "Iwasaki N",
+    "Kristiansen I",
+    "Gallagher A",
+    "Larsen DA",
+    "Brandt RJ",
+    "Gallagher P"
+   ],
+   "journal": "Pediatrics",
+   "journal_abbrev": "Pediatrics",
+   "year": 2026,
+   "volume": "313",
+   "issue": "8",
+   "pages": "626-969",
+   "doi": "10.0000/ped.11413.3",
+   "pmid": "99130003"
+  },
+  "expect": {
+   "authors": [
+    "Yilmaz PM",
+    "Varga PJ",
+    "Iwasaki N",
+    "Kristiansen I",
+    "Gallagher A",
+    "Larsen DA",
+    "Brandt RJ",
+    "Gallagher P"
+   ]
+  },
+  "source": {
+   "year": 2026,
+   "volume": "313",
+   "issue": "8",
+   "pages": "626-969",
+   "pmid": "99130003",
+   "doi": "10.0000/ped.11413.3"
+  },
+  "title": "Well-child visits and bedside teaching in a multicenter cohort in an academic emergency department"
+ },
+ "pub024": {
+  "role": "preprint_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2018,
+   "volume": "228",
+   "issue": "6",
+   "pages": "382-919",
+   "pmid": "99130004",
+   "doi": "10.0000/ped.11413.4"
+  },
+  "title": "A randomized trial of well-child visits for bedside teaching during heat waves"
+ },
+ "pub025": {
+  "role": "near_miss",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2024,
+   "volume": "168",
+   "issue": "7",
+   "pages": "535-914",
+   "pmid": "99130005",
+   "doi": "10.0000/ped.11413.5"
+  },
+  "title": "Milestones: a retrospective analysis of communication skills at a safety-net hospital"
+ },
+ "pub026": {
+  "role": "erratum",
+  "official": {
+   "title": "Predictors of communication skills after simulation using statewide registry data",
+   "authors": [
+    "Kristiansen I",
+    "Carvalho CA",
+    "Uribe T",
+    "Mbeki JJ"
+   ],
+   "journal": "Academic Pediatrics",
+   "journal_abbrev": "Acad Pediatr",
+   "year": 2016,
+   "volume": "68",
+   "issue": "8",
+   "pages": "115-905",
+   "doi": "10.0000/ped.11413.6",
+   "pmid": "99130006"
+  },
+  "expect": {},
+  "source": {
+   "year": 2016,
+   "volume": "68",
+   "issue": "8",
+   "pages": "115-905",
+   "pmid": "99130006",
+   "doi": "10.0000/ped.11413.6"
+  },
+  "title": "Predictors of communication skills after simulation using statewide registry data"
+ },
+ "pub027": {
+  "role": "absent",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2018,
+   "volume": "106",
+   "issue": "9",
+   "pages": "593-927",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "A randomized trial of communication skills for asthma education in a pragmatic cluster trial"
+ },
+ "pub028": {
+  "role": "scholar_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2023,
+   "volume": "57",
+   "issue": "3",
+   "pages": "516-942",
+   "pmid": "99130008",
+   "doi": "10.0000/ped.11413.8"
+  },
+  "title": "A randomized trial of bedside teaching for communication skills in a sibling cohort"
+ },
+ "pub029": {
+  "role": "exact",
+  "official": {
+   "title": "Validation of a resident feedback score for bedside teaching after a health system merger",
+   "authors": [
+    "Gunawardena P",
+    "Yilmaz KA",
+    "Mbeki JJ",
+    "Achebe RA",
+    "Iwasaki N",
+    "Szabo NJ",
+    "Castellano KJ",
+    "Kristiansen I",
+    "Yilmaz AJ"
+   ],
+   "journal": "Pediatrics",
+   "journal_abbrev": "Pediatrics",
+   "year": 2017,
+   "volume": "199",
+   "issue": "4",
+   "pages": "445-995",
+   "doi": "10.0000/ped.11413.9",
+   "pmid": "99130009"
+  },
+  "expect": {},
+  "source": {
+   "year": 2017,
+   "volume": "199",
+   "issue": "4",
+   "pages": "445-995",
+   "pmid": "99130009",
+   "doi": "10.0000/ped.11413.9"
+  },
+  "title": "Validation of a resident feedback score for bedside teaching after a health system merger"
+ },
+ "pub030": {
+  "role": "chapter_doi",
+  "official": {
+   "title": "Bedside teaching",
+   "authors": [
+    "Kristiansen I",
+    "Gallagher A"
+   ],
+   "year": 2024,
+   "pages": "293-319",
+   "doi": "10.0000/chap.213.1",
+   "journal": "",
+   "volume": "",
+   "issue": "",
+   "pmid": ""
+  },
+  "expect": {
+   "doi": "10.0000/chap.213.1"
+  },
+  "title": "Bedside teaching",
+  "source": {
+   "year": 2024,
+   "volume": null,
+   "issue": null,
+   "pages": "293-319",
+   "pmid": null,
+   "doi": null
+  }
+ },
+ "pres:tal033": {
+  "role": "abstract",
+  "title": "Milestones and communication skills: what we have learned",
+  "expect": {
+   "doi": "10.0000/abs.213.7"
+  }
+ },
+ "_pages": {
+  "https://pubmed.ncbi.nlm.nih.gov/99130000/": {
+   "year": "2018",
+   "volume": "34",
+   "issue": "1",
+   "pages": "391-400",
+   "pmid": "99130000",
+   "doi": "10.0000/ped.11413.0"
+  },
+  "https://doi.org/10.0000/ped.11413.0": {
+   "volume": "34",
+   "issue": "1",
+   "pages": "391-400",
+   "year": "2018",
+   "doi": "10.0000/ped.11413.0"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99130001/": {
+   "year": "2024",
+   "volume": "285",
+   "issue": "2",
+   "pages": "599-966",
+   "pmid": "99130001",
+   "doi": "10.0000/ped.11413.1"
+  },
+  "https://doi.org/10.0000/ped.11413.1": {
+   "volume": "285",
+   "issue": "2",
+   "pages": "599-966",
+   "year": "2024",
+   "doi": "10.0000/ped.11413.1"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99130002/": {
+   "year": "2017",
+   "volume": "144",
+   "issue": "8",
+   "pages": "868-988",
+   "pmid": "99130002",
+   "doi": "10.0000/ped.11413.2"
+  },
+  "https://doi.org/10.0000/ped.11413.2": {
+   "volume": "144",
+   "issue": "8",
+   "pages": "868-988",
+   "year": "2017",
+   "doi": "10.0000/ped.11413.2"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99130003/": {
+   "year": "2026",
+   "volume": "313",
+   "issue": "8",
+   "pages": "626-969",
+   "pmid": "99130003",
+   "doi": "10.0000/ped.11413.3"
+  },
+  "https://doi.org/10.0000/ped.11413.3": {
+   "volume": "313",
+   "issue": "8",
+   "pages": "626-969",
+   "year": "2026",
+   "doi": "10.0000/ped.11413.3"
+  },
+  "https://www.medrxiv.org/content/10.1101/2017.05.13.240213v1": {
+   "year": "2017",
+   "doi": "10.1101/2017.05.13.240213"
+  },
+  "https://scholar.google.com/scholar?cluster=21340715": {},
+  "https://pubmed.ncbi.nlm.nih.gov/99802135/": {
+   "year": "2024",
+   "volume": "171",
+   "issue": "7",
+   "pages": "636-645",
+   "pmid": "99802135",
+   "doi": "10.0000/alt.213.5"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99130006/": {
+   "year": "2016",
+   "volume": "68",
+   "issue": "8",
+   "pages": "115-905",
+   "pmid": "99130006",
+   "doi": "10.0000/ped.11413.6"
+  },
+  "https://doi.org/10.0000/ped.11413.6": {
+   "volume": "68",
+   "issue": "8",
+   "pages": "115-905",
+   "year": "2016",
+   "doi": "10.0000/ped.11413.6"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99902136/": {
+   "year": "2016",
+   "volume": "68",
+   "issue": "8",
+   "pages": "515",
+   "pmid": "99902136"
+  },
+  "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=x2138": {
+   "volume": "68",
+   "pages": "523-535",
+   "year": "2023"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99130009/": {
+   "year": "2017",
+   "volume": "199",
+   "issue": "4",
+   "pages": "445-995",
+   "pmid": "99130009",
+   "doi": "10.0000/ped.11413.9"
+  },
+  "https://doi.org/10.0000/ped.11413.9": {
+   "volume": "199",
+   "issue": "4",
+   "pages": "445-995",
+   "year": "2017",
+   "doi": "10.0000/ped.11413.9"
+  },
+  "https://doi.org/10.0000/chap.213.1": {
+   "year": "2024",
+   "pages": "293-319",
+   "doi": "10.0000/chap.213.1"
+  },
+  "https://meetings.example.org/213/abstracts/21307": {
+   "doi": "10.0000/abs.213.7"
+  }
+ }
+}

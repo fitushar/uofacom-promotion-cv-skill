@@ -26,8 +26,9 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
+import check_citations as cc  # noqa: E402
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -194,6 +195,8 @@ class Builder:
         self.variant_strings = sorted({v for v in variants if isinstance(v, str) and v.strip()}, key=len, reverse=True)
         self.sections = {s["key"]: s for s in fmt["sections"]}
         self.seen_candidate_in_pubs = 0
+        self.cite = []  # (section key, title, decision) for the citation check
+        self.apply_citation_checks()
 
         dossier = cv.get("dossier") if isinstance(cv.get("dossier"), dict) else {}
         now = today()
@@ -223,6 +226,96 @@ class Builder:
         self.collab_floor = sub_idx - fmt["collaborators"]["window_months"]
 
     window_seen = None
+
+    def apply_citation_checks(self):
+        """Compare each item with the record the AI found online; apply certain corrections."""
+        vs = list(self.variant_strings) + [self.cand.get("full_name") or ""]
+        for key in ("publications", "presentations"):
+            for it in self.cv.get(key, []):
+                if "check" in it and not isinstance(it["check"], dict):
+                    self.warnings.append(f"'check' in {key} must be an object with 'searched' and 'record'; ignored.")
+                    it.pop("check")
+                if key == "presentations" and "check" not in it:
+                    continue
+                kind = "presentation" if key == "presentations" else (it.get("category") or "journal_article")
+                res = cc.decide(it, kind, vs)
+                if res["status"] == "not_found" and str(it.get("status", "")).lower() in ("accepted", "in press", "in_press"):
+                    res["notes"] = res["notes"] + ["accepted, so it may not be indexed yet"]
+                if res["status"] == "corrected":
+                    for f, v in res["new"].items():
+                        it[f] = v
+                    if res["mentees"] is not None:
+                        it["mentee_authors"] = res["mentees"]
+                    for v in res["extra_variants"]:
+                        if norm_name(v):
+                            self.variants.add(norm_name(v))
+                self.cite.append((key, it.get("title") or it.get("text") or "", res))
+
+    def citation_summary(self):
+        """(At-a-glance clause, report lines) for the citation check."""
+        pubs = [(t, r) for k, t, r in self.cite if k == "publications"]
+        pres = [(t, r) for k, t, r in self.cite if k == "presentations"]
+        n_pres_total = len(self.cv.get("presentations", []))
+        if not pubs and not pres:
+            return "", []
+
+        def count(rows, *sts):
+            return sum(1 for _, r in rows if r["status"] in sts)
+
+        checked = count(pubs, "matched", "corrected", "possible", "unconfirmed", "not_found")
+        glance = (f"; citations: {checked} of {len(pubs)} checked online ({count(pubs, 'corrected')} corrected, "
+                  f"{count(pubs, 'possible', 'unconfirmed')} to confirm, {count(pubs, 'not_found')} not found)")
+        if checked or pres:
+            intro = ("Citations were compared with the official record of the same work (PubMed, Europe PMC, "
+                     "Crossref, or the journal's or meeting's own page). A citation was changed only when the title, "
+                     "first author, year and the candidate's name all matched. Every change is listed here, old "
+                     "value then new, so it can be undone in the Word file.")
+        else:
+            intro = ("No citation was checked online this time (the app had no web access, or the check was not "
+                     "run). Compare each citation with PubMed or the journal's page, or ask the app to check them.")
+        L = ["## Citation check", "", intro, ""]
+
+        def src(r):
+            return f" ({r['source']}: {r['link']})" if r["link"] else (f" ({r['source']})" if r["source"] else "")
+
+        def fmt_change(c):
+            f, old, new = c
+            f = {"doi": "DOI", "pmid": "PMID", "pmcid": "PMCID", "published_in": "published in"}.get(f, f)
+            if old in ("", None):
+                return f"{f} added: {new}"
+            return f"{f} {old} → {new}"
+
+        rows = pubs + pres
+        corrected = [(t, r) for t, r in rows if r["status"] == "corrected"]
+        L += [f"**Corrected from the official record ({len(corrected)})**", ""]
+        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in corrected] or ["None."]
+        possible = [(t, r) for t, r in rows if r["status"] in ("possible", "unconfirmed")]
+        L += ["", f"**To confirm: a likely match was found but nothing was changed ({len(possible)})**", ""]
+        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(r["notes"]) + ". If it is the same work, correct the "
+              "citation by hand." for t, r in possible] or ["None."]
+        nf = [(t, r) for t, r in pubs if r["status"] == "not_found"]
+        L += ["", f"**Not found in the sources searched ({len(nf)})**", ""]
+        L += [f"- {short(t, 80)}" + (f" ({'; '.join(r['notes'])})" if r["notes"] else "") for t, r in nf] or ["None."]
+        if nf:
+            L += ["", "Not every paper is indexed, especially older, non-English or non-medical ones. Check these "
+                  "against the journal's page or the PDF."]
+        nc = [(t, r) for t, r in pubs if r["status"] == "not_checked"]
+        L += ["", f"**Not checked online ({len(nc)})**", ""]
+        L += [f"- {short(t, 80)}" for t, r in nc] or ["None."]
+        L += ["", f"Matched with no change needed: {count(pubs, 'matched')} publication(s)."]
+        if pres or n_pres_total:
+            tail = ("Most talks and posters are not indexed anywhere, so not finding them is normal; check their "
+                    "titles, meetings, places and dates yourself.")
+            if not pres:
+                L += ["", f"Presentations and abstracts: none looked up online ({n_pres_total} on the CV). " + tail]
+            else:
+                L += ["", f"Presentations and abstracts: {count(pres, 'matched', 'corrected')} confirmed online "
+                      f"({count(pres, 'corrected')} corrected, listed above), {count(pres, 'not_found')} not found "
+                      f"online, {n_pres_total - len(pres)} not looked up. " + tail]
+        if any(r["status"] == "corrected" and "authors" in r["new"] for _, r in pubs):
+            self.rep.info.append("Some author lists were corrected from the official record; the collaborator table "
+                                 "is built from these lists, so it reflects the corrections.")
+        return glance, L + [""]
 
     def validate(self):
         """Wrong types become report items instead of crashes."""
@@ -736,13 +829,21 @@ class Builder:
                 if scope is None:
                     self.rep.please_check("Presentations", f"{len(sg)} presentation(s) have no regional/national/international scope.")
                 for _, s, it in sg:
-                    runs = [(f"“{it.get('title', '').strip()}”", {"b": False})]
+                    runs = []
+                    if has(it, "authors") and isinstance(it["authors"], list):
+                        a_runs, _found = self.author_runs(it["authors"], it.get("mentee_authors"))
+                        runs += a_runs + [". "]
+                    runs.append((f"“{it.get('title', '').strip()}”", {"b": False}))
                     runs.append(f". {it.get('meeting', '')}")
                     if has(it, "location"):
                         runs.append(f", {it['location']}")
                     runs.append(".")
                     if has(it, "role"):
                         runs.append(f" {it['role']}.")
+                    if has(it, "published_in"):
+                        runs.append(f" {str(it['published_in']).rstrip('.')}.")
+                    if has(it, "doi"):
+                        runs.append(f" doi:{cc.doi_norm(it['doi'])}.")
                     self.dated(s.my() if s else "", runs)
 
     # ---- grants -------------------------------------------------------------
@@ -991,8 +1092,10 @@ def write_report(path, cv, fmt, b, rep):
         names = ", ".join(fmt_s["title"] for fmt_s in fmt["sections"] if fmt_s["key"] in b.limited)
         lines.append(f"- **Time limit:** {names} include items from {ws.my()} onward. {fmt['time_limit']['description']}")
     n_check = len(cv.get("flags", [])) + len(rep.check)
+    cite_glance, cite_lines = b.citation_summary()
     lines.append(f"- **At a glance:** {len(rep.must)} must fix; {n_check} to check (flagged plus please check); "
-                 f"{len(rep.excluded)} left off for the time limit; {len(cv.get('not_on_cv', []))} moved off the CV")
+                 f"{len(rep.excluded)} left off for the time limit; {len(cv.get('not_on_cv', []))} moved off the CV"
+                 + cite_glance)
     lines += ["", "A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.", ""]
 
     def block(title, items, fmt_item):
@@ -1005,6 +1108,7 @@ def write_report(path, cv, fmt, b, rep):
     lines += block("Flagged while reading the original CV", model_flags,
                    lambda f: f"- **{f.get('section', '?')}:** {f.get('issue', '')}" + (f" ({short(f['item'])})" if f.get("item") else ""))
     lines += block("Please check", rep.check, lambda x: f"- **{x[0]}:** {x[1]}")
+    lines += cite_lines
     lines += block("Left off the CV: outside the time limit", rep.excluded,
                    lambda x: f"- **{x[0]}:** {short(x[1], 120)}")
     lines += block("Not CV content: belongs in another dossier section", cv.get("not_on_cv", []),
@@ -1052,6 +1156,8 @@ def write_report_docx(text, path, title):
             doc.heading(line[2:], 1)
         elif line.startswith("## "):
             doc.heading(line[3:], 2)
+        elif line.startswith("### "):
+            doc.heading(line[4:], 3)
         elif line.startswith("- "):
             doc.paragraph(["\u2022", "\t"] + _md_runs(line[2:]), left_in=0.3, hanging_in=0.3, tab_in=0.3)
         elif line.strip():

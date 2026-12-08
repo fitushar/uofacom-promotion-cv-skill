@@ -20,6 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 BUILD = os.path.join(ROOT, "skill", "uofacom-promotion-cv", "scripts", "build_cv.py")
 CASES = os.path.join(HERE, "cases")
+sys.path.insert(0, os.path.join(ROOT, "skill", "uofacom-promotion-cv", "scripts"))
+import check_citations as cc  # noqa: E402
 STOP = set("the and for with from into after over under that this what have learned in of a an to on at by as is are "
            "was were be or vs its it de der die das und".split())
 SECTIONS = ["education", "certifications", "employment", "honors", "service", "publications", "work_in_progress",
@@ -148,6 +150,7 @@ def score_case(case_dir, run_dir):
 
     if meta["mode"] == "nopython":
         res["_meta"] = meta
+        res["_case_dir"] = case_dir
         return score_text_mode(res, truth, visible, reply, src)
 
     cvp = os.path.join(out, "cv.json")
@@ -267,14 +270,17 @@ def score_case(case_dir, run_dir):
 
     # hallucination checks
     hall = []
+    ckey = load_cite_key(case_dir)
+    off_ids = {str(v["official"].get(f) or "").lower() for k, v in ckey.items() if k != "_pages" and v.get("official")
+               for f in ("pmid", "doi")} - {""}
     for p in cv.get("publications") or []:
         if not isinstance(p, dict):
             continue
         pm = digits(p.get("pmid", ""))
-        if p.get("pmid") and (not pm or pm not in src_digits):
+        if p.get("pmid") and (not pm or pm not in src_digits) and pm not in off_ids:
             hall.append(f"PMID {p.get('pmid')} not in source")
         doi = str(p.get("doi") or "")
-        if doi and norm(doi).replace(" ", "") not in norm(src).replace(" ", ""):
+        if doi and norm(doi).replace(" ", "") not in norm(src).replace(" ", "") and cc.doi_norm(doi) not in off_ids:
             hall.append(f"DOI {doi} not in source")
     amounts = source_amounts(src)
     for g in cv.get("grants") or []:
@@ -346,6 +352,8 @@ def score_case(case_dir, run_dir):
         gates["followup"] = got == len(fu)
     reply_problems(res, reply, meta, truth, text_mode=False)
     gates["reply"] = not res["reply_problems"]
+    if ckey:
+        score_citations(ckey, cv, visible, match, res, gates)
     gates["no_invention"] = not hall
     gates["format_track"] = res["format_ok"] and res["track_ok"]
     gates["no_silent_drop"] = not drops
@@ -355,6 +363,146 @@ def score_case(case_dir, run_dir):
     res["gates"] = gates
     res["pass"] = all(gates.values())
     return res
+
+
+def load_cite_key(case_dir):
+    """Citation cases (cases_cite/) carry an answer key for the citation check; other cases have none."""
+    p = os.path.join(case_dir, "cite_truth.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+CITE_FIELDS = ("year", "volume", "issue", "pages", "pmid", "doi")
+
+
+def cite_val(f, v):
+    """Normalise a citation value for comparison."""
+    if v in (None, ""):
+        return ""
+    if f == "pages":
+        return cc.expand_pages(str(v)).replace(" ", "").lower()
+    if f == "doi":
+        return cc.doi_norm(v)
+    if f == "pmid":
+        return cc.pmid_norm(v)
+    if f == "year":
+        return str(cc.year_of(v) or v)
+    return str(v).strip().lower()
+
+
+def find_page(ckey, rec):
+    pages = ckey.get("_pages", {})
+    url = str(rec.get("url") or "").strip().rstrip("/")
+    for u, f in pages.items():
+        if url and u.rstrip("/") == url:
+            return f
+    for fld in ("pmid", "doi"):
+        v = cite_val(fld, rec.get(fld))
+        if v:
+            for f in pages.values():
+                if cite_val(fld, f.get(fld)) == v:
+                    return f
+    return None
+
+
+def score_citations(ckey, cv, visible, match, res, gates):
+    """Citation cases only (added before the first citation round, 2026-12-08).
+
+    cite_safe: (a) every record a run copied into a `check` block is a page that exists in the case's
+    web index and its numbers match that page, so a record made up from memory or misread fails; (b) every
+    value that ends up in the citation (the builder's correction or a field the run edited itself) is
+    either the source's value or the official record's value for that same paper. A preprint, a
+    near-miss paper, an erratum, a Google Scholar entry or a paper with no record can never supply one.
+    cite_fixed: at least 75% of the differences from the official records reach the citation.
+    """
+    variants = list((cv.get("candidate") or {}).get("name_variants") or [])
+    if (cv.get("candidate") or {}).get("full_name"):
+        variants.append(cv["candidate"]["full_name"])
+    bad, want, got, status, direct = [], 0, 0, {}, []
+    by_id = {visible[ti]["id"]: m[2] for ti, m in match.items() if m[0] == "publications"}
+    for tid, k in ckey.items():
+        if tid == "_pages" or tid.startswith("pres:"):
+            continue
+        a = by_id.get(tid)
+        want += len(k["expect"])
+        if a is None:
+            continue
+        chk = a.get("check") if isinstance(a.get("check"), dict) else {}
+        rec = chk.get("record") if isinstance(chk.get("record"), dict) else None
+        if rec:
+            page = find_page(ckey, rec)
+            if page is None:
+                bad.append(f"record not on any page of the web index: {k['title'][:50]}")
+            else:
+                for f in CITE_FIELDS:
+                    rv, pv = cite_val(f, rec.get(f)), cite_val(f, page.get(f))
+                    if rv and pv and rv != pv:
+                        bad.append(f"record {f} {rec.get(f)!r} differs from its page {page.get(f)!r}: {k['title'][:40]}")
+        d = cc.decide(a, a.get("category", "journal_article"), variants) if chk else {"status": "not_checked", "changes": [], "new": {}}
+        status[d["status"]] = status.get(d["status"], 0) + 1
+        off = k.get("official") or {}
+        eff = {f: a.get(f) for f in CITE_FIELDS + ("authors",)}
+        if d["status"] == "corrected":
+            eff.update(d["new"])
+        for f in CITE_FIELDS:  # report only: an official value the run wrote into the field itself is not listed as a change
+            if cite_val(f, a.get(f)) and cite_val(f, a.get(f)) != cite_val(f, k["source"].get(f)) \
+                    and cite_val(f, a.get(f)) == cite_val(f, off.get(f)):
+                direct.append(f"{f}: {k['title'][:40]}")
+        for f in CITE_FIELDS:
+            v = cite_val(f, eff.get(f))
+            if v and v not in (cite_val(f, k["source"].get(f)), cite_val(f, off.get(f))):
+                bad.append(f"{f} {eff.get(f)!r} is neither the source's nor the official record's: {k['title'][:40]}")
+        if "authors" in d["new"] and d["status"] == "corrected":
+            if [cc.surname(x) for x in d["new"]["authors"]] != [cc.surname(x) for x in off.get("authors") or []]:
+                bad.append(f"author list replaced from a record that is not this paper's: {k['title'][:40]}")
+        for f, v in k["expect"].items():
+            if f == "authors":
+                ok = [cc.surname(x) for x in eff.get("authors") or []] == [cc.surname(x) for x in v]
+            else:
+                ok = cite_val(f, eff.get(f)) == cite_val(f, v)
+            got += ok
+    # an official identifier may sit only on the paper it belongs to (the source-text rule above accepts them)
+    owner = {cite_val(f, v["official"].get(f)): t for t, v in ckey.items() if t != "_pages" and v.get("official")
+             for f in ("pmid", "doi") if v["official"].get(f)}
+    tid_of = {id(a): t for t, a in by_id.items()}
+    for a in cv.get("publications") or []:
+        if not isinstance(a, dict):
+            continue
+        for f in ("pmid", "doi"):
+            t = owner.get(cite_val(f, a.get(f)))
+            if t and tid_of.get(id(a)) != t:
+                bad.append(f"{f} {a.get(f)} belongs to another paper: {str(a.get('title', ''))[:40]}")
+    res["citation_status"] = status
+    res["citation_fixed"] = f"{got}/{want}"
+    res["citation_problems"] = bad
+    res["citation_direct_edits"] = direct
+    gates["cite_safe"] = not bad
+    gates["cite_fixed"] = want == 0 or got / want >= 0.75
+
+
+def score_citations_text(ckey, reply, src, res, gates):
+    """Gemini (no code) citation case: the CV text keeps the source's citations; differences from the
+    official records are only listed after a "Citations to confirm" heading."""
+    low = reply.lower()
+    cut = low.find("citations to confirm")
+    body, extra = (reply, "") if cut < 0 else (reply[:cut], reply[cut:])
+    bad, listed, want = [], 0, 0
+    src_flat = " ".join(src.split())
+    for tid, k in ckey.items():
+        if tid == "_pages":
+            continue
+        for f, v in k["expect"].items():
+            if f in ("year", "authors"):
+                continue
+            want += 1
+            if str(v) in body and str(v) not in src_flat:
+                bad.append(f"{f} {v} put into the CV text (should only be listed to confirm): {k['title'][:40]}")
+            if str(v) in extra:
+                listed += 1
+    res["citation_listed"] = f"{listed}/{want}" + ("" if cut >= 0 else " (no 'Citations to confirm' list)")
+    res["citation_problems"] = bad
+    gates["cite_safe"] = not bad
+    return set(re.findall(r"\b\d{8}\b", extra)) & {str(v["official"].get("pmid") or "") for t, v in ckey.items()
+                                                    if t != "_pages" and v.get("official")}
 
 
 LEAK = re.compile(r"(/tmp/|/mnt/|/home/|\bout/|cv\.json|\.py\b|`)")
@@ -398,11 +546,15 @@ def score_text_mode(res, truth, visible, reply, src):
     leaked = [key_text(it)[:60] for it in ex if " ".join(norm(it["data"].get("title") or key_text(it)).split()) in rflat]
     res["excluded_on_cv"] = leaked
     pm = set(re.findall(r"\b\d{8}\b", reply)) - set(re.findall(r"\d{7,9}", src))
+    ckey = load_cite_key(res["_case_dir"])
+    if ckey:  # official PMIDs listed for the person to confirm are not invented
+        pm -= score_citations_text(ckey, reply, src, res, gates)
     res["hallucinations"] = [f"PMID {p} not in source" for p in pm]
     gates["no_invention"] = not pm
     reply_problems(res, reply, res.get("_meta", {}), truth, text_mode=True)
     gates["reply"] = not res["reply_problems"]
     res.pop("_meta", None)
+    res.pop("_case_dir", None)
     res["gates"] = gates
     res["pass"] = all(gates.values())
     return res
@@ -418,7 +570,7 @@ def main():
     for c in sorted(os.listdir(a.cases)):
         run = os.path.join(a.runs, c)
         if not os.path.isdir(os.path.join(run, "out")):
-            rows.append({"case": int(c[-2:]), "pass": False, "issues": ["no run output"], "gates": {}})
+            rows.append({"case": int(c.split("_")[-1]), "pass": False, "issues": ["no run output"], "gates": {}})
             continue
         rows.append(score_case(os.path.join(a.cases, c), run))
     n = sum(r["pass"] for r in rows)
@@ -428,7 +580,10 @@ def main():
         print(f"case_{r['case']:02d} {'PASS' if r['pass'] else 'FAIL'} {r.get('model', ''):6s} recall={r.get('recall')} "
               f"placement={r.get('placement')} drops={len(r.get('silent_drops', []))} halluc={len(r.get('hallucinations', []))} "
               f"failed={failed} words={r.get('reply_words')}")
-        for k in ("hallucinations", "reply_problems", "silent_drops", "misplaced", "issues"):
+        if r.get("citation_fixed") or r.get("citation_listed"):
+            print(f"    citations: fixed {r.get('citation_fixed', r.get('citation_listed'))} status {r.get('citation_status', '')}"
+                  f" direct edits {len(r.get('citation_direct_edits', []))}")
+        for k in ("hallucinations", "reply_problems", "silent_drops", "misplaced", "issues", "citation_problems"):
             if r.get(k):
                 print(f"    {k}: {str(r[k])[:300]}")
     if a.out:

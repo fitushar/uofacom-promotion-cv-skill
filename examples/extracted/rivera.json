@@ -278,7 +278,13 @@
       "publisher_location": "Philadelphia",
       "year": 2021,
       "pages": "45-68",
-      "source_heading": "Publications (most recent first)"
+      "source_heading": "Publications (most recent first)",
+      "check": {
+        "searched": [
+          "PubMed",
+          "Crossref"
+        ]
+      }
     },
     {
       "category": "journal_article",
@@ -310,7 +316,30 @@
       "volume": "20",
       "issue": "3",
       "pages": "301-309",
-      "source_heading": "Publications (most recent first)"
+      "source_heading": "Publications (most recent first)",
+      "check": {
+        "searched": [
+          "PubMed"
+        ],
+        "record": {
+          "source": "PubMed",
+          "type": "Journal Article",
+          "title": "Reducing gadolinium use in routine follow-up of meningioma.",
+          "authors": [
+            "Rivera JA",
+            "Gomez T",
+            "Shah K"
+          ],
+          "journal": "Journal of the American College of Radiology",
+          "year": 2023,
+          "volume": "20",
+          "issue": "3",
+          "pages": "301-309",
+          "doi": "10.0000/ex.jacr.2023.3",
+          "pmid": "99100003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/99100003/"
+        }
+      }
     },
     {
       "category": "journal_article",
@@ -345,7 +374,31 @@
       "pages": "e241122",
       "doi": "10.0000/ex.radiol.2025.1",
       "pmid": "99100001",
-      "source_heading": "Publications (most recent first)"
+      "source_heading": "Publications (most recent first)",
+      "check": {
+        "searched": [
+          "PubMed"
+        ],
+        "record": {
+          "source": "PubMed",
+          "type": "Journal Article",
+          "title": "Automated triage of non-contrast head CT for intracranial hemorrhage: a prospective multicenter evaluation.",
+          "authors": [
+            "Rivera JA",
+            "Okafor N",
+            "Lindqvist E",
+            "Patel R"
+          ],
+          "journal": "Radiology",
+          "year": 2025,
+          "volume": "314",
+          "issue": "2",
+          "pages": "e241122",
+          "doi": "10.0000/ex.radiol.2025.1",
+          "pmid": "99100001",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/99100001/"
+        }
+      }
     },
     {
       "category": "journal_article",

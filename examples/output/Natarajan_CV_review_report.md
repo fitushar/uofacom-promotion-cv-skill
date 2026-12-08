@@ -1,11 +1,11 @@
 # Review report: Priya S. Natarajan, PhD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)
-- **Generated:** 2026-12-06 by build_cv.py 1.3.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.4.0 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Medical Imaging since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
-- **At a glance:** 10 must fix; 29 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV
+- **At a glance:** 10 must fix; 29 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV; citations: 0 of 7 checked online (0 corrected, 0 to confirm, 0 not found)
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
@@ -56,6 +56,36 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Submitted Grants:** Proposed project period not stated: R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Add if known: ua amount, department amount: Research Scholar Grant Equitable AI for dense-breast screening
 - **Submitted Grants:** Proposed project period not stated: Research Scholar Grant Equitable AI for dense-breast screening
+
+## Citation check
+
+No citation was checked online this time (the app had no web access, or the check was not run). Compare each citation with PubMed or the journal's page, or ask the app to check them.
+
+**Corrected from the official record (0)**
+
+None.
+
+**To confirm: a likely match was found but nothing was changed (0)**
+
+None.
+
+**Not found in the sources searched (0)**
+
+None.
+
+**Not checked online (7)**
+
+- Compressed sensing DCE-MRI of the breast
+- Self-supervised denoising for low-dose PET
+- Federated learning for prostate MRI segmentation across five sites
+- Uncertainty-aware lesion detection in breast MRI
+- Foundation model for multi-sequence MRI
+- Prospective deployment of AI-assisted breast MRI triage
+- Reconstruction Methods in Quantitative MRI
+
+Matched with no change needed: 0 publication(s).
+
+Presentations and abstracts: none looked up online (6 on the CV). Most talks and posters are not indexed anywhere, so not finding them is normal; check their titles, meetings, places and dates yourself.
 
 ## Left off the CV: outside the time limit (1)
 

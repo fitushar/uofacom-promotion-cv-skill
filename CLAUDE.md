@@ -51,6 +51,13 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
 - Statements of fact need a source. `co_pis: []` or missing = unknown (must fix); only `"none"` prints
   None. The no-collaborators sentence needs `dossier.collaborators_confirmed_none: true`, which the AI
   sets only after the user confirms.
+- Citation check (`scripts/check_citations.py`, 1.4.0): the AI only finds a record and copies it into the
+  item's `check` block; `decide()` alone decides what changes. Corrections come only from authoritative
+  sources (PubMed, Europe PMC, Crossref, DOI, publisher/journal/meeting pages); finders (Google Scholar,
+  Semantic Scholar, OpenAlex, ResearchGate, web search) give "unconfirmed" at most. A certain match needs
+  same title, year ±1, same first author, the candidate in the record, a fitting record type and a link.
+  Preprints, meeting abstracts and errata never replace an article. Every change is listed in the checklist.
+  The lookup sends only titles, DOIs, PMIDs and surnames, never the user's email.
 - Keep SKILL.md and `chat-app-setup/PROJECT_INSTRUCTIONS.txt` in step; both carry the version number.
 - Completeness check: `source_inventory` (entries per heading of the main CV, written once before sorting)
   vs items tagged `source_heading` (flags with `not_placed: true` count too). A shortfall is a plain-words
@@ -76,7 +83,6 @@ annotations: "numbered, in chronological order from earliest publication").
 - Pilot on 5–10 real CVs (with permission, never committed); measure time saved and error rate.
 - Try the ChatGPT Project and Gemini Gem setups in the real apps (simulated runs passed); update
   `chat-app-setup/README.md`.
-- Optional PubMed lookup for missing PMIDs (as flags, user-confirmed).
 - More formats as extra `formats/*.json` (e.g. NIH biosketch).
 
 ## Rule sources (checked 2026-12-06; the old facultyaffairs.medicine.arizona.edu links are dead)

@@ -1,0 +1,38 @@
+{
+ "id": 201,
+ "model": "haiku",
+ "mode": "skill",
+ "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+ "format": "clinical",
+ "track": "clinical",
+ "traps": [
+  "newest_first",
+  "talks_in_service",
+  "teaching_mixed",
+  "et_al",
+  "abbrev_journals"
+ ],
+ "files": [
+  [
+   "Arenas_CV_2026.docx",
+   "docx"
+  ]
+ ],
+ "ask_allowed": true,
+ "followup": false,
+ "counts": {
+  "education": 4,
+  "employment": 3,
+  "certifications": 2,
+  "honors": 4,
+  "service": 7,
+  "publications": 11,
+  "presentations": 10,
+  "grants": 3,
+  "not_on_cv": 2,
+  "media": 0,
+  "work_in_progress": 0
+ },
+ "excluded": 7,
+ "web": true
+}

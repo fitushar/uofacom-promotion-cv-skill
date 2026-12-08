@@ -13,7 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SKILL = os.path.join(ROOT, "skill", "uofacom-promotion-cv")
-FLAT = ["scripts/build_cv.py", "scripts/docx_writer.py", "formats/clinical.json", "formats/non_clinical.json",
+FLAT = ["scripts/build_cv.py", "scripts/docx_writer.py", "scripts/check_citations.py", "formats/clinical.json", "formats/non_clinical.json",
         "references/cv_schema.md", "references/guidelines_summary.md"]
 
 APP = {
@@ -39,6 +39,21 @@ Simulation rules:
 - Write your chat message to the user, exactly as they would see it, in {S}/out/reply.md.
 - When finished, answer me with the single word DONE."""
 
+WEB_RULE = ("- Do not open any other folder. This app has web search, and it is your only internet access: run "
+            "`python3 {W} search \"<words>\"` to search the web and `python3 {W} open <url>` to read a page (a link from "
+            "the results, a doi.org link, or a PubMed or Google Scholar search link). Use it as you would use the app's web "
+            "search tool. Do not read the tool's own files, and do not use curl, wget or any other network access.{X}")
+NOWEB = "- Work only inside {S}. Do not open any other folder and do not search the web."
+OFFLINE = "http://127.0.0.1:9/"  # the sandbox's script copy cannot reach the internet, as in ChatGPT's sandbox
+
+
+def cut_internet(path):
+    import re
+    s = open(path, encoding="utf-8").read()
+    s2 = re.sub(r'^(EUTILS|EUROPEPMC|CROSSREF|OPENALEX) = "https://[^"]+"', lambda m: f'{m.group(1)} = "{OFFLINE}"', s, flags=re.M)
+    assert s2.count(OFFLINE) == 4, path
+    open(path, "w", encoding="utf-8").write(s2)
+
 
 def main():
     rd = os.path.abspath(sys.argv[1])
@@ -63,8 +78,21 @@ def main():
             for rel in FLAT:
                 shutil.copy(os.path.join(SKILL, rel), os.path.join(S, "project"))
             shutil.copy(os.path.join(ROOT, "chat-app-setup", "PROJECT_INSTRUCTIONS.txt"), os.path.join(S, "project"))
-        briefs[c] = {"model": meta["model"], "followup": meta.get("followup", False),
-                     "brief": BRIEF.format(app=APP[meta["mode"]].format(S=S), S=S)}
+        brief = BRIEF.format(app=APP[meta["mode"]].format(S=S), S=S)
+        web = os.path.join(cd, "web_index.json")
+        if os.path.exists(web):
+            W = os.path.join(rd, "_web", c)
+            os.makedirs(W, exist_ok=True)
+            shutil.copy(web, os.path.join(W, "index.json"))
+            shutil.copy(os.path.join(HERE, "web_tool.py"), os.path.join(W, "web.py"))
+            for cand in (os.path.join(S, "skill", "uofacom-promotion-cv", "scripts", "check_citations.py"),
+                         os.path.join(S, "project", "check_citations.py")):
+                if os.path.exists(cand):
+                    cut_internet(cand)
+            extra = (" The web tool is the one command you may run in this app." if meta["mode"] == "nopython" else "")
+            brief = brief.replace(NOWEB.format(S=S), f"- Work only inside {S}.\n" + WEB_RULE.format(W=os.path.join(W, "web.py"), X=extra))
+            assert "web.py" in brief
+        briefs[c] = {"model": meta["model"], "followup": meta.get("followup", False), "brief": brief}
     json.dump(briefs, open(os.path.join(rd, "briefs.json"), "w"), indent=1)
     print(f"{len(briefs)} sandboxes in {rd}")
 

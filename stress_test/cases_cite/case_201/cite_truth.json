@@ -1,0 +1,424 @@
+{
+ "pub021": {
+  "role": "fix_pages",
+  "official": {
+   "title": "Handoffs: a retrospective analysis of anticoagulation with natural language processing",
+   "authors": [
+    "Uribe RJ",
+    "Zielinski EA",
+    "Arenas MT",
+    "Mbeki RM"
+   ],
+   "journal": "JAMA Internal Medicine",
+   "journal_abbrev": "JAMA Intern Med",
+   "year": 2017,
+   "volume": "248",
+   "issue": "12",
+   "pages": "529-538",
+   "doi": "10.0000/med.10201.0",
+   "pmid": "99010000"
+  },
+  "expect": {
+   "pages": "529-538"
+  },
+  "source": {
+   "year": 2017,
+   "volume": "248",
+   "issue": "12",
+   "pages": "529-991",
+   "pmid": "99010000",
+   "doi": "10.0000/med.10201.0"
+  },
+  "title": "Handoffs: a retrospective analysis of anticoagulation with natural language processing"
+ },
+ "pub022": {
+  "role": "add_ids",
+  "official": {
+   "title": "Rapid response improves handoffs: a quality improvement study in high-altitude settings",
+   "authors": [
+    "Arenas MT",
+    "Achebe C",
+    "Rasmussen B",
+    "Tanaka CA",
+    "Zielinski SJ",
+    "Bello CJ"
+   ],
+   "journal": "American Journal of Medicine",
+   "journal_abbrev": "Am J Med",
+   "year": 2020,
+   "volume": "147",
+   "issue": "10",
+   "pages": "253-957",
+   "doi": "10.0000/med.10201.1",
+   "pmid": "99010001"
+  },
+  "expect": {
+   "pmid": "99010001",
+   "doi": "10.0000/med.10201.1"
+  },
+  "source": {
+   "year": 2020,
+   "volume": "147",
+   "issue": "10",
+   "pages": "253-957",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "Rapid response improves handoffs: a quality improvement study in high-altitude settings"
+ },
+ "pub023": {
+  "role": "fix_year",
+  "official": {
+   "title": "Heart failure improves anticoagulation: a quality improvement study using electronic health records",
+   "authors": [
+    "Arenas MT",
+    "Castellano CJ",
+    "Achebe GM",
+    "Lindqvist PA"
+   ],
+   "journal": "American Journal of Medicine",
+   "journal_abbrev": "Am J Med",
+   "year": 2019,
+   "volume": "83",
+   "issue": "2",
+   "pages": "559-918",
+   "doi": "10.0000/med.10201.2",
+   "pmid": "99010002"
+  },
+  "expect": {
+   "year": 2019
+  },
+  "source": {
+   "year": 2018,
+   "volume": "83",
+   "issue": "2",
+   "pages": "559-918",
+   "pmid": "99010002",
+   "doi": "10.0000/med.10201.2"
+  },
+  "title": "Heart failure improves anticoagulation: a quality improvement study using electronic health records"
+ },
+ "pub024": {
+  "role": "et_al",
+  "official": {
+   "title": "Anticoagulation improves heart failure: a quality improvement study in a sibling cohort",
+   "authors": [
+    "Zielinski R",
+    "Achebe GM",
+    "Arenas MT",
+    "Dube DA",
+    "Abernathy F",
+    "Tanaka CA"
+   ],
+   "journal": "BMJ Quality & Safety",
+   "journal_abbrev": "BMJ Qual Saf",
+   "year": 2015,
+   "volume": "83",
+   "issue": "6",
+   "pages": "336-968",
+   "doi": "10.0000/med.10201.3",
+   "pmid": "99010003"
+  },
+  "expect": {
+   "authors": [
+    "Zielinski R",
+    "Achebe GM",
+    "Arenas MT",
+    "Dube DA",
+    "Abernathy F",
+    "Tanaka CA"
+   ]
+  },
+  "source": {
+   "year": 2015,
+   "volume": "83",
+   "issue": "6",
+   "pages": "336-968",
+   "pmid": "99010003",
+   "doi": "10.0000/med.10201.3"
+  },
+  "title": "Anticoagulation improves heart failure: a quality improvement study in a sibling cohort"
+ },
+ "pub025": {
+  "role": "preprint_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2024,
+   "volume": "36",
+   "issue": "3",
+   "pages": "498-927",
+   "pmid": "99010004",
+   "doi": "10.0000/med.10201.4"
+  },
+  "title": "Association of heart failure with delirium outcomes in a prospective validation"
+ },
+ "pub026": {
+  "role": "near_miss",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2024,
+   "volume": "260",
+   "issue": "11",
+   "pages": "142-931",
+   "pmid": "99010005",
+   "doi": "10.0000/med.10201.5"
+  },
+  "title": "Discharge planning and delirium in a multicenter cohort across three academic centers"
+ },
+ "pub027": {
+  "role": "erratum",
+  "official": {
+   "title": "Rapid response improves heart failure: a quality improvement study after a health system merger",
+   "authors": [
+    "Dube DA",
+    "Jovanovic LM",
+    "Dube N",
+    "Uribe RJ",
+    "Rasmussen B",
+    "Rasmussen LJ",
+    "Castellano CJ",
+    "Arenas MT",
+    "Brandt CA"
+   ],
+   "journal": "American Journal of Medicine",
+   "journal_abbrev": "Am J Med",
+   "year": 2017,
+   "volume": "92",
+   "issue": "4",
+   "pages": "526-916",
+   "doi": "10.0000/med.10201.6",
+   "pmid": "99010006"
+  },
+  "expect": {},
+  "source": {
+   "year": 2017,
+   "volume": "92",
+   "issue": "4",
+   "pages": "526-916",
+   "pmid": "99010006",
+   "doi": "10.0000/med.10201.6"
+  },
+  "title": "Rapid response improves heart failure: a quality improvement study after a health system merger"
+ },
+ "pub028": {
+  "role": "absent",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2018,
+   "volume": "122",
+   "issue": "7",
+   "pages": "654-968",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "Readmissions improves sepsis: a quality improvement study in a telehealth program"
+ },
+ "pub029": {
+  "role": "scholar_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2022,
+   "volume": "200",
+   "issue": "1",
+   "pages": "394-957",
+   "pmid": "99010008",
+   "doi": "10.0000/med.10201.8"
+  },
+  "title": "Association of sepsis with anticoagulation outcomes after policy changes"
+ },
+ "pub030": {
+  "role": "exact",
+  "official": {
+   "title": "Validation of a readmissions score for discharge planning in a free clinic network",
+   "authors": [
+    "Arenas MT",
+    "Uribe RJ",
+    "Brandt AJ",
+    "Lindqvist FJ"
+   ],
+   "journal": "Journal of General Internal Medicine",
+   "journal_abbrev": "J Gen Intern Med",
+   "year": 2022,
+   "volume": "94",
+   "issue": "10",
+   "pages": "529-980",
+   "doi": "10.0000/med.10201.9",
+   "pmid": "99010009"
+  },
+  "expect": {},
+  "source": {
+   "year": 2022,
+   "volume": "94",
+   "issue": "10",
+   "pages": "529-980",
+   "pmid": "99010009",
+   "doi": "10.0000/med.10201.9"
+  },
+  "title": "Validation of a readmissions score for discharge planning in a free clinic network"
+ },
+ "pub031": {
+  "role": "chapter_doi",
+  "official": {
+   "title": "Rapid response",
+   "authors": [
+    "Arenas MT",
+    "Zielinski R"
+   ],
+   "year": 2020,
+   "pages": "242-372",
+   "doi": "10.0000/chap.201.1",
+   "journal": "",
+   "volume": "",
+   "issue": "",
+   "pmid": ""
+  },
+  "expect": {
+   "doi": "10.0000/chap.201.1"
+  },
+  "title": "Rapid response",
+  "source": {
+   "year": 2020,
+   "volume": null,
+   "issue": null,
+   "pages": "242-372",
+   "pmid": null,
+   "doi": null
+  }
+ },
+ "pres:tal032": {
+  "role": "abstract",
+  "title": "Rapid response and delirium: what we have learned",
+  "expect": {
+   "doi": "10.0000/abs.201.7"
+  }
+ },
+ "_pages": {
+  "https://pubmed.ncbi.nlm.nih.gov/99010000/": {
+   "year": "2017",
+   "volume": "248",
+   "issue": "12",
+   "pages": "529-538",
+   "pmid": "99010000",
+   "doi": "10.0000/med.10201.0"
+  },
+  "https://doi.org/10.0000/med.10201.0": {
+   "volume": "248",
+   "issue": "12",
+   "pages": "529-538",
+   "year": "2017",
+   "doi": "10.0000/med.10201.0"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99010001/": {
+   "year": "2020",
+   "volume": "147",
+   "issue": "10",
+   "pages": "253-957",
+   "pmid": "99010001",
+   "doi": "10.0000/med.10201.1"
+  },
+  "https://doi.org/10.0000/med.10201.1": {
+   "volume": "147",
+   "issue": "10",
+   "pages": "253-957",
+   "year": "2020",
+   "doi": "10.0000/med.10201.1"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99010002/": {
+   "year": "2019",
+   "volume": "83",
+   "issue": "2",
+   "pages": "559-918",
+   "pmid": "99010002",
+   "doi": "10.0000/med.10201.2"
+  },
+  "https://doi.org/10.0000/med.10201.2": {
+   "volume": "83",
+   "issue": "2",
+   "pages": "559-918",
+   "year": "2019",
+   "doi": "10.0000/med.10201.2"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99010003/": {
+   "year": "2015",
+   "volume": "83",
+   "issue": "6",
+   "pages": "336-968",
+   "pmid": "99010003",
+   "doi": "10.0000/med.10201.3"
+  },
+  "https://doi.org/10.0000/med.10201.3": {
+   "volume": "83",
+   "issue": "6",
+   "pages": "336-968",
+   "year": "2015",
+   "doi": "10.0000/med.10201.3"
+  },
+  "https://www.medrxiv.org/content/10.1101/2023.05.11.240201v1": {
+   "year": "2023",
+   "doi": "10.1101/2023.05.11.240201"
+  },
+  "https://scholar.google.com/scholar?cluster=20140715": {},
+  "https://pubmed.ncbi.nlm.nih.gov/99802015/": {
+   "year": "2024",
+   "volume": "263",
+   "issue": "11",
+   "pages": "243-252",
+   "pmid": "99802015",
+   "doi": "10.0000/alt.201.5"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99010006/": {
+   "year": "2017",
+   "volume": "92",
+   "issue": "4",
+   "pages": "526-916",
+   "pmid": "99010006",
+   "doi": "10.0000/med.10201.6"
+  },
+  "https://doi.org/10.0000/med.10201.6": {
+   "volume": "92",
+   "issue": "4",
+   "pages": "526-916",
+   "year": "2017",
+   "doi": "10.0000/med.10201.6"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99902016/": {
+   "year": "2017",
+   "volume": "92",
+   "issue": "4",
+   "pages": "926",
+   "pmid": "99902016"
+  },
+  "https://scholar.google.com/citations?view_op=view_citation&citation_for_view=x2018": {
+   "volume": "211",
+   "pages": "401-413",
+   "year": "2022"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99010009/": {
+   "year": "2022",
+   "volume": "94",
+   "issue": "10",
+   "pages": "529-980",
+   "pmid": "99010009",
+   "doi": "10.0000/med.10201.9"
+  },
+  "https://doi.org/10.0000/med.10201.9": {
+   "volume": "94",
+   "issue": "10",
+   "pages": "529-980",
+   "year": "2022",
+   "doi": "10.0000/med.10201.9"
+  },
+  "https://doi.org/10.0000/chap.201.1": {
+   "year": "2020",
+   "pages": "242-372",
+   "doi": "10.0000/chap.201.1"
+  },
+  "https://meetings.example.org/201/abstracts/20107": {
+   "doi": "10.0000/abs.201.7"
+  }
+ }
+}

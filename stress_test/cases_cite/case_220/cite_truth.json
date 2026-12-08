@@ -1,0 +1,298 @@
+{
+ "pub020": {
+  "role": "fix_pages",
+  "official": {
+   "title": "A randomized trial of simulation for communication skills in a desert climate",
+   "authors": [
+    "Saleh N",
+    "Uribe FM",
+    "Fontaine AA",
+    "Delacroix GJ",
+    "Kaur BM",
+    "Rasmussen SM",
+    "Dube HJ",
+    "Dube R"
+   ],
+   "journal": "Pediatrics",
+   "journal_abbrev": "Pediatrics",
+   "year": 2012,
+   "volume": "156",
+   "issue": "8",
+   "pages": "616-625",
+   "doi": "10.0000/ped.12120.0",
+   "pmid": "99200000"
+  },
+  "expect": {
+   "pages": "616-625"
+  },
+  "source": {
+   "year": 2012,
+   "volume": "156",
+   "issue": "8",
+   "pages": "616-913",
+   "pmid": "99200000",
+   "doi": "10.0000/ped.12120.0"
+  },
+  "title": "A randomized trial of simulation for communication skills in a desert climate"
+ },
+ "pub021": {
+  "role": "add_ids",
+  "official": {
+   "title": "A randomized trial of milestones for resident feedback among rural Arizona patients",
+   "authors": [
+    "Saleh N",
+    "Kaur FA",
+    "Novak NM",
+    "Novak CM",
+    "Kaur PM",
+    "Zielinski RM",
+    "Larsen SM",
+    "Fontaine NA",
+    "Iwasaki PJ",
+    "Xu AA"
+   ],
+   "journal": "Journal of Graduate Medical Education",
+   "journal_abbrev": "J Grad Med Educ",
+   "year": 2014,
+   "volume": "152",
+   "issue": "2",
+   "pages": "787-980",
+   "doi": "10.0000/ped.12120.1",
+   "pmid": "99200001"
+  },
+  "expect": {
+   "pmid": "99200001",
+   "doi": "10.0000/ped.12120.1"
+  },
+  "source": {
+   "year": 2014,
+   "volume": "152",
+   "issue": "2",
+   "pages": "787-980",
+   "pmid": null,
+   "doi": null
+  },
+  "title": "A randomized trial of milestones for resident feedback among rural Arizona patients"
+ },
+ "pub022": {
+  "role": "fix_year",
+  "official": {
+   "title": "Trends in milestones and asthma education, 2010 to 2020 among Spanish-speaking families",
+   "authors": [
+    "Saleh N",
+    "Zielinski RM",
+    "Eriksen HM",
+    "Novak CM",
+    "Quintero PA",
+    "Iwasaki PJ",
+    "Kaur FA",
+    "Bello LM",
+    "Xu AA"
+   ],
+   "journal": "Pediatrics",
+   "journal_abbrev": "Pediatrics",
+   "year": 2023,
+   "volume": "138",
+   "issue": "6",
+   "pages": "679-981",
+   "doi": "10.0000/ped.12120.2",
+   "pmid": "99200002"
+  },
+  "expect": {
+   "year": 2023
+  },
+  "source": {
+   "year": 2022,
+   "volume": "138",
+   "issue": "6",
+   "pages": "679-981",
+   "pmid": "99200002",
+   "doi": "10.0000/ped.12120.2"
+  },
+  "title": "Trends in milestones and asthma education, 2010 to 2020 among Spanish-speaking families"
+ },
+ "pub023": {
+  "role": "et_al",
+  "official": {
+   "title": "Cost of resident feedback compared with simulation using electronic health records",
+   "authors": [
+    "Castellano GA",
+    "Saleh N",
+    "Eriksen HM",
+    "Gallagher G"
+   ],
+   "journal": "Medical Teacher",
+   "journal_abbrev": "Med Teach",
+   "year": 2012,
+   "volume": "301",
+   "issue": "3",
+   "pages": "408-972",
+   "doi": "10.0000/ped.12120.3",
+   "pmid": "99200003"
+  },
+  "expect": {
+   "authors": [
+    "Castellano GA",
+    "Saleh N",
+    "Eriksen HM",
+    "Gallagher G"
+   ]
+  },
+  "source": {
+   "year": 2012,
+   "volume": "301",
+   "issue": "3",
+   "pages": "408-972",
+   "pmid": "99200003",
+   "doi": "10.0000/ped.12120.3"
+  },
+  "title": "Cost of resident feedback compared with simulation using electronic health records"
+ },
+ "pub024": {
+  "role": "preprint_only",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2022,
+   "volume": "72",
+   "issue": "2",
+   "pages": "280-964",
+   "pmid": "99200004",
+   "doi": "10.0000/ped.12120.4"
+  },
+  "title": "Effect of bedside teaching on resident feedback in adults in a learning health system"
+ },
+ "pub025": {
+  "role": "near_miss",
+  "official": null,
+  "expect": {},
+  "source": {
+   "year": 2020,
+   "volume": "209",
+   "issue": "6",
+   "pages": "444-987",
+   "pmid": "99200005",
+   "doi": "10.0000/ped.12120.5"
+  },
+  "title": "Simulation improves communication skills: a quality improvement study among nurses and physicians"
+ },
+ "pub026": {
+  "role": "chapter_doi",
+  "official": {
+   "title": "Communication skills",
+   "authors": [
+    "Saleh N",
+    "Dube R"
+   ],
+   "year": 2022,
+   "pages": "219-376",
+   "doi": "10.0000/chap.220.1",
+   "journal": "",
+   "volume": "",
+   "issue": "",
+   "pmid": ""
+  },
+  "expect": {
+   "doi": "10.0000/chap.220.1"
+  },
+  "title": "Communication skills",
+  "source": {
+   "year": 2022,
+   "volume": null,
+   "issue": null,
+   "pages": "219-376",
+   "pmid": null,
+   "doi": null
+  }
+ },
+ "pres:tal028": {
+  "role": "abstract",
+  "title": "Simulation and asthma education: what we have learned",
+  "expect": {
+   "doi": "10.0000/abs.220.7"
+  }
+ },
+ "_pages": {
+  "https://pubmed.ncbi.nlm.nih.gov/99200000/": {
+   "year": "2012",
+   "volume": "156",
+   "issue": "8",
+   "pages": "616-625",
+   "pmid": "99200000",
+   "doi": "10.0000/ped.12120.0"
+  },
+  "https://doi.org/10.0000/ped.12120.0": {
+   "volume": "156",
+   "issue": "8",
+   "pages": "616-625",
+   "year": "2012",
+   "doi": "10.0000/ped.12120.0"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99200001/": {
+   "year": "2014",
+   "volume": "152",
+   "issue": "2",
+   "pages": "787-980",
+   "pmid": "99200001",
+   "doi": "10.0000/ped.12120.1"
+  },
+  "https://doi.org/10.0000/ped.12120.1": {
+   "volume": "152",
+   "issue": "2",
+   "pages": "787-980",
+   "year": "2014",
+   "doi": "10.0000/ped.12120.1"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99200002/": {
+   "year": "2023",
+   "volume": "138",
+   "issue": "6",
+   "pages": "679-981",
+   "pmid": "99200002",
+   "doi": "10.0000/ped.12120.2"
+  },
+  "https://doi.org/10.0000/ped.12120.2": {
+   "volume": "138",
+   "issue": "6",
+   "pages": "679-981",
+   "year": "2023",
+   "doi": "10.0000/ped.12120.2"
+  },
+  "https://pubmed.ncbi.nlm.nih.gov/99200003/": {
+   "year": "2012",
+   "volume": "301",
+   "issue": "3",
+   "pages": "408-972",
+   "pmid": "99200003",
+   "doi": "10.0000/ped.12120.3"
+  },
+  "https://doi.org/10.0000/ped.12120.3": {
+   "volume": "301",
+   "issue": "3",
+   "pages": "408-972",
+   "year": "2012",
+   "doi": "10.0000/ped.12120.3"
+  },
+  "https://www.medrxiv.org/content/10.1101/2021.05.10.240220v1": {
+   "year": "2021",
+   "doi": "10.1101/2021.05.10.240220"
+  },
+  "https://scholar.google.com/scholar?cluster=22040715": {},
+  "https://pubmed.ncbi.nlm.nih.gov/99802205/": {
+   "year": "2020",
+   "volume": "212",
+   "issue": "6",
+   "pages": "545-554",
+   "pmid": "99802205",
+   "doi": "10.0000/alt.220.5"
+  },
+  "https://doi.org/10.0000/chap.220.1": {
+   "year": "2022",
+   "pages": "219-376",
+   "doi": "10.0000/chap.220.1"
+  },
+  "https://meetings.example.org/220/abstracts/22007": {
+   "doi": "10.0000/abs.220.7"
+  }
+ }
+}

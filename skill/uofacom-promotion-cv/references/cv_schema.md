@@ -80,6 +80,12 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     // chapters: "editors": [...], "book_title", "edition", "publisher", "publisher_location", "pages"
     // books: "publisher", "publisher_location", "edition", "isbn", "book_type"
     // other_peer_reviewed and non_peer_reviewed: "venue", "details", "url"
+    "check": {                                   // ONLY after looking the item up (SKILL.md step 4); see "Citation check" below
+      "searched": ["PubMed", "Crossref"],
+      "record": { "source": "PubMed", "url": "https://pubmed.ncbi.nlm.nih.gov/12345678/", "type": "Journal Article",
+                  "title": "...", "authors": ["Rivera JA", "Okafor N"], "journal": "...", "year": 2025,
+                  "volume": "314", "issue": "2", "pages": "e241122", "doi": "10.xxxx/...", "pmid": "12345678" }
+    }
   }],
   // If the source shortens an author list with "et al.", copy what is there and add a flag:
   // the guidelines need every author.
@@ -92,7 +98,12 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
                                                  // visiting professor; "Oral"/"podium" = submitted; unknown = leave out
     "scope": "international | national | regional",   // if not stated, infer from the meeting and flag it
     "date": "2025-11", "title": "...", "meeting": "Radiological Society of North America Annual Meeting",
-    "location": "Chicago, Illinois", "role": "Invited refresher course"
+    "location": "Chicago, Illinois", "role": "Invited refresher course",
+    // published peer-reviewed abstracts may also have:
+    "authors": ["Rivera JA", "Gomez T"], "published_in": "Radiology 2023;309(S1):S112", "doi": "10.xxxx/...",
+    "check": { "searched": ["meeting website"], "record": { "source": "meeting website", "url": "...",
+               "type": "meeting abstract", "title": "...", "meeting": "...", "date": "2025-11", "location": "...",
+               "doi": "...", "published_in": "..." } }
   }],
 
   "grants": [{
@@ -150,6 +161,24 @@ The script compares the two. If a heading has fewer placed items than entries, t
 checklist tells the person to look for the missed ones. **Write the counts once and never
 lower them to make the check pass.** If the check reports a shortfall, find the missing
 entries and add them, or flag them with `not_placed`.
+
+## Citation check (the `check` block)
+
+Add `check` to a publication or presentation only after you looked it up. `searched` lists
+where you looked (for example "PubMed", "Crossref", "Google Scholar", "meeting website").
+If you found the same work, `record` holds its details **copied exactly as the page shows
+them** (authors in whatever form the page uses; the script converts them), plus:
+- `source`: one of PubMed, Europe PMC, Crossref, DOI, publisher, journal website, meeting
+  website, abstract archive (official: corrections allowed), or Google Scholar, OpenAlex,
+  Semantic Scholar, ResearchGate, web search (finders: the script only reports them).
+- `url`: the page you read (or give `doi` or `pmid`). A record without one is not used.
+- `type`: what the page says the work is (journal article, review, book chapter, preprint,
+  meeting abstract, erratum...).
+
+Leave out `record` when you found nothing. Never edit the item's own fields to match the
+record and never fill `record` from memory: the script applies corrections only when the
+title, first author, year (within one) and the candidate's name all match, the type fits,
+and the source is official. Everything else goes to the checklist for a person.
 
 ## Placement guide
 

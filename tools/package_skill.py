@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skill", "uofacom-promotion-cv")
 DIST = os.path.join(ROOT, "dist")
 BUILD = os.path.join(SKILL, "scripts", "build_cv.py")
-FLAT = ["scripts/build_cv.py", "scripts/docx_writer.py", "formats/clinical.json",
+FLAT = ["scripts/build_cv.py", "scripts/docx_writer.py", "scripts/check_citations.py", "formats/clinical.json",
         "formats/non_clinical.json", "references/cv_schema.md", "references/guidelines_summary.md"]
 
 
