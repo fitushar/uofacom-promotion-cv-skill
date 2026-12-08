@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.4.2 (2026-12-08)
+
+Fixes from blind runs on three real CVs (kept private) that the promotions office had corrected.
+On 41 office corrections the skill gave the same result for 27, partly for 6, flagged 3 for a
+person and missed 5.
+
+- Citation dates: records keep both the print and the online year. A CV year that matches either
+  is accepted, and the citation uses the later one, as PubMed does. An online-first paper is no
+  longer cited with the online year and the print volume ("2025;44(1)").
+- Article-number journals: when PubMed has no pages, the article number comes from Crossref for the
+  same DOI, so these papers no longer show "[MISSING: pages]".
+- Journal names lose trademark signs ("®").
+- At a glance also counts abstracts checked online, so abstracts "to confirm" are visible.
+- check_citations.py prints progress, saves after each citation (run it again to continue if it is
+  stopped) and retries a source three times.
+- Talk titles that end in a period no longer print a second one; every title ends with one period.
+- The department name is also renamed when it stands alone in the candidate's rank line
+  ("Assistant Professor, Medical Imaging, ..."). A name like "Department of Radiology and Medical
+  Sciences" is flagged in the checklist, not changed.
+- The candidate's name is not repeated when it also appears in the contact lines.
+- Seven new tests (63 in all).
+
 ## 1.4.1 (2026-12-08)
 
 From three real CVs the promotions office corrected (kept private, not in this repo).

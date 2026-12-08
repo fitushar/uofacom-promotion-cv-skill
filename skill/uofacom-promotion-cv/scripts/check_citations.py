@@ -29,7 +29,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-__version__ = "1.4.0"
+__version__ = "1.4.2"
 
 # Records from these may correct a citation. Finders only help locate the work.
 AUTHORITATIVE = {"pubmed", "europe pmc", "europepmc", "crossref", "doi", "publisher", "journal website",
@@ -147,9 +147,18 @@ def journal_key(j):
     return norm_text(j.split(":")[0] if len(j.split(":")[0]) > 12 else j)
 
 
+def two_years(*dates):
+    """Year to cite and the other year: PubMed cites the later of the print and online dates."""
+    ys = sorted({y for y in (year_of(d) for d in dates) if y})
+    if not ys:
+        return None, None
+    return ys[-1], (ys[0] if len(ys) > 1 else None)
+
+
 def nice_journal(j):
     """PubMed's full names come in sentence case ('American journal of neuroradiology')."""
-    j = re.sub(r"^[A-Z][A-Za-z]{1,8}\.\s+(?=[A-Z])", "", str(j or "").strip()).strip().rstrip(".")
+    j = re.sub(r"[\u00ae\u2122]", "", str(j or ""))
+    j = re.sub(r"^[A-Z][A-Za-z]{1,8}\.\s+(?=[A-Z])", "", j.strip()).strip().rstrip(".")
     j = re.sub(r"\s+:\s+[A-Z][A-Za-z.&\- ]{0,20}$", "", j)   # "... : JACR"
     words = j.split()
     lower = [w for w in words[1:] if w.isalpha() and w.islower()]
@@ -243,7 +252,8 @@ def decide(item, kind, variants=()):
     t_same = same_title(item.get("title"), rec.get("title"))
     iy = year_of(item.get("year") or item.get("date"))
     ry = year_of(rec.get("year") or rec.get("date"))
-    y_ok = iy is None or ry is None or abs(iy - ry) <= 1
+    oy = year_of(rec.get("other_year"))
+    y_ok = iy is None or ry is None or abs(iy - ry) <= 1 or (oy is not None and abs(iy - oy) <= 1)
     rec_authors = [to_nlm(a) for a in (rec.get("authors") or []) if to_nlm(a)]
     item_authors = [a for a in (item.get("authors") or []) if isinstance(a, str)]
     fa_ok = True
@@ -308,6 +318,8 @@ def decide(item, kind, variants=()):
                 out["notes"].append(f"the record gives only an abbreviated journal name ({nj})")
         if ry and ry != iy:
             put("year", iy or "", ry)
+            if oy and iy == oy:
+                out["notes"].append(f"{iy} is the online date; the citation uses {ry}, the later of the print and online dates")
         for f in ("volume", "issue"):
             rv = str(rec.get(f) or "").strip()
             if rv and rv != str(item.get(f) or "").strip():
@@ -353,14 +365,14 @@ def get_json(url, params=None, timeout=12):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception:
-            if attempt == 2:
+            if attempt == 3:
                 raise
-            time.sleep(1.5)
+            time.sleep(2 * attempt)
 
 
 def online():
@@ -402,7 +414,9 @@ def pubmed(title, doi=None, pmid=None):
         out.append({"source": "PubMed", "url": f"https://pubmed.ncbi.nlm.nih.gov/{i}/",
                     "type": "; ".join(d.get("pubtype", [])) or "journal article",
                     "title": d.get("title", ""), "authors": [a["name"] for a in d.get("authors", []) if a.get("authtype") == "Author"],
-                    "journal": d.get("fulljournalname") or d.get("source", ""), "year": year_of(d.get("pubdate")),
+                    "journal": d.get("fulljournalname") or d.get("source", ""),
+                    "year": two_years(d.get("pubdate"), d.get("epubdate"))[0],
+                    "other_year": two_years(d.get("pubdate"), d.get("epubdate"))[1],
                     "volume": d.get("volume", ""), "issue": d.get("issue", ""), "pages": d.get("pages", ""),
                     "doi": aids.get("doi", ""), "pmid": i})
     return out
@@ -421,21 +435,27 @@ def europepmc(title, doi=None):
                     "type": kinds or "journal article", "title": d.get("title", ""),
                     "authors": [a.get("fullName", "") for a in (d.get("authorList") or {}).get("author", [])]
                     or [x.strip() for x in str(d.get("authorString", "")).rstrip(".").split(",") if x.strip()],
-                    "journal": (ji.get("journal") or {}).get("title", ""), "year": year_of(d.get("pubYear")),
+                    "journal": (ji.get("journal") or {}).get("title", ""),
+                    "year": two_years(d.get("pubYear"), ji.get("printPublicationDate"), d.get("electronicPublicationDate"))[0],
+                    "other_year": two_years(d.get("pubYear"), ji.get("printPublicationDate"),
+                                            d.get("electronicPublicationDate"))[1],
                     "volume": ji.get("volume", ""), "issue": ji.get("issue", ""), "pages": d.get("pageInfo", ""),
                     "doi": d.get("doi", ""), "pmid": d.get("pmid", "")})
     return out
 
 
 def _crossref_rec(d):
-    dp = ((d.get("issued") or {}).get("date-parts") or [[None]])[0]
+    def first(k):
+        dp = ((d.get(k) or {}).get("date-parts") or [[None]])[0]
+        return dp[0] if dp else None
+    year, other = two_years(first("issued"), first("published-print"), first("published-online"))
     ctype = d.get("type", "")
     return {"source": "Crossref", "url": f"https://doi.org/{d.get('DOI', '')}",
             "type": {"journal-article": "journal article", "posted-content": "preprint", "book-chapter": "book chapter",
                      "proceedings-article": "conference paper", "book": "book"}.get(ctype, ctype),
             "title": (d.get("title") or [""])[0], "authors": [{"family": a.get("family", ""), "given": a.get("given", "")}
                                                              for a in d.get("author", []) if a.get("family")],
-            "journal": (d.get("container-title") or [""])[0], "year": dp[0] if dp else None,
+            "journal": (d.get("container-title") or [""])[0], "year": year, "other_year": other,
             "volume": d.get("volume", ""), "issue": d.get("issue", ""), "pages": d.get("page", "") or d.get("article-number", ""),
             "doi": d.get("DOI", "")}
 
@@ -459,6 +479,19 @@ def openalex_doi(title):
     return None
 
 
+def fill_pages(rec):
+    """PubMed leaves pages blank for article-number journals; take the number from Crossref for the same DOI."""
+    if rec and rec.get("doi") and not rec.get("pages") and rec.get("source") != "Crossref":
+        try:
+            cr = crossref(None, None, rec["doi"])
+        except Exception:
+            cr = []
+        if cr and doi_norm(cr[0].get("doi")) == doi_norm(rec["doi"]) and cr[0].get("pages"):
+            rec["pages"] = cr[0]["pages"]
+            rec["pages_source"] = cr[0]["url"]
+    return rec
+
+
 def look_up(item, kind, variants):
     """Search the sources in order; return (searched, best record or None)."""
     searched, cands = [], []
@@ -475,7 +508,7 @@ def look_up(item, kind, variants):
         for rec in recs:
             res = decide(dict(item, check={"searched": searched, "record": rec}), kind, variants)
             if res["status"] in ("matched", "corrected"):
-                return searched, rec
+                return searched, fill_pages(rec)
             if res["status"] in ("possible", "unconfirmed"):
                 cands.append((title_similarity(title, rec.get("title")), rec))
     if not doi:
@@ -513,17 +546,22 @@ def main(argv=None):
     todo += [(p, "presentation") for p in cv.get("presentations", [])
              if p.get("type") == "abstract" and p.get("title")]
     counts = {}
-    for item, kind in todo:
-        if isinstance(item.get("check"), dict) and item["check"].get("record") and not a.redo:
-            continue
+    todo = [(item, kind) for item, kind in todo
+            if a.redo or not (isinstance(item.get("check"), dict) and item["check"].get("record"))]
+    if todo:
+        print(f"Looking up {len(todo)} citations; this can take several minutes. cv.json is saved after each one, "
+              "so if this stops, run the same command again to continue.", flush=True)
+    for n, (item, kind) in enumerate(todo, 1):
         searched, rec = look_up(item, kind, variants)
         item["check"] = {"searched": searched}
         if rec:
             item["check"]["record"] = rec
         st = decide(item, kind, variants)["status"]
         counts[st] = counts.get(st, 0) + 1
-    with open(a.cv_json, "w", encoding="utf-8") as f:
-        json.dump(cv, f, indent=1, ensure_ascii=False)
+        with open(a.cv_json, "w", encoding="utf-8") as f:
+            json.dump(cv, f, indent=1, ensure_ascii=False)
+        if n % 5 == 0 or n == len(todo):
+            print(f"  {n} of {len(todo)} done", flush=True)
     print("Citation lookup done: " + ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in sorted(counts.items()))
           + ". Now run build_cv.py; the checklist lists every change.")
     return 0

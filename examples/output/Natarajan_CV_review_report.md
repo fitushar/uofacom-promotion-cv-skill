@@ -1,7 +1,7 @@
 # Review report: Priya S. Natarajan, PhD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)
-- **Generated:** 2026-12-06 by build_cv.py 1.4.1 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.4.2 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Radiology and Imaging Sciences since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).

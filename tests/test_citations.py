@@ -68,6 +68,27 @@ class Matching(unittest.TestCase):
         self.assertEqual(r["new"]["volume"], "314")
         self.assertEqual(r["new"]["pages"], "e241122")
 
+    def test_online_year_matches_and_print_year_is_cited(self):
+        # online first in 2025, print issue in 2027: the CV's 2025 matches, the citation uses 2027
+        r = decide(item(year=2025), rec(year=2027, other_year=2025))
+        self.assertEqual(r["status"], "corrected", r)
+        self.assertEqual(r["new"]["year"], 2027)
+        self.assertTrue(any("online date" in n for n in r["notes"]))
+
+    def test_later_online_year_kept(self):
+        # December issue put online in January: PubMed cites the later date, so the CV's year stays
+        r = decide(item(year=2024), rec(year=2024, other_year=2023))
+        self.assertNotIn("year", {c[0] for c in r["changes"]})
+
+    def test_two_years(self):
+        self.assertEqual(cc.two_years("2023 Dec", "2024 Jan 24"), (2024, 2023))
+        self.assertEqual(cc.two_years("2023 Feb 26", "2023 Feb 26"), (2023, None))
+        self.assertEqual(cc.two_years(None, ""), (None, None))
+
+    def test_trademark_sign_removed_from_journal(self):
+        self.assertEqual(cc.nice_journal("American Journal of Hospice and Palliative Medicine®"),
+                         "American Journal of Hospice and Palliative Medicine")
+
     def test_abbreviated_page_range_is_not_a_change(self):
         r = decide(item(pages="780-787", doi="10.0000/ex.radiol.2025.1", pmid="99100001"), rec(pages="780-7"))
         self.assertEqual(r["status"], "matched", r["changes"])

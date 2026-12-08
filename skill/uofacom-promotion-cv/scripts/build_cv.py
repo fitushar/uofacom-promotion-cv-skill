@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.1"
+__version__ = "1.4.2"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -38,6 +38,10 @@ ONGOING = {"present", "current", "ongoing", "now", "to date", "-", ""}
 # The department's former name. build_cv writes the current name and lists each change.
 DEPT_OLD = re.compile(r"\b(?:Department|Dept\.?)\s+of\s+Medical\s+Imaging\b")
 DEPT_NEW = "Department of Radiology and Imaging Sciences"
+# "Assistant Professor, Medical Imaging, Interventional Radiology": the bare name between commas
+DEPT_BARE = re.compile(r"(^|,\s*)Medical Imaging(?=\s*(?:,|$))")
+DEPT_BARE_IN = {"candidate"}
+DEPT_NEAR = re.compile(r"\bDepartment\s+of\s+Radiology\s+and\s+(?!Imaging\s+Sciences\b)(?:[A-Z][A-Za-z]*\s+){1,3}Sciences\b")
 DEPT_KEEP = {"title", "title_english", "journal", "book", "publisher", "meeting", "field", "check"}
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -236,7 +240,7 @@ class Builder:
 
     def rename_department(self):
         """Write the department's current name in place of the former one and list where."""
-        where = []
+        where, near = [], {}
 
         def fix(v, section, key):
             if isinstance(v, dict):
@@ -245,10 +249,14 @@ class Builder:
                 return [fix(x, section, key) for x in v]
             if isinstance(v, str):
                 new = DEPT_OLD.sub(DEPT_NEW, v)
+                if section in DEPT_BARE_IN:
+                    new = DEPT_BARE.sub(lambda m: m.group(1) + "Radiology and Imaging Sciences", new)
                 if key == "department" and new.strip() == "Medical Imaging":
                     new = "Radiology and Imaging Sciences"
                 if new != v:
                     where.append(section)
+                for m in DEPT_NEAR.finditer(new):
+                    near.setdefault(m.group(0), section)
                 return new
             return v
 
@@ -261,6 +269,9 @@ class Builder:
                                   f"department's current name, '{DEPT_NEW}', in {len(where)} "
                                   f"place{'s' if len(where) > 1 else ''} ({secs}). Change it back in the Word "
                                   "file if an entry should keep the old name.")
+        for name, section in near.items():
+            self.rep.please_check("Department name", f"'{name}' ({section}) is not the department's current name, "
+                                  f"'{DEPT_NEW}'. Correct it if it means this department.")
 
     def apply_citation_checks(self):
         """Compare each item with the record the AI found online; apply certain corrections."""
@@ -300,6 +311,10 @@ class Builder:
         checked = count(pubs, "matched", "corrected", "possible", "unconfirmed", "not_found")
         glance = (f"; citations: {checked} of {len(pubs)} checked online ({count(pubs, 'corrected')} corrected, "
                   f"{count(pubs, 'possible', 'unconfirmed')} to confirm, {count(pubs, 'not_found')} not found)")
+        pres_checked = count(pres, "matched", "corrected", "possible", "unconfirmed", "not_found")
+        if pres_checked:
+            glance += (f"; abstracts: {pres_checked} checked online ({count(pres, 'corrected')} corrected, "
+                       f"{count(pres, 'possible', 'unconfirmed')} to confirm, {count(pres, 'not_found')} not found)")
         if checked or pres:
             intro = ("Citations were compared with the official record of the same work (PubMed, Europe PMC, "
                      "Crossref, or the journal's or meeting's own page). A citation was changed only when the title, "
@@ -445,6 +460,8 @@ class Builder:
         if c.get("current_rank"):
             self.doc.paragraph([c["current_rank"]], align="center", space_after=2)
         for line in c.get("contact", []):
+            if norm_name(str(line)) and norm_name(str(line)) == norm_name(c.get("full_name") or ""):
+                continue  # the name is already the title line
             self.doc.paragraph([line], align="center", space_after=0)
         if not c.get("full_name"):
             self.rep.must_fix("Name & Contact", "Candidate name is missing.")
@@ -869,8 +886,10 @@ class Builder:
                     if has(it, "authors") and isinstance(it["authors"], list):
                         a_runs, _found = self.author_runs(it["authors"], it.get("mentee_authors"))
                         runs += a_runs + [". "]
-                    runs.append((f"“{it.get('title', '').strip()}”", {"b": False}))
-                    runs.append(f". {it.get('meeting', '')}")
+                    t = str(it.get("title", "")).strip().rstrip(".").strip()
+                    t += "" if t.endswith(("?", "!")) else "."
+                    runs.append((f"“{t}”", {"b": False}))
+                    runs.append(f" {it.get('meeting', '')}")
                     if has(it, "location"):
                         runs.append(f", {it['location']}")
                     runs.append(".")

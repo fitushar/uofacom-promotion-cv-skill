@@ -142,6 +142,36 @@ class Department(unittest.TestCase):
         self.assertFalse([m for sec, m in rep.check if sec == "Department name"])
 
 
+    def test_bare_name_in_rank_line_and_name_not_repeated(self):
+        cv = load("natarajan")
+        cv["candidate"]["current_rank"] = "Assistant Professor, Medical Imaging, Interventional Radiology"
+        cv["candidate"]["contact"] = [cv["candidate"]["full_name"]] + cv["candidate"].get("contact", [])
+        with tempfile.TemporaryDirectory() as d:
+            run_build(cv, d)
+            text, _ = docx_text(next(os.path.join(d, f) for f in os.listdir(d) if f.endswith("_NonClinical.docx")))
+        self.assertIn("Assistant Professor, Radiology and Imaging Sciences, Interventional Radiology", text)
+        self.assertEqual(text.count(cv["candidate"]["full_name"] + "\n"), 1, "name printed once at the top")
+
+    def test_near_miss_department_name_is_flagged_not_changed(self):
+        cv = load("natarajan")
+        cv["candidate"]["contact"] = ["Department of Radiology and Medical Sciences"]
+        b, doc, rep = build(cv)
+        self.assertIn("Department of Radiology and Medical Sciences", json.dumps(b.cv))
+        self.assertTrue(any("is not the department's current name" in m for sec, m in rep.check if sec == "Department name"))
+
+
+class PresentationText(unittest.TestCase):
+    def test_title_gets_one_period(self):
+        with tempfile.TemporaryDirectory() as d:
+            cv = load("rivera")
+            for pr in cv["presentations"][:2]:
+                pr["title"] = pr["title"].rstrip(".") + "."
+            run_build(cv, d)
+            text, _ = docx_text(next(os.path.join(d, f) for f in os.listdir(d) if f.endswith("_Clinical.docx")))
+            self.assertNotIn(".”.", text)
+            self.assertNotRegex(text, r"[^.?!]” [A-Z]")
+
+
 class Examples(unittest.TestCase):
     def test_rivera_clinical(self):
         b, doc, rep = build(load("rivera"))
