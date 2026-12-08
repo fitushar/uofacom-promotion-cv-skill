@@ -80,6 +80,17 @@ class Matching(unittest.TestCase):
         r = decide(item(year=2024), rec(year=2024, other_year=2023))
         self.assertNotIn("year", {c[0] for c in r["changes"]})
 
+    def test_found_by_author_journal_year_is_only_to_confirm(self):
+        other = "A completely different published title about ablation outcomes"
+        plain = decide(item(), rec(title=other))
+        self.assertEqual(plain["status"], "not_found")
+        r = decide(item(), rec(title=other, matched_by="first author, journal, year"))
+        self.assertEqual(r["status"], "possible")
+        self.assertEqual(r["changes"], [])
+        self.assertTrue(any("earlier title" in n for n in r["notes"]))
+        r2 = decide(item(), rec(title=other, matched_by="first author, journal, year", year=2019))
+        self.assertEqual(r2["status"], "not_found", "any problem besides the title keeps it out")
+
     def test_two_years(self):
         self.assertEqual(cc.two_years("2023 Dec", "2024 Jan 24"), (2024, 2023))
         self.assertEqual(cc.two_years("2023 Feb 26", "2023 Feb 26"), (2023, None))

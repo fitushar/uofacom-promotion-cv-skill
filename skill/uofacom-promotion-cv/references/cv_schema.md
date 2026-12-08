@@ -48,7 +48,8 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
   // "Dr. med.", "Habilitation"); never translate them into a US degree.
 
   "certifications": [{ "start": "2013-06", "end": null, "name": "Diagnostic Radiology",
-                       "issuer": "American Board of Radiology", "status": "active" }],
+                       "issuer": "American Board of Radiology", "status": "active",
+                       "number": "75571" }],          // licence or certificate number, only if the source gives it
 
   "employment": [{ "start": "2014-08", "end": "2020-06", "title": "Assistant Professor of Radiology",
                    "department": "Department of Radiology", "institution": "University of New Mexico",
@@ -56,6 +57,8 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
   // Location only when the source gives it.
 
   "honors": [{ "date": "2021", "title": "Fellow", "organization": "American Society of Neuroradiology" }],
+  // "date" may be a year range such as "2020-2021" (also in media and work_in_progress).
+  // Latin honors (cum laude, magna cum laude) go here, with the school as organization.
   // Grants are NOT honors (an "RSNA Research Scholar Grant" goes in grants). Patents,
   // visiting professorships, teaching awards and Fellow designations ARE honors.
   // For a patent, put the patent number in "description".
@@ -204,6 +207,8 @@ and the source is official. Everything else goes to the checklist for a person.
 | Software, websites, videos, TV, radio, podcasts, press quotes, patient education material | `media` |
 | Courses, lectures to trainees, curricula, mentoring, advising, learner evaluations | `not_on_cv`, Teaching Portfolio |
 | RVUs, case volumes, clinical quality metrics, privileges | `not_on_cv`, clinical portfolio (not CV) |
+| Date of birth, age, citizenship, visa status, marital status, photo, ID numbers other than licences | `not_on_cv`, category "Personal details", destination "Not part of the dossier CV" |
+| Home address, phone, personal email | keep in `candidate.contact` as given (name and contact have no set format) |
 
 ## Spelling out acronyms
 

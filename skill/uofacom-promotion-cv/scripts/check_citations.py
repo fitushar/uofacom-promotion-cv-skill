@@ -15,7 +15,8 @@ Two jobs.
        python check_citations.py cv.json
    searches PubMed, Europe PMC and Crossref (and OpenAlex to find a DOI) for every
    publication and published abstract that has no record yet, and writes what it found into
-   each item's "check" block. Only the title, DOI, PMID and first author's surname are sent.
+   each item's "check" block. Only the title, DOI, PMID, first author's surname, journal
+   name and year are sent.
    If the internet cannot be reached it says so and changes nothing: then use the chat app's
    own web search, as SKILL.md describes.
 """
@@ -29,7 +30,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-__version__ = "1.4.2"
+__version__ = "1.4.3"
 
 # Records from these may correct a citation. Finders only help locate the work.
 AUTHORITATIVE = {"pubmed", "europe pmc", "europepmc", "crossref", "doi", "publisher", "journal website",
@@ -278,8 +279,12 @@ def decide(item, kind, variants=()):
                          "abstract": "the record is a meeting abstract, not the full paper"}.get(
             rkind, f"the record is a {rkind}, but the CV lists a {kind.replace('_', ' ')}"))
     if problems:
-        out["status"] = "possible" if (sim >= 0.8 or t_same) else "not_found"
+        by_ajy = rec.get("matched_by") == "first author, journal, year" and problems == ["title differs"]
+        out["status"] = "possible" if (sim >= 0.8 or t_same or by_ajy) else "not_found"
         out["notes"] += problems
+        if by_ajy:
+            out["notes"].append("found by first author, journal and year; the CV title may be an earlier title")
+        out["problems"] = problems
         return out
 
     authoritative = source_key(rec) in AUTHORITATIVE and bool(out["link"] or doi_norm(rec.get("doi")) or pmid_norm(rec.get("pmid")))
@@ -389,9 +394,14 @@ def _clean_q(t):
     return " ".join(re.sub(r"[^\w\s\-]", " ", str(t or "")).split())[:250]
 
 
-def pubmed(title, doi=None, pmid=None):
+def pubmed(title, doi=None, pmid=None, term=None):
+    """Search by PMID, DOI or title; or, with term, run that PubMed query as given."""
     ids = [pmid_norm(pmid)] if pmid_norm(pmid) else []
-    if not ids:
+    if term and not ids:
+        r = get_json(EUTILS + "esearch.fcgi", {"db": "pubmed", "term": term, "retmode": "json", "retmax": 5})
+        ids = r.get("esearchresult", {}).get("idlist", [])
+        time.sleep(0.4)
+    elif not ids:
         stop = {"from", "with", "that", "this", "into", "using", "their", "between", "after", "over", "under", "than",
                 "among", "within", "without", "versus", "when", "were", "which", "there", "these", "those", "about"}
         words = [w for w in _clean_q(title).split() if len(w) > 3 and w.lower() not in stop][:10]
@@ -524,7 +534,37 @@ def look_up(item, kind, variants):
         except Exception:
             pass
     cands.sort(key=lambda x: -x[0])
-    return searched, (cands[0][1] if cands and cands[0][0] >= 0.8 else None)
+    if cands and cands[0][0] >= 0.8:
+        return searched, cands[0][1]
+    rec = by_author_journal_year(item, kind, variants, searched)
+    return searched, rec
+
+
+def by_author_journal_year(item, kind, variants, searched):
+    """Last try for a paper whose CV title differs from the published one (often an earlier title):
+    PubMed by first author, journal and year. Used only if exactly one record has the same first
+    author, journal and year and names the candidate. Its title differs, so it is only ever "to
+    confirm"; nothing is changed."""
+    first = (item.get("authors") or [None])[0]
+    journal, y = item.get("journal"), year_of(item.get("year"))
+    if kind != "journal_article" or not first or not journal or not y or looks_abbreviated(journal):
+        return None
+    j = re.sub(r"\s+", " ", re.sub(r"\b(AND|OR|NOT)\b", " ", _clean_q(journal))).strip()
+    term = f"{surname(first)}[1au] AND {j}[jour] AND {y - 1}:{y + 1}[dp]"
+    try:
+        recs = pubmed(None, term=term)
+        searched.append("PubMed (first author, journal, year)")
+    except Exception:
+        return None
+    keep = []
+    for rec in recs:
+        if journal_key(nice_journal(rec.get("journal"))) != journal_key(journal):
+            continue
+        rec["matched_by"] = "first author, journal, year"
+        res = decide(dict(item, check={"searched": searched, "record": rec}), kind, variants)
+        if res["status"] == "possible" and res.get("problems") == ["title differs"]:
+            keep.append(rec)
+    return keep[0] if len(keep) == 1 else None
 
 
 def main(argv=None):

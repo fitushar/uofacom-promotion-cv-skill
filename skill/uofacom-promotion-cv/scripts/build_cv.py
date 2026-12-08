@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.2"
+__version__ = "1.4.3"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -82,6 +82,17 @@ def parse_date(v):
     if m and m.group(1) in MONTHS:
         return D(m.group(2), MONTHS[m.group(1)])
     raise ValueError(f"unrecognised date: {v!r}")
+
+
+YEAR_RANGE = re.compile(r"\s*(\d{4})\s*(?:-|–|—|to)\s*(\d{4}|present|current)\s*", re.I)
+
+
+def split_range(v):
+    """'2020-2021' written in a single date field -> ('2020', '2021'); otherwise (v, None)."""
+    m = YEAR_RANGE.fullmatch(str(v)) if isinstance(v, str) else None
+    if not m:
+        return v, None
+    return m.group(1), ("present" if not m.group(2).isdigit() else m.group(2))
 
 
 def today():
@@ -516,6 +527,8 @@ class Builder:
             if s and not s.m:
                 self.rep.please_check("Certifications", f"Month missing (guidelines ask for month/year): {short(c.get('name', ''))}")
             runs = [c.get("name", "")]
+            if has(c, "number"):
+                runs.append(f", #{str(c['number']).lstrip('#').strip()}")
             if has(c, "issuer"):
                 runs.append(f", {c['issuer']}")
             if has(c, "status"):
@@ -638,21 +651,23 @@ class Builder:
         self.heading("honors")
         rows = []
         for h in self.cv.get("honors", []):
-            s = self._date(h.get("date"), "Honors")
+            d, end = split_range(h.get("date"))
+            s = self._date(d, "Honors")
             self.check_range(s, None, "Honors", h.get("title", ""))
-            rows.append((s.idx() if s else 0, s, h))
+            label = (f"{s.y} – {end if end != 'present' else ''}".rstrip() if s and end else (str(s.y) if s else ""))
+            rows.append((s.idx() if s else 0, s, h, label))
             if re.search(r"\bgrant\b", h.get("title", ""), re.I):
                 self.rep.please_check("Honors", f"Looks like a grant; grants must not be listed under Honors: {short(h['title'])}")
         rows.sort(key=lambda r: r[0])
         if not rows:
             self.na()
-        for _, s, h in rows:
+        for _, s, h, label in rows:
             runs = [h.get("title", "")]
             if has(h, "organization"):
                 runs.append(f", {h['organization']}")
             if has(h, "description"):
                 runs.append(f". {h['description']}")
-            self.dated(str(s.y) if s else "", runs)
+            self.dated(label, runs)
 
     def service(self):
         sec = self.sections["service"]
@@ -839,19 +854,21 @@ class Builder:
         self.heading(key)
         rows = []
         for it in self.cv.get(key, []):
-            s = self._date(it.get("date"), section_name)
-            rows.append((s.idx() if s else 0, s, it))
+            d, end = split_range(it.get("date"))
+            s = self._date(d, section_name)
+            label = (f"{s.my()} – {end if end != 'present' else ''}".rstrip() if s and end else (s.my() if s else ""))
+            rows.append((s.idx() if s else 0, s, it, label))
         rows.sort(key=lambda r: r[0])
         if not rows:
             self.na()
-        for _, s, it in rows:
-            self.dated(s.my() if s else "", self.bold_name(it.get("text", "")))
+        for _, s, it, label in rows:
+            self.dated(label, self.bold_name(it.get("text", "")))
 
     def presentations(self):
         sec = self.sections["presentations"]
         self.heading("presentations")
         scopes = sec.get("scope_order", ["international", "national", "regional"])
-        kept = []
+        kept, untyped = [], []
         for it in self.cv.get("presentations", []):
             s = self._date(it.get("date"), "Presentations")
             label = f"{it.get('title', '')} – {it.get('meeting', '')}"
@@ -862,9 +879,12 @@ class Builder:
                     self.rep.must_fix("Presentations", f"{f.capitalize()} missing: {short(label)}")
             self.acronym_check("Presentations", it.get("meeting"), label)
             if it.get("type") not in [x["key"] for x in sec["subsections"]]:
-                self.rep.must_fix("Presentations", "Invited or submitted not stated, so it is listed under Submitted; "
-                                  f"move it if it was invited: {short(label)}")
+                untyped.append(short(label, 60))
             kept.append((s.idx() if s else 0, s, it))
+        if untyped:
+            self.rep.please_check("Presentations", f"{len(untyped)} talk{'s do' if len(untyped) > 1 else ' does'} not "
+                                  "say invited or submitted, so they are listed under Submitted; move any that were "
+                                  "invited: " + "; ".join(untyped))
         for sub in sec["subsections"]:
             group = [r for r in kept if (r[2].get("type") or "submitted") == sub["key"]]
             if sub.get("optional") and not group:

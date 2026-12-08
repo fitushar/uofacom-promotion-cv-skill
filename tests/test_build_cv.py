@@ -237,7 +237,27 @@ class BadInput(unittest.TestCase):
         cv["presentations"].append({"scope": "national", "date": "2024-04", "title": "Untyped talk",
                                     "meeting": "Some Meeting", "location": "Denver, Colorado"})
         b, doc, rep = build(cv)
-        self.assertTrue(any("Invited or submitted not stated" in m for _, m in rep.must))
+        self.assertTrue(any("does not say invited or submitted" in m and "Untyped talk" in m for _, m in rep.check))
+        self.assertFalse(any("invited or submitted" in m.lower() for _, m in rep.must), "a missing type is not a must fix")
+
+    def test_year_range_in_single_date_field(self):
+        cv = load("rivera")
+        cv["honors"].append({"date": "2020-2021", "title": "Chief Resident"})
+        cv["media"] = [{"date": "2019 – present", "text": "Podcast host"}]
+        b, doc, rep = build(cv)
+        self.assertFalse([m for _, m in rep.must if "unrecognised date" in m])
+        with tempfile.TemporaryDirectory() as d:
+            run_build(cv, d)
+            text, _ = docx_text(next(os.path.join(d, f) for f in os.listdir(d) if f.endswith("_Clinical.docx")))
+        self.assertIn("2020 – 2021", text)
+
+    def test_certification_number_shown(self):
+        cv = load("rivera")
+        cv["certifications"][0]["number"] = "75571"
+        with tempfile.TemporaryDirectory() as d:
+            run_build(cv, d)
+            text, _ = docx_text(next(os.path.join(d, f) for f in os.listdir(d) if f.endswith("_Clinical.docx")))
+        self.assertIn(", #75571", text)
 
     def test_missing_dates_are_highlighted(self):
         b, doc, rep = build(load("rivera"))

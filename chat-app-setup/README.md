@@ -9,7 +9,7 @@ Download the two ready-made ZIP files from the [`dist/`](../dist) folder:
 
 > **Privacy:** CVs contain personal information. Use an AI account the university
 > approves for this kind of data (check UA guidance). The CV goes only to the chat app you
-> choose. For the citation check, publication titles, DOIs, PMIDs and author surnames are
+> choose. For the citation check, publication titles, DOIs, PMIDs, author surnames, journal names and years are
 > searched in PubMed, Europe PMC, Crossref or the app's web search; nothing else from the CV is sent.
 
 ---

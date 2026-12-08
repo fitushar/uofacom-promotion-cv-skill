@@ -5,7 +5,7 @@ description: Reformat a faculty CV, biosketch or list of activities into the Uni
 
 # UA College of Medicine – Tucson promotion CV formatter
 
-Version 1.4.2. Turns whatever a faculty member already has (their own CV, an NIH
+Version 1.4.3. Turns whatever a faculty member already has (their own CV, an NIH
 biosketch, Other Support, a list of talks, pasted text) into the CV format required for
 the College of Medicine – Tucson promotion dossier. The output is a Word file plus a
 review report that lists everything a person must check. Where the app can search the
@@ -118,6 +118,8 @@ a placement guide and examples. Key points:
 - Degree-awarded dates, cities and institutions only when the source states them. Don't
   copy the end of a training period into `date_awarded`.
 - If you expand an abbreviated journal or society name, add a flag with the original.
+- Date of birth, citizenship and similar personal details are not asked for: put each in
+  `not_on_cv` (category "Personal details") so the checklist shows it was left off.
 - Keep the department name as the source writes it. The department is now Radiology and
   Imaging Sciences; `build_cv.py` writes "Department of Medical Imaging" as the current
   name and lists each change in the checklist.
@@ -151,7 +153,7 @@ the corrections**, and lists every change in the checklist.
    the CV has them, even when the record shows a missing PMID or DOI or a different page
    range: put those only in `record`. The script compares the two, applies only certain
    corrections, and lists each one so it can be undone; a change you make yourself is not listed.
-4. Search with the title, DOI, PMID and first author's surname only. Never put contact
+4. Search with the title, DOI, PMID, first author's surname, journal and year only. Never put contact
    details or the whole CV into a search.
 5. A preprint (medRxiv, bioRxiv, arXiv), a meeting abstract or an erratum with the same
    title is not the published article. Record it with its true `type`; the script won't

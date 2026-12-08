@@ -57,7 +57,7 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
   Semantic Scholar, OpenAlex, ResearchGate, web search) give "unconfirmed" at most. A certain match needs
   same title, year ±1, same first author, the candidate in the record, a fitting record type and a link.
   Preprints, meeting abstracts and errata never replace an article. Every change is listed in the checklist.
-  The lookup sends only titles, DOIs, PMIDs and surnames, never the user's email.
+  The lookup sends only titles, DOIs, PMIDs, first-author surnames, journal names and years, never the user's email.
 - Keep SKILL.md and `chat-app-setup/PROJECT_INSTRUCTIONS.txt` in step; both carry the version number.
 - Completeness check: `source_inventory` (entries per heading of the main CV, written once before sorting)
   vs items tagged `source_heading` (flags with `not_placed: true` count too). A shortfall is a plain-words

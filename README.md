@@ -60,7 +60,7 @@ Prefer to type it yourself? Use the blank templates:
 
 ## How it was tested
 
-Beyond 63 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
+Beyond 66 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
 validation users) who prompt it the way real people do: novices, coordinators, power users
 who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
 instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
@@ -147,7 +147,7 @@ python skill/uofacom-promotion-cv/scripts/build_cv.py --template clinical --out 
 CVs contain personal information. Use an AI account the University approves for this
 kind of data, and upload a colleague's CV only with their permission. The chat app you choose
 processes the CV. The tool stores nothing. For the citation check it searches publication
-titles, DOIs, PMIDs and author surnames in PubMed, Europe PMC and Crossref (or the app does so
+titles, DOIs, PMIDs, author surnames, journal names and years in PubMed, Europe PMC and Crossref (or the app does so
 with its own web search); nothing else from the CV is sent.
 
 ## Roadmap

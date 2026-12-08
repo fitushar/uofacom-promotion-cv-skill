@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.3 (2026-12-08)
+
+Rough edges found in the same blind runs.
+
+- A paper that is not found under its CV title (often an earlier title) is searched in PubMed by
+  first author, journal and year. If exactly one record matches and names the candidate, it is
+  listed "to confirm" with its link; nothing is changed. The citation check now also sends the
+  journal name and year (privacy notes updated everywhere).
+- Date of birth, citizenship and similar personal details go in `not_on_cv` ("Personal details"),
+  so the checklist shows they were left off. Home address and phone stay as given.
+- Certifications take an optional licence or certificate `number`, shown as ", #75571".
+- Honors, media and work in progress accept a year range in one date field ("2020-2021").
+- Talks that do not say invited or submitted are one "please check" line, not one must-fix item
+  each.
+- Three new tests (66 in all).
+
 ## 1.4.2 (2026-12-08)
 
 Fixes from blind runs on three real CVs (kept private) that the promotions office had corrected.
