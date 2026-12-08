@@ -29,7 +29,7 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     "current_rank_start": "2020-07",              // needed for the time-in-rank limit
     "track": "clinical | career | tenure",        // picks the signed statement wording
     "orcid": "0000-0002-0000-0001",
-    "contact": ["Department of Medical Imaging", "University of Arizona College of Medicine – Tucson", "email"]
+    "contact": ["Department of Radiology and Imaging Sciences", "University of Arizona College of Medicine – Tucson", "email"]
   },
 
   "education": [{

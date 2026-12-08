@@ -1,11 +1,11 @@
 # Review report: Priya S. Natarajan, PhD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)
-- **Generated:** 2026-12-06 by build_cv.py 1.4.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.4.1 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
-- **Current rank:** Research Associate Professor, Department of Medical Imaging since 08/2018
+- **Current rank:** Research Associate Professor, Department of Radiology and Imaging Sciences since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
-- **At a glance:** 10 must fix; 29 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV; citations: 0 of 7 checked online (0 corrected, 0 to confirm, 0 not found)
+- **At a glance:** 10 must fix; 30 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV; citations: 0 of 7 checked online (0 corrected, 0 to confirm, 0 not found)
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
@@ -40,8 +40,9 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Service:** Before current rank (began 08/2018); likely should be removed. (Stanford Diversity Committee 2016–2018)
 - **Media:** Listed under Software in the original. The official headings have no software section; placed under Media (web-based material). Move it to Other Peer-Reviewed Publications if it was peer reviewed. (OpenDCE software)
 
-## Please check (14)
+## Please check (15)
 
+- **Department name:** 'Department of Medical Imaging' is now written as the department's current name, 'Department of Radiology and Imaging Sciences', in 4 places (candidate, employment, service). Change it back in the Word file if an entry should keep the old name.
 - **Education:** Month missing (Month/Year required): Bachelor of Technology (BTech), Indian Institute of Technology Madras
 - **Education:** Month missing (Month/Year required): Postdoctoral Fellowship, Radiological Sciences Laboratory, Stanford University
 - **Employment:** Month missing (Month/Year required): Joint appointment

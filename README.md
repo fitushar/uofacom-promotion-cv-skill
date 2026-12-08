@@ -60,7 +60,7 @@ Prefer to type it yourself? Use the blank templates:
 
 ## How it was tested
 
-Beyond 54 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
+Beyond 56 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
 validation users) who prompt it the way real people do: novices, coordinators, power users
 who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
 instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
@@ -152,7 +152,7 @@ with its own web search); nothing else from the CV is sent.
 
 ## Roadmap
 
-1. Pilot with the Department of Medical Imaging promotion team (5 to 10 CVs) to measure
+1. Pilot with the Department of Radiology and Imaging Sciences promotion team (5 to 10 CVs) to measure
    time saved and accuracy.
 2. ORCID import as a second source for publication lists.
 3. More formats (NIH biosketch, other UA colleges) as additional formats files.
@@ -160,5 +160,5 @@ with its own web search); nothing else from the CV is sent.
 ## Credits and license
 
 Developed by the [Tushar Lab](https://tusharlabratory.github.io/), University of Arizona,
-with the Department of Medical Imaging. MIT License. This is not an official College of
+with the Department of Radiology and Imaging Sciences. MIT License. This is not an official College of
 Medicine product; the official Faculty Affairs guidelines take precedence.

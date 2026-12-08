@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.4.1 (2026-12-08)
+
+From three real CVs the promotions office corrected (kept private, not in this repo).
+
+- Department name. The Department of Medical Imaging is now the Department of Radiology and
+  Imaging Sciences. `build_cv.py` writes the current name wherever the CV says "Department of
+  Medical Imaging" (or "Dept. of Medical Imaging", or a department field that is just "Medical
+  Imaging") and lists the change in the checklist under "Department name" so it can be undone.
+  Titles, journal names, meetings, publishers and degree fields are never renamed (for example
+  "IEEE Transactions on Medical Imaging"). The AI keeps the source wording; the chat path with no
+  Python writes the new name and lists each change. Two new tests (56 in all).
+- Journal names. The UA documents ask to "spell out acronyms" and point to Index Medicus/PubMed,
+  so acronyms such as JVIR are out, while full names and NLM abbreviations both meet the rule.
+  SKILL.md and the project instructions now say "journal acronyms" instead of "abbreviated
+  journals"; the skill still writes full names, one style per CV, and the checklist says so.
+  guidelines_summary.md quotes the rule.
+- Docs (README, CLAUDE.md, cv_schema.md, overview deck) use the new department name. The example
+  inputs and the frozen stress test fixtures keep the old name on purpose: they stand for CVs
+  faculty send in, and editing the fixtures would invalidate the recorded rounds.
+
 ## 1.4.0 (2026-12-08)
 
 Citation check, from the promotions office's main concern: citations in faculty CVs are often

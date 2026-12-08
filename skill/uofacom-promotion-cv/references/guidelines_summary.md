@@ -30,6 +30,17 @@ documents win if anything differs.
 11. **List of Collaborators and their Organizational Affiliations.** Alphabetical by last name. Co-authors and grant collaborators from the 60 months before submission, plus the candidate's advisors and sponsors (and, for non-clinical, mentors, supervisors and close coworkers from any time). If there are none, say so explicitly.
 12. **Signed Statement by Candidate.** The exact official sentence (below).
 
+## Journal names
+The headings document says "spell out acronyms"; the COM annotation says "Spell out
+acronyms in titles (refer to Index Medicus/PubMed)" and "follow standard formatting for
+such citations". So acronyms such as JVIR or AJR are not allowed. Full journal names and
+NLM (PubMed) abbreviations such as J Vasc Interv Radiol both meet the rule. This skill
+writes full names, one style for the whole CV.
+
+## Department name
+The Department of Medical Imaging is now the Department of Radiology and Imaging
+Sciences. `build_cv.py` writes the current name and lists each change in the checklist.
+
 ## Time limit (sections marked *time limited*)
 | Format | Rule as written | Setting in `formats/*.json` |
 |---|---|---|

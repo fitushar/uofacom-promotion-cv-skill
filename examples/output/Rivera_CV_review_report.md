@@ -1,11 +1,11 @@
 # Review report: Jordan A. Rivera, MD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Clinical faculty: Clinical Scholar and Clinician Educator series)
-- **Generated:** 2026-12-06 by build_cv.py 1.4.0 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.4.1 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
-- **Current rank:** Associate Professor, Clinical Scholar Track, Department of Medical Imaging since 07/2020
+- **Current rank:** Associate Professor, Clinical Scholar Track, Department of Radiology and Imaging Sciences since 07/2020
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations include items from 07/2020 onward. Limited to time in current rank (Clinical Dossier Appendix B, for Service/Outreach and Presentations). No fixed number of years.
-- **At a glance:** 7 must fix; 22 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV; citations: 3 of 7 checked online (1 corrected, 0 to confirm, 1 not found)
+- **At a glance:** 7 must fix; 23 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV; citations: 3 of 7 checked online (1 corrected, 0 to confirm, 1 not found)
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
@@ -32,8 +32,9 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Presentations:** No talk title in source (excluded anyway: before the time window). (Feb 2019 UNM Grand Rounds)
 - **Certifications:** Expanded 'CAQ' to Certificate of Added Qualification; ABR now calls this subspecialty certification, so confirm the preferred wording. (Neuroradiology CAQ 2015)
 
-## Please check (12)
+## Please check (13)
 
+- **Department name:** 'Department of Medical Imaging' is now written as the department's current name, 'Department of Radiology and Imaging Sciences', in 4 places (candidate, employment, service). Change it back in the Word file if an entry should keep the old name.
 - **Education:** Month missing (Month/Year required): Bachelor of Science (BS), University of Texas at Austin
 - **Education:** Month missing (Month/Year required): Transitional Internship, St. Joseph Mercy Hospital
 - **Education/Employment:** Gap of about 37 months before St. Joseph Mercy Hospital (guidelines ask for no gaps; add leave, training, etc.).

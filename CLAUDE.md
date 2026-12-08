@@ -4,7 +4,7 @@
 An AI skill that reformats a faculty member's existing CV (or biosketch, Other Support,
 activity lists) into the **University of Arizona College of Medicine – Tucson promotion
 dossier CV**, in both **clinical** and **non-clinical** formats. It was built for the
-Department of Medical Imaging promotions office. Status: **pilot**.
+Department of Radiology and Imaging Sciences promotions office. Status: **pilot**.
 
 Target users run it inside web chat apps (Claude.ai, ChatGPT, Gemini), not a CLI. So:
 - skill scripts must stay **Python standard library only** (no pip installs);

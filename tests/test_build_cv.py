@@ -121,6 +121,27 @@ class Rules(unittest.TestCase):
         self.assertEqual(name, "uofacom-promotion-cv")
 
 
+class Department(unittest.TestCase):
+    def test_former_department_name_is_replaced_and_listed(self):
+        cv = load("natarajan")
+        b, doc, rep = build(cv)
+        dumped = json.dumps(b.cv)
+        self.assertNotIn("Department of Medical Imaging", dumped)
+        self.assertIn("Department of Radiology and Imaging Sciences", dumped)
+        pubs = [p.get("journal") for p in b.cv["publications"]]
+        self.assertIn("IEEE Transactions on Medical Imaging", pubs, "journal names are never renamed")
+        self.assertIn("Electrical Engineering (Medical Imaging)", dumped, "degree fields are never renamed")
+        lines = [m for sec, m in rep.check if sec == "Department name"]
+        self.assertEqual(len(lines), 1)
+        self.assertIn("Change it back", lines[0])
+
+    def test_no_line_when_name_is_current(self):
+        cv = json.loads(json.dumps(load("natarajan")).replace("Department of Medical Imaging",
+                                                              "Department of Radiology and Imaging Sciences"))
+        b, doc, rep = build(cv)
+        self.assertFalse([m for sec, m in rep.check if sec == "Department name"])
+
+
 class Examples(unittest.TestCase):
     def test_rivera_clinical(self):
         b, doc, rep = build(load("rivera"))

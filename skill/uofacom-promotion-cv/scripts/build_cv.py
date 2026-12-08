@@ -28,13 +28,17 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.0"
+__version__ = "1.4.1"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
                  "not_on_cv", "flags", "other_scholarship")
 MISSING = {"hl": "yellow"}
 ONGOING = {"present", "current", "ongoing", "now", "to date", "-", ""}
+# The department's former name. build_cv writes the current name and lists each change.
+DEPT_OLD = re.compile(r"\b(?:Department|Dept\.?)\s+of\s+Medical\s+Imaging\b")
+DEPT_NEW = "Department of Radiology and Imaging Sciences"
+DEPT_KEEP = {"title", "title_english", "journal", "book", "publisher", "meeting", "field", "check"}
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 
@@ -196,6 +200,9 @@ class Builder:
         self.sections = {s["key"]: s for s in fmt["sections"]}
         self.seen_candidate_in_pubs = 0
         self.cite = []  # (section key, title, decision) for the citation check
+        self.rename_department()
+        if isinstance(cv.get("candidate"), dict):
+            self.cand = cand = cv["candidate"]
         self.apply_citation_checks()
 
         dossier = cv.get("dossier") if isinstance(cv.get("dossier"), dict) else {}
@@ -226,6 +233,34 @@ class Builder:
         self.collab_floor = sub_idx - fmt["collaborators"]["window_months"]
 
     window_seen = None
+
+    def rename_department(self):
+        """Write the department's current name in place of the former one and list where."""
+        where = []
+
+        def fix(v, section, key):
+            if isinstance(v, dict):
+                return {k: (x if k in DEPT_KEEP else fix(x, section, k)) for k, x in v.items()}
+            if isinstance(v, list):
+                return [fix(x, section, key) for x in v]
+            if isinstance(v, str):
+                new = DEPT_OLD.sub(DEPT_NEW, v)
+                if key == "department" and new.strip() == "Medical Imaging":
+                    new = "Radiology and Imaging Sciences"
+                if new != v:
+                    where.append(section)
+                return new
+            return v
+
+        for k in list(self.cv):
+            if k not in ("flags", "not_on_cv"):
+                self.cv[k] = fix(self.cv[k], k, k)
+        if where:
+            secs = ", ".join(dict.fromkeys(where))
+            self.rep.please_check("Department name", f"'Department of Medical Imaging' is now written as the "
+                                  f"department's current name, '{DEPT_NEW}', in {len(where)} "
+                                  f"place{'s' if len(where) > 1 else ''} ({secs}). Change it back in the Word "
+                                  "file if an entry should keep the old name.")
 
     def apply_citation_checks(self):
         """Compare each item with the record the AI found online; apply certain corrections."""
@@ -682,7 +717,8 @@ class Builder:
             else:
                 runs.append(f" {journal}.")
                 if re.search(r"\.|\b(J|Am|Coll|Radiol|Med|Clin|Int|Res|Eur|Nucl|Assoc)\b", journal):
-                    self.rep.please_check("Publications", f"Journal name looks abbreviated ('{journal}'); spell it out: {label}")
+                    self.rep.please_check("Publications", f"Journal name looks abbreviated ('{journal}'); this CV writes "
+                                         f"journal names in full, so spell it out: {label}")
             if accepted:
                 runs.append(" Accepted for publication" + (f" {y}" if y else "") + ".")
             else:
