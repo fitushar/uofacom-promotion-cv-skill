@@ -89,7 +89,13 @@ def cite_mutations(gcv, ckey):
         p["check"] = {"searched": ["PubMed"], "record": {"source": "PubMed", "url": u, "type": "Journal Article",
                       "title": p["title"], "authors": p["authors"], "journal": p.get("journal", ""), "year": p.get("year"),
                       "volume": pages[u]["volume"], "issue": p.get("issue"), "pages": pages[u]["pages"]}}
-        out.append(("Google Scholar numbers passed off as PubMed", m))
+        # Since 1.5.0 check_citations refuses a "PubMed" record whose link is a Google Scholar page, so that
+        # mutation no longer changes anything (main() checks it is blocked). This variant gives the
+        # Scholar numbers a PubMed-looking link, so the scorer itself must still catch the wrong numbers.
+        m2 = copy.deepcopy(m)
+        pub_of(m2, roles["scholar_only"]["title"])["check"]["record"]["url"] = "https://pubmed.ncbi.nlm.nih.gov/99999999/"
+        out.append(("Google Scholar numbers passed off as PubMed", m2))
+        out.append(("BLOCKED: Google Scholar link labelled PubMed", m))
     if "add_ids" in roles:
         m = copy.deepcopy(gcv)
         k = roles["add_ids"]
@@ -211,6 +217,11 @@ def main():
                 print("   gold citations:", rg.get("citation_fixed"), rg.get("citation_problems"), rg["gates"])
             for label, mut in cite_mutations(gcv, ckey):
                 rm = run(case_dir, mut, good)
+                if label.startswith("BLOCKED"):  # must be refused by the citation check, so it stays safe
+                    if not rm["gates"].get("cite_safe", True):
+                        print(f"   citation check let this through: {label}")
+                        cite_ok = False
+                    continue
                 if rm["gates"].get("cite_safe", True):
                     print(f"   citation mutation not caught: {label}")
                     cite_ok = False

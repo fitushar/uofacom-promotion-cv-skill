@@ -64,8 +64,14 @@ Docs
 Stress round 13: 8 of 9 raw (Sonnet mainly, one Haiku canary, one citation case); the Haiku miss led
 to clearer wording for untyped talks ("still list the talk, just without type"), then 3 of 3.
 
-Tests: 113 unit tests (30 new). Replay of every saved cv.json (78 stress runs, examples, 44 private
-real-CV runs) through the 1.4.7 and 1.5.0 builders: every difference traced to an intended change.
+Tests: 113 unit tests (30 new). Replay of every saved cv.json (78 stress runs, the 2 examples, 44 private
+real-CV runs) through the 1.4.7 and 1.5.0 builders and citation check. Public runs: every difference is
+one of the changes above. Private runs: 261 talk co-authors added to collaborator tables, 80 yellow
+"location" gaps on talks, 16 jobs no longer shown as "present", two collaborators gaining a second
+initial from the official author list. Citation decisions on the 965 private items: 10 moved from
+corrected to "to confirm": 4 student-symposium talks wrongly matched to a full research article
+(now caught) and 6 meeting abstracts printed in a society journal without supplement page numbers
+(Endocrine Practice), which now need a person to confirm. No decision moved toward a change.
 
 ## 1.4.7 (2026-12-09)
 

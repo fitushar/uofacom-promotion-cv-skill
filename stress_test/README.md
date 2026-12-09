@@ -378,6 +378,12 @@ real-CV runs) was rebuilt with the 1.4.7 and 1.5.0 builders and every difference
 intended change; that replay caught two regressions (a year-only job start read as not current, and
 the department rename skipped at Banner – University Medical Center Tucson), both fixed before release.
 
+`gold_check.py` change (not the scorer): one planted mistake labels a Google Scholar page "PubMed". From
+1.5.0 the citation check refuses a record whose link is not on the named source's site, so that mistake
+no longer changes the CV and the scorer had nothing to catch. `gold_check.py` now checks that it is
+refused, and adds a variant with a PubMed-looking link so the scorer must still catch the wrong numbers.
+SCORER OK on all three case sets.
+
 ### Limits
 
 In 7 runs, all on Claude Haiku (round 1 cases 1, 12, 17; round 2 case 1; round 3 cases
