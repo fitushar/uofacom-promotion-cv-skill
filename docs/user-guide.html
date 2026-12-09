@@ -164,7 +164,7 @@ footer p{max-width:none;margin:0}
 <div class="fact"><b>2 files</b><span>back each time, the CV and its checklist</span></div>
 </div>
 </div>
-<div class="go"><a class="btn" href="#setup">Set it up</a><a class="btn plain" href="#ask">Write your first message &#8250;</a></div>
+<div class="go"><a class="btn" href="#ask">Write your message</a><a class="btn plain" href="#setup">First time? Set it up &#8250;</a></div>
 
 <div class="stage" role="group" aria-label="How it works: your CV goes into a chat app, which returns a formatted Word CV and a checklist">
 <figure>
@@ -212,92 +212,11 @@ footer p{max-width:none;margin:0}
 </div>
 </header>
 
-<section class="band" style="padding-top:0">
-<div class="wrap two">
-<div class="card" style="background:var(--group)">
-<h3>New to AI chat apps</h3>
-<p class="hint" style="margin:0">Five things worth knowing first.</p>
-<ol class="list">
-<li><div>A chat app is a website where you type a request and it answers. Go to <b>claude.ai</b>, <b>chatgpt.com</b> or <b>gemini.google.com</b> and sign in. Your university may give you an account.</div></li>
-<li><div>To give it a file, click the paperclip or <b>+</b> next to the message box and choose your CV.</div></li>
-<li><div>It may ask a few short questions in one message. Answer in plain words, as you would a colleague.</div></li>
-<li><div>Files it makes appear in the chat as boxes you click to download.</div></li>
-<li><div>You can keep talking. "Here is the missing date" works; there is no need to start over.</div></li>
-</ol>
-</div>
-<div class="card" style="background:var(--group)">
-<h3>Used these apps before</h3>
-<p class="hint" style="margin:0">The short version.</p>
-<ol class="list">
-<li><div>Install the skill once (Claude, or ChatGPT on a work plan), or make a Project or Gem with the files.</div></li>
-<li><div>Attach the CV and give the format, the month your rank started and the submission month.</div></li>
-<li><div>Download the Word CV and the checklist, fill the yellow gaps, and reply with fixes to rebuild.</div></li>
-</ol>
-<p class="hint" style="margin:12px 0 0">Under the hood the AI writes a cv.json (see the <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/blob/main/skill/uofacom-promotion-cv/references/cv_schema.md">schema</a>) and a script builds the Word file, so you can ask to see or edit it.</p>
-</div>
-</div>
-</section>
-
-<section class="band grey" id="setup">
-<div class="wrap">
-<h2>Set it up once.</h2>
-<p class="sub">Choose the app you use. If your university gave you an approved AI account, use that one.</p>
-<div class="seg" id="seg" role="group" aria-label="Choose your app">
-<button id="b-claude" data-app="claude" aria-pressed="true">Claude</button>
-<button id="b-chatgpt" data-app="chatgpt" aria-pressed="false">ChatGPT</button>
-<button id="b-gemini" data-app="gemini" aria-pressed="false">Gemini</button>
-</div>
-<p class="seghint" id="seghint">Easiest to set up, and works on the free plan.</p>
-
-<div class="panel on" id="p-claude">
-<ol class="steps">
-<li><span class="num">1</span><div><h3>Download the skill file</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">uofacom-promotion-cv.zip</a>. It saves to your Downloads folder. <b>Leave it zipped</b>; Claude wants the zip as it is.</p></div>
-<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">uofacom-promotion-cv.zip</span><span class="dim">Downloads</span></div></div></li>
-<li><span class="num">2</span><div><h3>Turn on file creation</h3><p>In Claude, click your name or initials at the bottom left, open <b>Settings</b>, then <b>Capabilities</b>, and switch on <b>Code execution and file creation</b>. Also turn on <b>web search</b> (in the tools menu under the message box) so it can check your citations. On a Team or Enterprise plan, an administrator may need to allow skills first.</p></div>
-<div class="mini" aria-hidden="true"><span class="lbl">Capabilities</span><div class="row">Code execution and file creation<span class="sw"></span></div></div></li>
-<li><span class="num">3</span><div><h3>Upload the skill</h3><p>Find <b>Skills</b> (under Capabilities or Customize, depending on your version), click <b>Upload skill</b> and choose the zip. It appears in the list with its switch on. Can't find Skills? Menus change from time to time, so ask your department coordinator or IT.</p></div>
-<div class="mini" aria-hidden="true"><span class="lbl">Skills</span><div class="row">uofacom-promotion-cv<span class="sw"></span></div><span class="pill">Upload skill</span></div></li>
-<li><span class="num">4</span><div><h3>Start a new chat</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a>. Claude uses the skill on its own when you mention the promotion CV. After a few minutes it shows two download boxes, the CV and the checklist. Click each one to save it.</p></div>
-<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">Rivera_CV.docx</span><span class="dim">attached</span></div><div class="row">Please turn my attached CV into the…</div></div></li>
-</ol>
-</div>
-
-<div class="panel" id="p-chatgpt">
-<div class="card alt"><h3>On a work plan (Business, Enterprise, Edu or Healthcare)</h3><p style="margin:0">You can upload the same skill as Claude users. In the ChatGPT sidebar open <b>Skills</b> (under Plugins in some versions), choose <b>Add</b>, then <b>Upload from your computer</b> and pick <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">uofacom-promotion-cv.zip</a>, still zipped. Then start a chat as in step 4 below.</p></div>
-<h3 style="margin:0 4px 12px">On the Free or Plus plan, make a Project</h3>
-<ol class="steps">
-<li><span class="num">1</span><div><h3>Download the files</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">chat-app-files.zip</a>, then open it (double-click on most computers) to get eight files.</p></div>
-<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">PROJECT_INSTRUCTIONS.txt</span></div><div class="row">build_cv.py, docx_writer.py<span class="dim">+4 more</span></div></div></li>
-<li><span class="num">2</span><div><h3>Make a Project</h3><p>In the ChatGPT sidebar, click <b>New project</b> and call it "Promotion CV".</p></div>
-<div class="mini" aria-hidden="true"><span class="pill">+ New project</span><div class="row"><span class="lbl">Promotion CV</span></div></div></li>
-<li><span class="num">3</span><div><h3>Add instructions and files</h3><p>Open PROJECT_INSTRUCTIONS.txt, copy everything, and paste it into the Project's <b>Instructions</b>. Then add the other seven files to the Project's <b>Files</b>.</p></div>
-<div class="mini" aria-hidden="true"><div class="row">Instructions<span class="dim">pasted</span></div><div class="row">Files<span class="dim">6 added</span></div></div></li>
-<li><span class="num">4</span><div><h3>Chat inside the Project</h3><p>Start a chat inside "Promotion CV", attach your CV and paste the message from <a href="#ask">What to type</a>. Leave <b>Search</b> on so it can check your citations.</p></div>
-<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">Promotion CV</span><span class="dim">project</span></div><div class="row">CV.pdf<span class="dim">attached</span></div></div></li>
-</ol>
-</div>
-
-<div class="panel" id="p-gemini">
-<ol class="steps">
-<li><span class="num">1</span><div><h3>Download the files</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">chat-app-files.zip</a> and open it. Also download the blank Word template for your format: <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_Clinical.docx">clinical</a> or <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_NonClinical.docx">non-clinical</a>.</p></div>
-<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">chat-app-files.zip</span></div><div class="row">CV_Template_Clinical.docx</div></div></li>
-<li><span class="num">2</span><div><h3>Make a Gem</h3><p>In Gemini, open <b>Gems</b>, click <b>New Gem</b>, name it "Promotion CV", and paste all of PROJECT_INSTRUCTIONS.txt into its instructions.</p></div>
-<div class="mini" aria-hidden="true"><span class="pill">+ New Gem</span><div class="row">Instructions<span class="dim">pasted</span></div></div></li>
-<li><span class="num">3</span><div><h3>Add the knowledge files</h3><p>Add the other files under <b>Knowledge</b>. If Gemini refuses the three .py files, skip them; a Gem doesn't run them anyway.</p></div>
-<div class="mini" aria-hidden="true"><div class="row">Knowledge<span class="dim">4 files added</span></div></div></li>
-<li><span class="num">4</span><div><h3>Chat with the Gem</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a>. Gemini writes the CV as text in its answer. Copy it into the blank template, then fill the gaps it lists. It also lists citation details to confirm; it does not change them itself.</p></div>
-<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">Promotion CV</span><span class="dim">Gem</span></div><div class="row">CV text to copy into Word</div></div></li>
-</ol>
-</div>
-<p class="small">The small drawings are sketches, so your screen may look a little different. Examples use invented people and papers. The Claude setup has been tested most; the ChatGPT and Gemini setups were tested in simulation, so tell your coordinator if a step doesn't match.</p>
-<div class="privacy"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><p><b>Privacy.</b> A CV holds personal information. Use an account your university approves for it, and upload a colleague's CV only with their permission. The CV goes only to the chat app you choose. To check citations, the app searches the web for publication titles, DOIs, author surnames, journal names and years; nothing else from the CV is sent.</p></div>
-</div>
-</section>
-
-<section class="band" id="ask">
+<section class="band grey" id="ask">
 <div class="wrap">
 <h2>What to type.</h2>
 <p class="sub">Fill in what you know and the message writes itself. Leave a box empty if you're not sure; the app will ask.</p>
+<p class="hint" style="margin:-8px 0 22px">First time here? <a href="#setup">Set it up once below</a> (about 15 minutes), then attach the CV and paste this message.</p>
 <div class="builder">
 <div class="form">
 <div class="field"><label for="f-who">Whose CV is it?</label><select id="f-who"><option value="me">Mine</option><option value="other">A faculty member I support</option></select></div>
@@ -319,6 +238,69 @@ footer p{max-width:none;margin:0}
 <div class="card" style="background:var(--group)"><h3>Good to know</h3><ul><li>Attach everything you have: CV, biosketch, Other Support, lists of talks. Scans and PDFs are fine.</li><li>It won't guess missing details, even if you ask. It leaves a yellow highlight so you can add the true ones.</li><li>It follows the official rules even if you ask otherwise, and tells you when it did.</li><li>Date of birth, citizenship and similar personal details are left off, because the dossier CV does not ask for them. The checklist lists what was left off.</li><li>If your CV still says Department of Medical Imaging, it uses the current name, Radiology and Imaging Sciences, and notes this in the checklist.</li></ul></div>
 <div class="card" style="background:var(--group)"><h3>Later messages that work well</h3><ul><li>"Here are the missing PMIDs: …" then a list.</li><li>"The co-PI on the R01 is Dr. Lee. The other grants had none."</li><li>"Please switch to the non-clinical format."</li><li>"Show me what you left off and why."</li></ul></div>
 </div>
+</div>
+</section>
+
+<section class="band" id="setup">
+<div class="wrap">
+<h2>Set it up once.</h2>
+<p class="sub">Choose the app you use. If your university gave you an approved AI account, use that one.</p>
+<div class="faq" style="margin-bottom:22px;background:var(--group)"><details><summary>New to AI chat apps? Five things worth knowing</summary><ol class="list" style="margin:0 0 18px">
+<li><div>A chat app is a website where you type a request and it answers. Go to <b>claude.ai</b>, <b>chatgpt.com</b> or <b>gemini.google.com</b> and sign in. Your university may give you an account.</div></li>
+<li><div>To give it a file, click the paperclip or <b>+</b> next to the message box and choose your CV.</div></li>
+<li><div>It may ask a few short questions in one message. Answer in plain words, as you would a colleague.</div></li>
+<li><div>Files it makes appear in the chat as boxes you click to download.</div></li>
+<li><div>You can keep talking. "Here is the missing date" works; there is no need to start over.</div></li>
+</ol></details></div>
+<div class="seg" id="seg" role="group" aria-label="Choose your app">
+<button id="b-claude" data-app="claude" aria-pressed="true">Claude</button>
+<button id="b-chatgpt" data-app="chatgpt" aria-pressed="false">ChatGPT</button>
+<button id="b-gemini" data-app="gemini" aria-pressed="false">Gemini</button>
+</div>
+<p class="seghint" id="seghint">Easiest to set up, and works on the free plan.</p>
+
+<div class="panel on" id="p-claude">
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Download the skill file</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">uofacom-promotion-cv.zip</a>. It saves to your Downloads folder. <b>Leave it zipped</b>; Claude wants the zip as it is.</p></div>
+<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">uofacom-promotion-cv.zip</span><span class="dim">Downloads</span></div></div></li>
+<li><span class="num">2</span><div><h3>Turn on file creation</h3><p>In Claude, click your name or initials at the bottom left, open <b>Settings</b>, then <b>Capabilities</b>, and switch on <b>Code execution and file creation</b>. Also turn on <b>web search</b> (in the tools menu under the message box) so it can check your citations. On a Team or Enterprise plan, an administrator may need to allow skills first.</p></div>
+<div class="mini" aria-hidden="true"><span class="lbl">Capabilities</span><div class="row">Code execution and file creation<span class="sw"></span></div></div></li>
+<li><span class="num">3</span><div><h3>Upload the skill</h3><p>Find <b>Skills</b> (under Capabilities or Customize, depending on your version), click <b>Upload skill</b> and choose the zip. It appears in the list with its switch on. Can't find Skills? Menus change from time to time, so ask your department coordinator or IT.</p></div>
+<div class="mini" aria-hidden="true"><span class="lbl">Skills</span><div class="row">uofacom-promotion-cv<span class="sw"></span></div><span class="pill">Upload skill</span></div></li>
+<li><span class="num">4</span><div><h3>Start a new chat</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a> above. Claude uses the skill on its own when you mention the promotion CV. After a few minutes it shows two download boxes, the CV and the checklist. Click each one to save it.</p></div>
+<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">Rivera_CV.docx</span><span class="dim">attached</span></div><div class="row">Please turn my attached CV into the…</div></div></li>
+</ol>
+</div>
+
+<div class="panel" id="p-chatgpt">
+<div class="card alt"><h3>On a work plan (Business, Enterprise, Edu or Healthcare)</h3><p style="margin:0">You can upload the same skill as Claude users. In the ChatGPT sidebar open <b>Skills</b> (under Plugins in some versions), choose <b>Add</b>, then <b>Upload from your computer</b> and pick <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">uofacom-promotion-cv.zip</a>, still zipped. Then start a chat as in step 4 below.</p></div>
+<h3 style="margin:0 4px 12px">On the Free or Plus plan, make a Project</h3>
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Download the files</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">chat-app-files.zip</a>, then open it (double-click on most computers) to get eight files.</p></div>
+<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">PROJECT_INSTRUCTIONS.txt</span></div><div class="row">build_cv.py, docx_writer.py<span class="dim">+4 more</span></div></div></li>
+<li><span class="num">2</span><div><h3>Make a Project</h3><p>In the ChatGPT sidebar, click <b>New project</b> and call it "Promotion CV".</p></div>
+<div class="mini" aria-hidden="true"><span class="pill">+ New project</span><div class="row"><span class="lbl">Promotion CV</span></div></div></li>
+<li><span class="num">3</span><div><h3>Add instructions and files</h3><p>Open PROJECT_INSTRUCTIONS.txt, copy everything, and paste it into the Project's <b>Instructions</b>. Then add the other seven files to the Project's <b>Files</b>.</p></div>
+<div class="mini" aria-hidden="true"><div class="row">Instructions<span class="dim">pasted</span></div><div class="row">Files<span class="dim">6 added</span></div></div></li>
+<li><span class="num">4</span><div><h3>Chat inside the Project</h3><p>Start a chat inside "Promotion CV", attach your CV and paste the message from <a href="#ask">What to type</a> above. Leave <b>Search</b> on so it can check your citations.</p></div>
+<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">Promotion CV</span><span class="dim">project</span></div><div class="row">CV.pdf<span class="dim">attached</span></div></div></li>
+</ol>
+</div>
+
+<div class="panel" id="p-gemini">
+<ol class="steps">
+<li><span class="num">1</span><div><h3>Download the files</h3><p>Click <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">chat-app-files.zip</a> and open it. Also download the blank Word template for your format: <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_Clinical.docx">clinical</a> or <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_NonClinical.docx">non-clinical</a>.</p></div>
+<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">chat-app-files.zip</span></div><div class="row">CV_Template_Clinical.docx</div></div></li>
+<li><span class="num">2</span><div><h3>Make a Gem</h3><p>In Gemini, open <b>Gems</b>, click <b>New Gem</b>, name it "Promotion CV", and paste all of PROJECT_INSTRUCTIONS.txt into its instructions.</p></div>
+<div class="mini" aria-hidden="true"><span class="pill">+ New Gem</span><div class="row">Instructions<span class="dim">pasted</span></div></div></li>
+<li><span class="num">3</span><div><h3>Add the knowledge files</h3><p>Add the other files under <b>Knowledge</b>. If Gemini refuses the three .py files, skip them; a Gem doesn't run them anyway.</p></div>
+<div class="mini" aria-hidden="true"><div class="row">Knowledge<span class="dim">4 files added</span></div></div></li>
+<li><span class="num">4</span><div><h3>Chat with the Gem</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a> above. Gemini writes the CV as text in its answer. Copy it into the blank template, then fill the gaps it lists. It also lists citation details to confirm; it does not change them itself.</p></div>
+<div class="mini" aria-hidden="true"><div class="row"><span class="lbl">Promotion CV</span><span class="dim">Gem</span></div><div class="row">CV text to copy into Word</div></div></li>
+</ol>
+</div>
+<p class="small">The small drawings are sketches, so your screen may look a little different. Examples use invented people and papers. The Claude setup has been tested most; the ChatGPT and Gemini setups were tested in simulation, so tell your coordinator if a step doesn't match.</p>
+<div class="privacy"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><p><b>Privacy.</b> A CV holds personal information. Use an account your university approves for it, and upload a colleague's CV only with their permission. The CV goes only to the chat app you choose. To check citations, the app searches the web for publication titles, DOIs, author surnames, journal names and years; nothing else from the CV is sent.</p></div>
 </div>
 </section>
 
@@ -378,6 +360,7 @@ footer p{max-width:none;margin:0}
 <details><summary>The citation check is taking a long time</summary><p>In Claude, and in ChatGPT with the skill, a small program looks each paper up one at a time, so a long list with many abstracts can take 20 minutes or more. Its progress is saved after every paper. If it stops part way, type "Please continue the citation check" and it carries on where it stopped.</p></details>
 <details><summary>Where do clinical trials, early jobs and teaching roles go?</summary><p>These follow what our promotions office decided. <b>Clinical trials</b> go under Awarded Grants and Contracts with their own <b>Clinical Trials</b> heading, funded or not; if there is no budget or effort, neither is asked for, only checked. <b>Paid jobs</b> always stay in the employment chronology. An <b>unpaid or volunteer</b> job that ended before the current rank is left off and listed in the checklist, so you can put it back. If a job from your training years does not say whether it was paid, it stays, and the checklist asks you once which of those jobs were unpaid. <b>Teaching roles</b> listed under service, such as case conference facilitator or board exam remediation counselor, go to the Teaching Portfolio list. <b>Date of birth and citizenship</b> are left off. Journal names are written out in full.</p></details>
 <details><summary>It refused something I asked for</summary><p>It keeps to the official university rules, for example oldest to newest order, teaching in the Teaching Portfolio and the exact signed statement. It tells you when it did this. You can still change the Word file yourself if your office agrees.</p></details>
+<details><summary>What happens behind the scenes?</summary><p>The AI reads your CV and writes its details into a structured file called cv.json (see the <a href="https://github.com/fitushar/uofacom-promotion-cv-skill/blob/main/skill/uofacom-promotion-cv/references/cv_schema.md">schema</a>). A small program then applies every College rule the same way each time and builds the Word file and the checklist, so you can ask to see or edit cv.json.</p></details>
 <details><summary>Is this an official university tool?</summary><p>No. It is a helper built from the official College of Medicine and Faculty Affairs documents, which are linked in the skill. Your promotions office has the final word.</p></details>
 </div>
 </div>
