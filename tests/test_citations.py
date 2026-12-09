@@ -228,6 +228,123 @@ class Matching(unittest.TestCase):
         self.assertEqual(cc.surname("Jordan A. Rivera, MD"), "rivera")
 
 
+class CouncilFixes150(unittest.TestCase):
+    """Council review 2026-12-09: citation check side effects."""
+
+    def test_radiology_family_keeps_first_word(self):
+        self.assertEqual(cc.nice_journal("Radiology. Artificial intelligence"), "Radiology. Artificial Intelligence")
+        self.assertNotEqual(cc.journal_key("Radiology. Artificial intelligence"), cc.journal_key("Artificial intelligence"))
+        self.assertEqual(cc.nice_journal("AJNR. American journal of neuroradiology"), "American Journal of Neuroradiology")
+
+    def test_group_author_kept(self):
+        self.assertEqual(cc.to_nlm("NLST Research Team"), "NLST Research Team")
+        self.assertEqual(cc.to_nlm("et al."), "")
+        self.assertEqual(cc.to_nlm("Jordan A. Rivera"), "Rivera JA")
+
+    def test_et_al_in_cv_is_replaced_by_full_list(self):
+        r = decide(item(authors=["Rivera JA", "et al."]), rec(authors=["Rivera JA", "Okafor N", "Lee S"]))
+        self.assertEqual(r["new"]["authors"], ["Rivera JA", "Okafor N", "Lee S"])
+
+    def test_author_change_names_positions(self):
+        r = decide(item(authors=["Rivera JA", "Okafor N", "Smyth P"]), rec(authors=["Rivera JA", "Okafor N", "Smith P"]))
+        old, new = [(o, n) for f, o, n in r["changes"] if f == "authors"][0]
+        self.assertIn("#3 Smyth P", old)
+        self.assertIn("#3 Smith P", new)
+
+    def test_same_surname_other_initial_is_not_a_variant(self):
+        r = decide(item(authors=["Rivera JA", "Rivera M"]), rec(authors=["Rivera JA", "Rivera MK", "Okafor N"]))
+        self.assertEqual(r["extra_variants"], ["Rivera JA"])
+
+    def test_same_surname_only_other_initial_is_not_the_candidate(self):
+        r = decide(item(authors=["Rivera M", "Okafor N"]), rec(authors=["Rivera M", "Okafor N"]))
+        self.assertNotIn(r["status"], ("corrected", "matched"))
+
+    def test_journal_must_agree_without_ids(self):
+        r = decide(item(doi="", pmid=""), rec(journal="Journal of Something Else", doi="10.0000/other", pmid="99100099"))
+        self.assertEqual(r["status"], "possible")
+        self.assertIn("journal differs", r["notes"])
+
+    def test_journal_may_differ_when_doi_matches(self):
+        r = decide(item(journal="Radiol", doi="10.0000/ex.radiol.2025.1"), rec(journal="Radiology"))
+        self.assertIn(r["status"], ("corrected", "matched"))
+
+    def test_abbreviation_is_the_same_journal(self):
+        self.assertTrue(cc.journal_match("AJR Am J Roentgenol", "AJR. American journal of roentgenology"))
+        self.assertTrue(cc.journal_match("J Am Coll Radiol", "Journal of the American College of Radiology"))
+        self.assertFalse(cc.journal_match("Radiology", "European Radiology Experimental"))
+        same = [("N Engl J Med", "The New England journal of medicine"),
+                ("Proc Natl Acad Sci U S A", "Proceedings of the National Academy of Sciences of the United States of America"),
+                ("AJNR Am J Neuroradiol", "AJNR. American journal of neuroradiology"),
+                ("JAMA Oncol", "JAMA oncology"), ("Radiol Imaging Cancer", "Radiology. Imaging cancer"),
+                ("Abdominal Radiology", "Abdominal radiology (New York)"), ("Life (Basel)", "Life (Basel, Switzerland)")]
+        other = [("Radiology", "Radiology. Artificial intelligence"), ("JAMA Oncol", "Oncology"),
+                 ("Eur J Radiol", "European radiology")]
+        for a, b in same:
+            self.assertTrue(cc.journal_match(a, b), (a, b))
+        for a, b in other:
+            self.assertFalse(cc.journal_match(a, b), (a, b))
+
+    def test_reply_in_another_journal_is_not_matched(self):
+        r = decide(item(title="Reply", journal="Radiology", doi="", pmid=""),
+                   rec(title="Reply", journal="European Radiology", doi="10.0000/x", pmid="99100098"))
+        self.assertNotIn(r["status"], ("corrected", "matched"))
+
+    def _talk(self, **kw):
+        p = {"type": "abstract", "scope": "national", "date": "2023-11", "title": "Low-dose CT protocol audit",
+             "meeting": "RSNA", "location": "Chicago, Illinois"}
+        p.update(kw)
+        return p
+
+    def test_talk_record_without_authors_needs_meeting(self):
+        r = cc.decide(dict(self._talk(), check={"searched": ["web search"], "record": {
+            "source": "meeting website", "url": "https://example.org/a/1", "type": "meeting abstract",
+            "title": "Low-dose CT protocol audit", "meeting": "European Congress of Radiology", "date": "2023"}}),
+            "presentation", VARIANTS)
+        self.assertNotIn(r["status"], ("corrected", "matched"))
+
+    def test_talk_matched_to_full_article_is_refused(self):
+        r = cc.decide(dict(self._talk(), check={"searched": ["PubMed"], "record": {
+            "source": "PubMed", "url": "https://pubmed.ncbi.nlm.nih.gov/99100007/", "type": "Journal Article",
+            "title": "Low-dose CT protocol audit", "authors": ["Rivera JA"], "journal": "Radiology",
+            "year": 2024, "volume": "310", "issue": "1", "pages": "e1", "doi": "10.0000/full"}}), "presentation", VARIANTS)
+        self.assertIn("the record is a full article, not the meeting abstract", r["notes"])
+
+    def test_talk_matched_to_supplement_is_fine(self):
+        r = cc.decide(dict(self._talk(published_in="Radiology"), check={"searched": ["PubMed"], "record": {
+            "source": "PubMed", "url": "https://pubmed.ncbi.nlm.nih.gov/99100008/", "type": "Journal Article",
+            "title": "Low-dose CT protocol audit", "authors": ["Rivera JA"], "journal": "Radiology",
+            "year": 2023, "volume": "309", "issue": "Suppl 1", "pages": "S12"}}), "presentation", VARIANTS)
+        self.assertIn(r["status"], ("corrected", "matched"))
+
+    def test_talk_in_journal_supplement_pages_is_fine(self):
+        r = cc.decide(dict(self._talk(meeting="Society of Interventional Radiology Annual Meeting"),
+                           check={"searched": ["Crossref"], "record": {
+            "source": "Crossref", "url": "https://doi.org/10.0000/jvir.1", "type": "journal article",
+            "title": "Low-dose CT protocol audit", "authors": ["Rivera JA"], "journal": "Journal of Vascular and Interventional Radiology",
+            "year": 2023, "volume": "34", "issue": "3", "pages": "S58", "doi": "10.0000/jvir.1"}}), "presentation", VARIANTS)
+        self.assertIn(r["status"], ("corrected", "matched"))
+
+    def test_journal_acronym_does_not_block(self):
+        r = decide(item(journal="CVIR", doi="", pmid=""), rec(journal="Cardiovascular and interventional radiology"))
+        self.assertIn(r["status"], ("corrected", "matched"))
+
+    def test_source_label_must_fit_link(self):
+        r = decide(item(), rec(url="https://www.researchgate.net/publication/1"))
+        self.assertEqual(r["status"], "unconfirmed")
+        r = decide(item(), rec(source="PubMed", url="https://www.example-journal.org/x"))
+        self.assertEqual(r["status"], "unconfirmed")
+        r = decide(item(), rec(source="publisher", url="https://www.example-journal.org/x"))
+        self.assertIn(r["status"], ("corrected", "matched"))
+
+    def test_missing_cv_json_is_a_plain_message(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, os.path.join(SCRIPTS, "check_citations.py"), os.path.join(d, "nope.json")],
+                               capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("was not found", r.stdout)
+        self.assertNotIn("Traceback", r.stderr)
+
+
 class Build(unittest.TestCase):
     def test_corrections_reach_cv_and_checklist(self):
         cv = clean("rivera")

@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.7"
+__version__ = "1.5.0"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",

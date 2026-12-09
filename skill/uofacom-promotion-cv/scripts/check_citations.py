@@ -31,16 +31,36 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-__version__ = "1.4.7"
+__version__ = "1.5.0"
 
-# Records from these may correct a citation. Finders only help locate the work.
+# Records from these may correct a citation (the "source" label the AI copies into the check block).
 AUTHORITATIVE = {"pubmed", "europe pmc", "europepmc", "crossref", "doi", "publisher", "journal website",
                  "meeting website", "meeting program", "abstract archive"}
+# Finders only help locate the work: a record from one is "unconfirmed" at most.
 FINDERS = {"openalex", "semantic scholar", "google scholar", "researchgate", "web search", "other"}
+# Web hosts that belong to finders. A record labelled with an authoritative source but linked to one of
+# these hosts is treated as a finder record.
+FINDER_HOSTS = ("scholar.google", "semanticscholar.org", "openalex.org", "researchgate.net", "academia.edu",
+                "bing.com", "google.com", "duckduckgo.com", "scite.ai", "connectedpapers.com")
+# Hosts each authoritative label may link to; labels not listed (publisher, journal or meeting pages)
+# may link anywhere except a finder host.
+SOURCE_HOSTS = {"pubmed": ("ncbi.nlm.nih.gov",), "europe pmc": ("europepmc.org", "ebi.ac.uk"),
+                "europepmc": ("europepmc.org", "ebi.ac.uk"), "crossref": ("crossref.org", "doi.org"),
+                "doi": ("doi.org",)}
+# Surname particles that stay with the family name ("van der Berg H").
 PARTICLES = {"van", "von", "de", "da", "del", "della", "der", "di", "du", "le", "la", "dos", "das", "ten", "ter", "st"}
 PREPRINT_VENUES = ("medrxiv", "biorxiv", "arxiv", "research square", "ssrn", "preprints.org", "techrxiv", "chemrxiv")
+# A journal or meeting name that looks abbreviated (a full name from the record is preferred).
 ABBREV_RE = re.compile(r"\.|\b(J|Am|Coll|Radiol|Med|Clin|Int|Res|Eur|Nucl|Assoc)\b")
+# Words kept lower case inside a title-cased journal name.
 SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with", "und", "et"}
+# Group authors ("NLST Research Team", "ACRIN 6698 Investigators") are kept exactly as written.
+GROUP_RE = re.compile(r"\b(group|team|consortium|investigators|collaborat\w*|committee|network|society|trial|"
+                      r"study|working|association|alliance|initiative|council|panel|members|registry)\b", re.I)
+ETAL_RE = re.compile(r"^\s*(et\.?\s*al\.?|and others|others)\s*$", re.I)
+# A leading all-capitals short title ("AJNR. American journal of ...") is dropped; "Radiology. Artificial
+# intelligence" keeps its first word because that is the journal's full name.
+LEAD_ABBR = re.compile(r"^[A-Z]{2,8}\.\s+(?=[A-Z])")
 
 
 # --------------------------------------------------------------------------
@@ -125,8 +145,10 @@ def to_nlm(a):
             return to_nlm(a["name"])
         return f"{fam.strip()} {_initials(giv)}".strip()
     s = _strip_degrees(" ".join(str(a or "").replace("*", "").split()).strip(" ,;."))
-    if not s:
+    if not s or ETAL_RE.match(s):
         return ""
+    if GROUP_RE.search(s) and len(s.split()) >= 2:
+        return s
     m = re.fullmatch(r"(.+?),?\s+(Jr|Sr|2nd|3rd|4th|II|III|IV)\.?", s)
     if m:  # "Armato SG 3rd", "Samuel G. Armato III" -> keep the suffix after the initials
         return f"{to_nlm(m.group(1))} {m.group(2)}"
@@ -143,7 +165,82 @@ def to_nlm(a):
     return f"{fam} {_initials(giv)}".strip()
 
 
+def is_group(a):
+    s = a if isinstance(a, str) else (a.get("name") or "" if isinstance(a, dict) else "")
+    return bool(GROUP_RE.search(s or "")) and len(str(s).split()) >= 2
+
+
+def initials(a):
+    """Initials of an NLM name ("Rivera JA" -> "JA"), or ""."""
+    if is_group(a):
+        return ""
+    n = re.sub(r"\s+(Jr|Sr|2nd|3rd|4th|II|III|IV)$", "", to_nlm(a))
+    parts = n.split()
+    return parts[-1] if len(parts) > 1 and re.fullmatch(r"[A-Z]{1,4}", parts[-1]) else ""
+
+
+def initials_fit(a, b):
+    """Same first initial, or one of them has none."""
+    x, y = initials(a), initials(b)
+    return not x or not y or x[0] == y[0]
+
+
+def journal_match(a, b):
+    """Same journal: equal keys, or one name is an abbreviation of the other ("AJR Am J Roentgenol" and
+    "AJR. American journal of roentgenology")."""
+    # PubMed adds the place to some names: "Abdominal radiology (New York)", "Life (Basel, Switzerland)".
+    a, b = (re.sub(r"\s*\([^)]*\)\s*$", "", str(x or "")).strip() for x in (a, b))
+    ka, kb = journal_key(a), journal_key(b)
+    if not ka or not kb:
+        return True
+    if ka == kb:
+        return True
+    lead = re.compile(r"^\s*(?:the\s+)?([A-Z]{2,8})\.?\s+", re.I)
+    la, lb = lead.match(str(a or "")), lead.match(str(b or ""))
+    same_lead = bool(la and lb and la.group(1) == lb.group(1) and la.group(1).isupper())
+
+    def words(j):
+        j = re.sub(r"^\s*the\s+", "", str(j or ""), flags=re.I)
+        if same_lead:   # "AJNR Am J Neuroradiol" and "AJNR. American journal of neuroradiology"
+            j = re.sub(r"^[A-Z]{2,8}\.?\s+", "", j)
+        j = re.sub(r"\s+:\s+.*$", "", j)   # "... : JACR"
+        keep_a = bool(re.search(r"\bU\.?\s?S\.?\s?A\b", j))   # "U S A" keeps its A
+        return [t for t in norm_text(j).split() if t not in SMALL or (t == "a" and keep_a)]
+
+    def abbr(short, full):  # "natl" in "national": same first letter, letters in order
+        it = iter(full)
+        return short[0] == full[0] and all(ch in it for ch in short)
+
+    ta, tb = words(a), words(b)
+    # Word for word, each abbreviated word taken from its full word ("N Engl J Med", "Proc Natl Acad Sci U S A").
+    if ta and len(ta) == len(tb) and all(abbr(x, y) or abbr(y, x) for x, y in zip(ta, tb)):
+        return True
+    return difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.9
+
+
+def meeting_match(a, b):
+    """Same meeting: similar names, or one is the acronym of the other ("RSNA 2023")."""
+    if journal_match(a, b) or title_similarity(a, b) >= 0.6:
+        return True
+    for x, y in ((a, b), (b, a)):
+        m = re.fullmatch(r"\s*([A-Z]{2,8})(?:\s*'?\d{2,4})?\s*", str(x or ""))
+        if m:
+            caps = "".join(w[0] for w in norm_text(y).split() if w not in SMALL)
+            if caps.startswith(m.group(1).lower()):
+                return True
+    return False
+
+
+def host_of(url):
+    try:
+        return urllib.parse.urlparse(str(url)).netloc.lower()
+    except ValueError:
+        return ""
+
+
 def surname(a):
+    if is_group(a):
+        return norm_text(a if isinstance(a, str) else a.get("name"))
     n = re.sub(r"\s+(Jr|Sr|2nd|3rd|4th|II|III|IV)$", "", to_nlm(a))
     parts = n.split()
     if len(parts) > 1 and re.fullmatch(r"[A-Z]{1,4}", parts[-1]):
@@ -153,7 +250,7 @@ def surname(a):
 
 def journal_key(j):
     j = re.sub(r"^\s*the\s+", "", str(j or ""), flags=re.I)
-    j = re.sub(r"^[A-Z][A-Za-z]{1,8}\.\s+(?=[A-Z])", "", j)   # "AJNR. American journal of ..." -> "American journal of ..."
+    j = LEAD_ABBR.sub("", j)   # "AJNR. American journal of ..." -> "American journal of ..."
     return norm_text(j.split(":")[0] if len(j.split(":")[0]) > 12 else j)
 
 
@@ -168,7 +265,7 @@ def two_years(*dates):
 def nice_journal(j):
     """PubMed's full names come in sentence case ('American journal of neuroradiology')."""
     j = re.sub(r"[\u00ae\u2122]", "", str(j or ""))
-    j = re.sub(r"^[A-Z][A-Za-z]{1,8}\.\s+(?=[A-Z])", "", j.strip()).strip().rstrip(".")
+    j = LEAD_ABBR.sub("", j.strip()).strip().rstrip(".")
     j = re.sub(r"\s+:\s+[A-Z][A-Za-z.&\- ]{0,20}$", "", j)   # "... : JACR"
     words = j.split()
     lower = [w for w in words[1:] if w.isalpha() and w.islower()]
@@ -232,6 +329,22 @@ TYPE_OK = {
 }
 
 
+def author_change(old, new):
+    """Short old and new text for an author-list change that names the positions that differ."""
+    if not old:
+        return "", ", ".join(new[:3]) + (f" … ({len(new)} names)" if len(new) > 3 else "")
+    diffs = [i for i in range(max(len(old), len(new)))
+             if i >= len(old) or i >= len(new) or norm_text(old[i]) != norm_text(new[i])]
+    shown = diffs[:4]
+    o = "; ".join(f"#{i + 1} {old[i] if i < len(old) else '(none)'}" for i in shown)
+    n = "; ".join(f"#{i + 1} {new[i] if i < len(new) else '(none)'}" for i in shown)
+    more = f" (+{len(diffs) - 4} more)" if len(diffs) > 4 else ""
+    if len(old) != len(new):
+        o += f" [{len(old)} names]"
+        n += f" [{len(new)} names]"
+    return o + more, n + more
+
+
 def decide(item, kind, variants=()):
     """Compare one CV item with the record in its check block.
 
@@ -265,14 +378,18 @@ def decide(item, kind, variants=()):
     oy = year_of(rec.get("other_year"))
     y_ok = iy is None or ry is None or abs(iy - ry) <= 1 or (oy is not None and abs(iy - oy) <= 1)
     rec_authors = [to_nlm(a) for a in (rec.get("authors") or []) if to_nlm(a)]
-    item_authors = [a for a in (item.get("authors") or []) if isinstance(a, str)]
+    item_authors = [a for a in (item.get("authors") or []) if isinstance(a, str) and not ETAL_RE.match(a)]
     fa_ok = True
     if item_authors and rec_authors:
         fa_ok = surname(item_authors[0]) == surname(rec_authors[0])
-    var_surnames = {surname(v) for v in variants if surname(v)}
-    cand_hits = [a for a in rec_authors if surname(a) in var_surnames]
+    variants = [v for v in variants if surname(v)]
+    # A co-author who only shares the candidate's surname (other first initial) is not the candidate.
+    cand_hits = [a for a in rec_authors if any(surname(a) == surname(v) and initials_fit(a, v) for v in variants)]
     cand_ok = bool(cand_hits) if rec_authors else (kind == "presentation")
     type_ok = rkind in TYPE_OK.get(kind, {"unknown"})
+    id_match = bool((doi_norm(rec.get("doi")) and doi_norm(rec.get("doi")) == doi_norm(item.get("doi"))) or
+                    (pmid_norm(rec.get("pmid")) and pmid_norm(rec.get("pmid")) == pmid_norm(item.get("pmid"))))
+    rec_journal = rec.get("journal") or rec.get("venue")
 
     problems = []
     if not t_same:
@@ -287,6 +404,31 @@ def decide(item, kind, variants=()):
         problems.append({"preprint": "the record is a preprint, not the published version",
                          "abstract": "the record is a meeting abstract, not the full paper"}.get(
             rkind, f"the record is a {rkind}, but the CV lists a {kind.replace('_', ' ')}"))
+    ij = str(item.get("journal") or item.get("venue") or "").strip()
+    # An all-capitals short name ("CVIR") cannot be compared letter by letter, so it does not count against.
+    if kind != "presentation" and not id_match and rec_journal and not re.fullmatch(r"[A-Z]{2,8}", ij) and \
+            not journal_match(ij, rec_journal):
+        problems.append("journal differs")
+    if kind == "presentation":
+        if not rec_authors and not id_match:
+            # No author list to show it is the candidate's: the meeting must agree as well as the title and year.
+            rm = rec.get("meeting") or rec_journal
+            if not item.get("meeting") or not rm or not meeting_match(item.get("meeting"), rm):
+                problems.append("record has no author list and the meeting does not agree")
+        if rkind == "article" and not id_match:
+            # A full paper with the talk's title is usually the later article, not the abstract.
+            pub = item.get("published_in")
+            supp = re.search(r"suppl|supplement|abstract", " ".join(str(rec.get(f) or "") for f in
+                                                                    ("volume", "issue", "pages", "journal", "venue")), re.I) \
+                or re.match(r"\s*S\d", str(rec.get("pages") or ""))   # supplement pages ("S58")
+            # A society's meeting abstracts often appear in its own journal ("Society of Interventional Radiology"
+            # in the "Journal of Vascular and Interventional Radiology"): two specific shared words count.
+            generic = SMALL | {"journal", "research", "society", "annual", "meeting", "american", "international",
+                               "association", "college", "congress", "medical", "medicine", "scientific", "national",
+                               "current", "sessions", "conference", "symposium", "assembly", "world", "academy"}
+            shared = (set(norm_text(item.get("meeting")).split()) & set(norm_text(rec_journal).split())) - generic
+            if not supp and len(shared) < 2 and not (pub and rec_journal and journal_match(pub, rec_journal)):
+                problems.append("the record is a full article, not the meeting abstract")
     if problems:
         by_ajy = rec.get("matched_by") == "first author, journal, year" and problems == ["title differs"]
         # A different title without the candidate's name, plus another year or first author: another work.
@@ -299,10 +441,15 @@ def decide(item, kind, variants=()):
         return out
 
     authoritative = source_key(rec) in AUTHORITATIVE and bool(out["link"] or doi_norm(rec.get("doi")) or pmid_norm(rec.get("pmid")))
-    if not authoritative:
+    host = host_of(rec.get("url")) if rec.get("url") else ""
+    host_ok = not host or (not any(h in host for h in FINDER_HOSTS) and
+                           (source_key(rec) not in SOURCE_HOSTS or any(h in host for h in SOURCE_HOSTS[source_key(rec)])))
+    if not authoritative or not host_ok:
         out["status"] = "unconfirmed"
         out["notes"].append("found only in a finder (confirm it in PubMed, Crossref or on the journal's page)"
-                            if source_key(rec) not in AUTHORITATIVE else "no link or identifier was recorded")
+                            if source_key(rec) not in AUTHORITATIVE else
+                            f"the link ({host}) is not on the {rec.get('source')} site" if not host_ok else
+                            "no link or identifier was recorded")
         return out
 
     ch, new = out["changes"], out["new"]
@@ -352,8 +499,7 @@ def decide(item, kind, variants=()):
         out["notes"].append(f"the record lists {len(rec_authors)} authors but the CV lists {len(item_authors)}; "
                             "the CV's author list was kept")
     elif rec_authors and [norm_text(a) for a in rec_authors] != [norm_text(a) for a in item_authors]:
-        old = ", ".join(item_authors[:3]) + (f" … ({len(item_authors)} names)" if len(item_authors) > 3 else "")
-        newtxt = ", ".join(rec_authors[:3]) + (f" … ({len(rec_authors)} names)" if len(rec_authors) > 3 else "")
+        old, newtxt = author_change(item_authors, rec_authors)
         put("authors", old or "(none)", newtxt, "authors")
         new["authors"] = rec_authors
         out["extra_variants"] = cand_hits
@@ -612,7 +758,8 @@ def lookup_targets(cv):
     "submitted"), so a non-invited talk or poster is looked up when it has an author list, a
     published_in or a DOI, whatever its type."""
     todo = [(p, p.get("category") or "journal_article") for p in cv.get("publications", [])
-            if isinstance(p, dict) and p.get("title") and p.get("status") != "submitted"]
+            if isinstance(p, dict) and p.get("title") and
+            str(p.get("status") or "").strip().lower() not in ("submitted", "under review", "in review", "in preparation")]
     todo += [(p, "presentation") for p in cv.get("presentations", [])
              if isinstance(p, dict) and p.get("title") and p.get("type") != "invited"
              and (p.get("type") == "abstract" or p.get("authors") or p.get("published_in") or p.get("doi"))]
@@ -625,6 +772,9 @@ def main(argv=None):
     ap.add_argument("cv_json")
     ap.add_argument("--redo", action="store_true", help="look up items that already have a check block too")
     a = ap.parse_args(argv)
+    if not os.path.isfile(a.cv_json):
+        print(f"{a.cv_json} was not found. Write cv.json first, then run this again.")
+        return 2
     lock = a.cv_json + ".lock"
     if lock_held(lock):
         print("Another citation lookup is already working on this cv.json. Wait for it to finish "
@@ -648,8 +798,12 @@ def main(argv=None):
 
 
 def _run(a, lock):
-    with open(a.cv_json, encoding="utf-8") as f:
-        cv = json.load(f)
+    try:
+        with open(a.cv_json, encoding="utf-8") as f:
+            cv = json.load(f)
+    except (OSError, ValueError) as e:
+        print(f"Could not read {a.cv_json}: {e}. Write cv.json first, then run this again.")
+        return 2
     if not online():
         print("No internet from here, so nothing was looked up and cv.json is unchanged. "
               "Use your own web search tool instead, as your instructions describe.")
@@ -676,6 +830,9 @@ def _run(a, lock):
         os.utime(lock)
         if n % 5 == 0 or n == len(todo):
             print(f"  {n} of {len(todo)} done", flush=True)
+    if not counts:
+        print("Citation lookup done: nothing new to look up. Now run build_cv.py; the checklist lists every change.")
+        return 0
     print("Citation lookup done: " + ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in sorted(counts.items()))
           + ". Now run build_cv.py; the checklist lists every change.")
     return 0

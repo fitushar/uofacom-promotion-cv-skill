@@ -5,7 +5,7 @@ description: Reformat a faculty CV, biosketch or list of activities into the Uni
 
 # UA College of Medicine – Tucson promotion CV formatter
 
-Version 1.4.7. Turns whatever a faculty member already has (their own CV, an NIH
+Version 1.5.0. Turns whatever a faculty member already has (their own CV, an NIH
 biosketch, Other Support, a list of talks, pasted text) into the CV format required for
 the College of Medicine – Tucson promotion dossier. The output is a Word file plus a
 review report that lists everything a person must check. Where the app can search the
@@ -74,8 +74,9 @@ a question, ask for the full CV; either way, build a first draft from what is th
 
 You need four facts. Only ask about the ones the documents don't show, all in one message,
 with plain choices:
-- **Format.** Clinical (clinical faculty dossier: clinical scholar or clinician educator
-  titles) or non-clinical (tenure, continuing status, career, research or educator tracks).
+- **Format.** Clinical (clinical faculty dossier: Clinical Series or Clinical Scholar
+  titles) or non-clinical (tenure, continuing status, career or research tracks). If the
+  title says Educator Scholar, ask which format.
 - **Current rank and the month and year it started.** This sets the time-in-rank limit.
 - **Track** for the signed statement: clinical, career or tenure.
 - **Planned submission month.**
@@ -96,6 +97,10 @@ a placement guide and examples. Key points:
   (e.g. `"Rivera JA"`, `"Rivera J"`), including any former or maiden name, or the name
   won't be bolded.
 - Write authors in one consistent style, NLM `"Last FM"` by default, listing all authors.
+  If the source stops at "et al.", keep the "et al." (the report asks for the full list).
+- End dates: `"present"` for anything still going on; leave `end` out when the source
+  doesn't give one. Never write "present" for a past job or training just because the end
+  is missing.
 - Residency, fellowship and postdoc training go in `education`. Grants never go in
   `honors`. Preprints and submitted manuscripts go in `work_in_progress`. Teaching,
   courses, curricula and mentoring go in `not_on_cv`.
@@ -105,8 +110,9 @@ a placement guide and examples. Key points:
   documents disagree (a date, a title, an amount), use the value from the document the
   user says is current, otherwise the newer document, and flag both values.
 - Presentation type: `invited` only when the source says invited, keynote, plenary or
-  visiting professor. "Oral", "oral presentation", "podium" or "abstract" means
-  `submitted`. If the source gives no type, leave it out (the report flags it). A talk
+  visiting professor. Anything the source labels "abstract" or "poster" is `abstract`. An
+  oral, podium or contributed talk with no published abstract is `submitted`. If the
+  source gives no type, leave it out (the report flags it). A talk
   or poster published as an abstract keeps that type; copy its authors (and `published_in`
   or `doi` when the source has them), because the citation check looks those up.
 - Presentation scope: if the source doesn't say, infer it from the meeting (a national

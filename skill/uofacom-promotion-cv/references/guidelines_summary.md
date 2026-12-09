@@ -27,7 +27,7 @@ documents win if anything differs.
 8. **Conferences/Scholarly Presentations** *(time limited)*. Invited first, then submitted; may be split into regional, national and international; title, meeting and location for each; peer-reviewed abstracts may go at the end.
 9. **Awarded Grants and Contracts** *(time limited for non-clinical)*. NIH Other Support style: title (plus a 1 or 2 line description if the title is vague), dates, percent effort or person months, role, all co-PIs, source, and amount. Non-clinical also needs direct and indirect amounts and how much comes to UA and to the department. Grouped as Federal, State, Industry, Private Foundation.
 10. **Pending or Submitted Grants and Contracts.** Same fields, each marked pending or unfunded.
-11. **List of Collaborators and their Organizational Affiliations.** Alphabetical by last name. Co-authors and grant collaborators from the 60 months before submission, plus the candidate's advisors and sponsors (and, for non-clinical, mentors, supervisors and close coworkers from any time). If there are none, say so explicitly.
+11. **List of Collaborators and their Organizational Affiliations.** Alphabetical by last name. Co-authors (papers and abstracts), co-editors and grant collaborators from the 60 months before submission, plus the candidate's advisors and sponsors (and, for non-clinical, mentors, supervisors and close coworkers from any time). If there are none, say so explicitly.
 12. **Signed Statement by Candidate.** The exact official sentence (below).
 
 ## Journal names

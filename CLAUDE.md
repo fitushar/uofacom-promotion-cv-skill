@@ -75,6 +75,12 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
   Affairs (COM–Tucson clinical questions go to the Vice Dean's office).
 - Category for internal UA funding (e.g. Cancer Center pilots); not Federal/State/Industry/Foundation.
 - Whether the # open access and mentee marks apply to clinical dossiers (currently: mentee yes, # no).
+- Presentation type rule (1.5.0, pending office confirmation): anything the source labels "abstract" or
+  "poster" is `abstract`; an oral, podium or contributed talk with no published abstract is `submitted`.
+- End dates (1.5.0): `"present"` means ongoing; a missing end is unknown (yellow gap + must fix). A blank or
+  null end in education, employment or grants counts as ongoing only for a plausibly current entry
+  (latest job, a job started in the current rank, training started within three years).
+- Clinical track names: "Clinical Series" and "Clinical Scholar". For "Educator Scholar" titles the AI asks.
 - Whether career-track faculty use the same signed statement as tenure-track (the CV headings document
   gives one sentence for all non-clinical tracks; that is what we use).
 

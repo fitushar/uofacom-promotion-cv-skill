@@ -91,7 +91,7 @@
     {"key": "foundation", "title": "Private Foundation"}
   ],
   "grant_required_fields": ["title", "agency", "role", "effort", "start", "end", "total_amount", "direct_amount", "indirect_amount", "category"],
-  "grant_recommended_fields": ["ua_amount", "department_amount"],
+  "grant_recommended_fields": ["ua_amount", "department_amount", "percent_credit"],
 
   "signed_statement": {
     "source": "Headings for the U of A Curriculum Vitae for Promotion Dossier",

@@ -7,8 +7,9 @@ Complete examples are in `examples/extracted/*.json` in the GitHub repo.
 anything. Leave a field out when the source doesn't give it. The script highlights the gap
 in yellow and lists it in the review report.
 
-Dates are `"YYYY-MM"` when the month is known, otherwise `"YYYY"`. Use `null` for an end
-date that is ongoing ("present"). Convert other styles exactly: `03.2015` and `March 2015`
+Dates are `"YYYY-MM"` when the month is known, otherwise `"YYYY"`. Write `"end": "present"`
+for anything still going on, and leave `end` out when the source doesn't give one: the CV then
+shows a yellow gap instead of "present". Convert other styles exactly: `03.2015` and `March 2015`
 both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
 
 ```jsonc
@@ -47,7 +48,7 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
   // Keep each in ONE place only. Foreign degrees keep their own name (e.g.
   // "Dr. med.", "Habilitation"); never translate them into a US degree.
 
-  "certifications": [{ "start": "2013-06", "end": null, "name": "Diagnostic Radiology",
+  "certifications": [{ "start": "2013-06", "end": "present", "name": "Diagnostic Radiology",
                        "issuer": "American Board of Radiology", "status": "active",
                        "number": "75571" }],          // licence or certificate number, only if the source gives it
 
@@ -66,7 +67,7 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
   // For a patent, put the patent number in "description".
 
   "service": [{ "category": "local_state | national_international | department | college | university | other",
-                "start": "2016", "end": null, "role": "Member",
+                "start": "2016", "end": "present", "role": "Member",
                 "body": "Quality, Safety and Value Committee, American Society of Neuroradiology" }],
   // department/college/university = UA committees. Editorial boards, study sections, ad hoc
   // reviewing = "other". Professional society committees = "national_international".
@@ -93,15 +94,18 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
                   "volume": "314", "issue": "2", "pages": "e241122", "doi": "10.xxxx/...", "pmid": "12345678" }
     }
   }],
-  // If the source shortens an author list with "et al.", copy what is there and add a flag:
-  // the guidelines need every author.
+  // If the source shortens an author list with "et al.", copy the names that are there and end the
+  // list with "et al.": the CV shows a yellow gap and the checklist asks for every author. The
+  // citation check fills the full list from the official record when it finds one.
 
   "work_in_progress":  [{ "date": "2025", "text": "Natarajan PS, Ruiz M. ... Under review, Medical Image Analysis." }],
   "media":             [{ "date": "2024-05", "text": "Expert interview, ... (KGUN 9 News, Tucson)" }],
 
   "presentations": [{
     "type": "invited | submitted | abstract",    // invited ONLY if the source says invited, keynote, plenary or
-                                                 // visiting professor; "Oral"/"podium" = submitted; unknown = leave out
+                                                 // visiting professor; labelled "abstract" or "poster" = abstract;
+                                                 // oral, podium or contributed talk with no published abstract =
+                                                 // submitted; unknown = leave out
     "scope": "international | national | regional",   // if not stated, infer from the meeting and flag it
     "date": "2025-11", "title": "...", "meeting": "Radiological Society of North America Annual Meeting",
     "location": "Chicago, Illinois", "role": "Invited refresher course",
@@ -126,6 +130,7 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     "start": "2021-09", "end": "2026-08", "submitted_date": "2026-04",
     "total_amount": 3100000, "direct_amount": 2000000, "indirect_amount": 1100000,
     "ua_amount": 3100000, "department_amount": 2500000,  // only if the source gives them
+    "percent_credit": 60,    // the candidate's percent credit for the award, only if the source gives it
     "clinical_trial": true   // a clinical trial (registry number such as NCT01234567 in "identifier",
                              // or the source calls it a trial). Listed under "Clinical Trials" in grants,
                              // funded or not; leave amounts out when the source gives no budget
@@ -210,8 +215,8 @@ and the source is official. Everything else goes to the checklist for a person.
 | Peer-reviewed proceedings papers, MedEdPORTAL, peer-reviewed software papers | `publications` other_peer_reviewed |
 | Letters, editorials, newsletters, magazine pieces, non-reviewed proceedings | `publications` non_peer_reviewed |
 | Submitted, under review, preprint, in preparation, ongoing research projects | `work_in_progress` |
-| Talks, grand rounds, seminars, oral presentations | `presentations` invited or submitted |
-| Peer-reviewed abstracts and posters | `presentations` abstract |
+| Talks, grand rounds, seminars, oral presentations without a published abstract | `presentations` invited or submitted |
+| Anything the source labels an abstract or a poster | `presentations` abstract |
 | Software, websites, videos, TV, radio, podcasts, press quotes, patient education material | `media` |
 | Courses, lectures to trainees, curricula, mentoring, advising, learner evaluations | `not_on_cv`, Teaching Portfolio |
 | Teaching roles listed as service, such as case conference facilitator or board exam remediation counselor | `not_on_cv`, Teaching Portfolio |

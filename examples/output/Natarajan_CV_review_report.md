@@ -1,7 +1,7 @@
 # Review report: Priya S. Natarajan, PhD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Non-clinical: Tenure, Continuing Status and Career tracks)
-- **Generated:** 2026-12-06 by build_cv.py 1.4.7 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.5.0 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Radiology and Imaging Sciences since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
@@ -50,13 +50,13 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Service:** Acronym(s) STEM should be spelled out: Volunteer, Tucson Girls in STEM outreach day
 - **Service:** Acronym(s) STEM should be spelled out: Volunteer, Tucson Girls in STEM outreach day
 - **Service:** Ended in 2018, the year the time window starts; confirm it overlaps the current rank, otherwise delete: Member, Diversity Committee, Department of Radiology, Stanford University
-- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department: U01 EB000002 Multi-site harmonization of quantitative MRI
-- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department: R01 CA000001 AI-guided abbreviated breast MRI for supplemental screening
+- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department, % credit: U01 EB000002 Multi-site harmonization of quantitative MRI
+- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department, % credit: R01 CA000001 AI-guided abbreviated breast MRI for supplemental screening
 - **Awarded Grants:** Month missing (Month/Year – Month/Year required): Breast MRI radiomics pilot
-- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department: Breast MRI radiomics pilot
-- **Submitted Grants:** Add if known: amount to the University of Arizona, amount to the department: R21 Low-dose contrast MRI with diffusion priors
+- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department, % credit: Breast MRI radiomics pilot
+- **Submitted Grants:** Add if known: amount to the University of Arizona, amount to the department, % credit: R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Proposed project period not stated: R21 Low-dose contrast MRI with diffusion priors
-- **Submitted Grants:** Add if known: amount to the University of Arizona, amount to the department: Research Scholar Grant Equitable AI for dense-breast screening
+- **Submitted Grants:** Add if known: amount to the University of Arizona, amount to the department, % credit: Research Scholar Grant Equitable AI for dense-breast screening
 - **Submitted Grants:** Proposed project period not stated: Research Scholar Grant Equitable AI for dense-breast screening
 
 ## Citation check
