@@ -60,16 +60,17 @@ Prefer to type it yourself? Use the blank templates:
 
 ## How it was tested
 
-Beyond 83 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
+Beyond 113 unit tests, the skill was stress tested with 20 simulated users (and 10 fresh
 validation users) who prompt it the way real people do: novices, coordinators, power users
-who ask it to break rules, scanned PDFs, biosketch-only uploads, a CV with a hidden
-instruction, a name change, ChatGPT and Gemini setups. Every CV is fictional and scored
-automatically against a hidden answer key, and three independent reviewers judged the
-replies. Version 1.3.0 passed 15 of 16 simulated users, including the
-weaker Haiku model, a ChatGPT Project and a Gemini Gem; the one failure saved a correct CV in
+who ask it to break rules, a scanned PDF (as OCR text; no real image scan yet), biosketch-only
+uploads, a CV with a hidden instruction, a name change, and the ChatGPT and Gemini setups (played
+by a Claude model following those instructions, not the real apps). Every CV is fictional and
+scored automatically against a hidden answer key, and three AI reviewer agents (not people) read
+the replies. Version 1.3.0 passed 15 of 16 simulated users, including the
+weaker Haiku model and the simulated ChatGPT Project and Gemini Gem; the one failure saved a correct CV in
 the wrong folder, and three reruns of that case after a one-line fix all passed. In round 8
-the 10 validation users were run on four Claude models (Haiku, Sonnet, Opus and Fable): 40 of
-40 passed. Version 1.4.0 added five users whose CVs have wrong or incomplete citations, with a
+the 10 validation users were run with version 1.3.0 on four Claude models (Haiku, Sonnet, Opus
+and Fable): 40 of 40 passed. Those users had been seen in earlier rounds. Version 1.4.0 added five users whose CVs have wrong or incomplete citations, with a
 simulated web of official records and look-alike pages (a preprint, an erratum, a near-miss title,
 a Google Scholar entry). All five passed: every correction came from the right official record,
 and no look-alike page changed a citation. The 10 validation users rerun on Haiku without web
@@ -98,7 +99,9 @@ All people, papers, grants and identifiers in the examples are invented.
 ```
 
 The AI only reads and sorts. A plain Python script with no extra packages applies every
-formatting rule, so the result is the same in every chat app.
+formatting rule, so the rules are applied the same way in every chat app that can run Python.
+What the AI reads out of the CV can still differ between apps and models, which is why a person
+reads the checklist and the CV.
 
 ## Keeping the rules current (Faculty Affairs and admins)
 

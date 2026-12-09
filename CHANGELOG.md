@@ -1,5 +1,69 @@
 # Changelog
 
+## 1.5.0 (2026-12-09)
+
+Fixes from the expert council review of 2026-12-09 (reviews/2026-12-09_council_review.md, items P0 1 to 10).
+
+Nothing leaves the CV silently
+- Status and type words are normalized: "in press", "accepted", "active", "completed", "keynote",
+  "poster" and similar now land in the right place. An unknown status still prints (under
+  Published, or listed as pending) and raises a must-fix; an unknown talk type is treated as untyped.
+- A final check lists any publication, talk, grant or job that was neither shown nor reported.
+- Text with control characters (soft line breaks, form feeds from Word or PDF) no longer makes the
+  Word file unreadable while the build reports success.
+
+No invented facts
+- A missing end date is no longer printed as "present". `"present"` means ongoing; a blank end
+  counts as ongoing only for a plausibly current entry (the latest job or one started in the
+  current rank, training started within three years). Otherwise the CV shows a yellow gap and the
+  checklist asks. On a real CV this caught 7 training-era jobs printed as "20xx – present".
+- An author list that stops at "et al." gets a yellow gap and a must-fix; "et al." never becomes a
+  collaborator ("al, et") again.
+
+Collaborators
+- Co-authors of abstracts and talks within 60 months, and co-editors, now join the table, as the
+  guidelines require.
+
+Citation check
+- "Radiology. Artificial Intelligence" and other Radiology family journals keep their full name.
+- Group authors ("NLST Research Team") are kept as written.
+- A co-author who only shares the candidate's surname (other first initial) is no longer taken for
+  the candidate, bolded or dropped from the collaborators.
+- The journal must agree unless the DOI or PMID matches (abbreviations, PubMed's place qualifiers
+  and acronyms are recognized), so a "Reply" in another journal no longer matches.
+- A talk record with no author list must name the same meeting; a full article does not stand in
+  for a meeting abstract unless it is a supplement (S pages) or in the meeting society's journal.
+- A record labelled PubMed (or Crossref, DOI, Europe PMC) must link to that site.
+- Author-list changes name the positions that changed. Clear messages when cv.json is missing or
+  nothing is left to look up.
+
+Rules and wording
+- Clinical track names are "Clinical Series" and "Clinical Scholar"; for "Educator Scholar" titles
+  the AI asks which format.
+- One presentation-type rule everywhere: labelled abstract or poster = abstract; an oral, podium or
+  contributed talk with no published abstract = submitted (pending office confirmation).
+- Grants: percent credit printed when given (and asked for on non-clinical CVs); the PI's name
+  asked for when the candidate is not the PI; awarded grants need months. Unfunded proposals print
+  "Not funded".
+- Clinical CVs: direct and indirect amounts are asked for, not printed as gaps; a note on the
+  unsettled time limit when the rank is older than five years.
+- Plain checklist wording; a "Before you submit" line about moving and signing the signed statement.
+- The department's former name is renamed at Banner – University Medical Center Tucson, but not at
+  other institutions.
+
+Web app (uofacom-cv-web)
+- Uses the skill's own list of citations to look up; no longer drops repeated lines from Word files;
+  one self-check turn when the checklist reports missed entries; notices to the user go in the
+  checklist; the privacy note names the four lookup services.
+
+Docs
+- Claims corrected: the ChatGPT and Gemini test cases were played by Claude; the scanned-PDF case
+  is OCR text; 40 of 40 was version 1.3.0 on users seen before; reviewers are AI; the scorer was
+  changed twice (both listed). Results table now includes rounds 11 to 13.
+
+Tests: 113 unit tests (30 new). Replay of every saved cv.json (78 stress runs, examples, 44 private
+real-CV runs) through the 1.4.7 and 1.5.0 builders: every difference traced to an intended change.
+
 ## 1.4.7 (2026-12-09)
 
 Three fixes from the real-CV test (builder only; SKILL.md and the chat-app instructions are unchanged).

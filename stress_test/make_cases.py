@@ -903,7 +903,8 @@ def other_support(person, s):
 
 
 # Fresh validation set: the same personas, prompts and traps with a new person and new content
-# (new seed, new name everywhere, including file names and maiden names). Used once, after tuning.
+# (new seed, new name everywhere, including file names and maiden names). First used after tuning
+# (round 3) and reused in most later rounds, so it is no longer unseen.
 FRESH = {1: ("Marisol", "T", "Arenas"), 3: ("Tomasz", "J", "Vukovic"), 5: ("Helena", "P", "Thornbury"),
          6: ("Kwame", "", "Oyelaran"), 10: ("Ravi", "", "Bhattacharya"), 13: ("Ingrid", "", "Kristiansen"),
          15: ("Lucia", "M", "Ferraro", {"Kowalczyk": "Moravec"}, ["Moravec L", "Ferraro LM"]),

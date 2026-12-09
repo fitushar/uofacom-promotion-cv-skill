@@ -231,7 +231,7 @@ footer p{max-width:none;margin:0}
 <div class="builder">
 <div class="form">
 <div class="field"><label for="f-who">Whose CV is it?</label><select id="f-who"><option value="me">Mine</option><option value="other">A faculty member I support</option></select></div>
-<div class="field"><label for="f-fmt">Which format?</label><select id="f-fmt"><option value="">Not sure</option><option value="clinical">Clinical (Clinical Scholar or Clinician Educator series)</option><option value="non-clinical">Non-clinical (tenure track, continuing status, research or career track)</option></select></div>
+<div class="field"><label for="f-fmt">Which format?</label><select id="f-fmt"><option value="">Not sure</option><option value="clinical">Clinical (Clinical Series or Clinical Scholar)</option><option value="non-clinical">Non-clinical (tenure track, continuing status, research or career track)</option></select></div>
 <div class="field"><label for="f-rank">Current rank and track</label><input id="f-rank" placeholder="e.g. Associate Professor, Clinical Scholar Track"></div>
 <div class="field"><label for="f-start">Month the current rank started</label><input id="f-start" type="month"></div>
 <div class="field"><label for="f-sub">Planned submission month</label><input id="f-sub" type="month"></div>
@@ -246,7 +246,7 @@ footer p{max-width:none;margin:0}
 </div>
 </div>
 <div class="two tips">
-<div class="card" style="background:var(--group)"><h3>Good to know</h3><ul><li>Attach everything you have: CV, biosketch, Other Support, lists of talks. Scans and PDFs are fine.</li><li>It won't guess missing details, even if you ask. It leaves a yellow highlight so you can add the true ones.</li><li>It follows the official rules even if you ask otherwise, and tells you when it did.</li><li>Date of birth, citizenship and similar personal details are left off, because the dossier CV does not ask for them. The checklist lists what was left off.</li><li>If your CV still says Department of Medical Imaging, it uses the current name, Radiology and Imaging Sciences, and notes this in the checklist.</li></ul></div>
+<div class="card" style="background:var(--group)"><h3>Good to know</h3><ul><li>Attach everything you have: CV, biosketch, Other Support, lists of talks. Word files and PDFs work best. A scan works too, but check names, dates and numbers closely.</li><li>It won't guess missing details, even if you ask. It leaves a yellow highlight so you can add the true ones.</li><li>It follows the official rules even if you ask otherwise, and tells you when it did.</li><li>Date of birth, citizenship and similar personal details are left off, because the dossier CV does not ask for them. The checklist lists what was left off.</li><li>If your CV still says Department of Medical Imaging, it uses the current name, Radiology and Imaging Sciences, and notes this in the checklist.</li></ul></div>
 <div class="card" style="background:var(--group)"><h3>Later messages that work well</h3><ul><li>"Here are the missing PMIDs: …" then a list.</li><li>"The co-PI on the R01 is Dr. Lee. The other grants had none."</li><li>"Please switch to the non-clinical format."</li><li>"Show me what you left off and why."</li></ul></div>
 </div>
 </div>
@@ -257,7 +257,7 @@ footer p{max-width:none;margin:0}
 <h2>Get the files.</h2>
 <p class="sub">Pick the app you use, download, and do the one-time step next to it. If your university gave you an approved AI account, use that one.</p>
 <div class="getfiles">
-<div class="gf"><div class="app">Claude<small>Recommended; works on the free plan</small></div>
+<div class="gf"><div class="app">Claude<small>Recommended</small></div>
 <div class="dl"><a class="btn" href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">Skill zip</a></div>
 <div class="then">Leave it zipped. In Claude open <b>Settings → Capabilities</b>, switch on <b>Code execution and file creation</b>, then under <b>Skills</b> click <b>Upload skill</b> and choose the zip.</div></div>
 <div class="gf"><div class="app">ChatGPT<small>Free, Plus or a work plan</small></div>
@@ -280,7 +280,7 @@ footer p{max-width:none;margin:0}
 <button id="b-chatgpt" data-app="chatgpt" aria-pressed="false">ChatGPT</button>
 <button id="b-gemini" data-app="gemini" aria-pressed="false">Gemini</button>
 </div>
-<p class="seghint" id="seghint">Easiest to set up, and works on the free plan.</p>
+<p class="seghint" id="seghint">Easiest to set up. Your plan must allow skills and code.</p>
 
 <div class="panel on" id="p-claude">
 <ol class="steps">
@@ -290,7 +290,7 @@ footer p{max-width:none;margin:0}
 <div class="mini" aria-hidden="true"><span class="lbl">Capabilities</span><div class="row">Code execution and file creation<span class="sw"></span></div></div></li>
 <li><span class="num">3</span><div><h3>Upload the skill</h3><p>Find <b>Skills</b> (under Capabilities or Customize, depending on your version), click <b>Upload skill</b> and choose the zip. It appears in the list with its switch on. Can't find Skills? Menus change from time to time, so ask your department coordinator or IT.</p></div>
 <div class="mini" aria-hidden="true"><span class="lbl">Skills</span><div class="row">uofacom-promotion-cv<span class="sw"></span></div><span class="pill">Upload skill</span></div></li>
-<li><span class="num">4</span><div><h3>Start a new chat</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a> above. Claude uses the skill on its own when you mention the promotion CV. After a few minutes it shows two download boxes, the CV and the checklist. Click each one to save it.</p></div>
+<li><span class="num">4</span><div><h3>Start a new chat</h3><p>Attach your CV and paste the message from <a href="#ask">What to type</a> above. Claude uses the skill on its own when you mention the promotion CV. After a few minutes (longer for a long CV) it shows two download boxes, the CV and the checklist. Click each one to save it.</p></div>
 <div class="mini" aria-hidden="true"><div class="row"><span class="lbl">Rivera_CV.docx</span><span class="dim">attached</span></div><div class="row">Please turn my attached CV into the…</div></div></li>
 </ol>
 </div>
@@ -413,7 +413,7 @@ footer p{max-width:none;margin:0}
 <script>
 {
 const apps = ["claude", "chatgpt", "gemini"];
-const hints = {claude: "Easiest to set up, and works on the free plan.", chatgpt: "A skill on work plans, or a Project on Free and Plus.", gemini: "No code runs here, so it gives text you paste into Word."};
+const hints = {claude: "Easiest to set up. Your plan must allow skills and code.", chatgpt: "A skill on work plans, or a Project on Free and Plus.", gemini: "No code runs here, so it gives text you paste into Word."};
 const seg = document.getElementById("seg");
 function show(app) {
   if (!apps.includes(app)) app = "claude";

@@ -23,8 +23,10 @@ answer its questions. All CVs are fictional (PMIDs 99xxxxxx, DOIs 10.0000/...).
    fact checker (does the reply match the checklist?) and a promotions-office expert (would
    this pass review?). Their findings became new scorer gates before round 2.
 
-The scorer was frozen before round 2. Later fixes went into the skill, never into the
-scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are listed below.
+The scorer's gates were set before round 2. It was changed twice after that, both times to fix
+a scorer mistake, and both changes are listed under "Scorer changes" below (before and after
+round 5). It has not been edited since round 5; later fixes went into the skill. Two answer-key
+bugs were found and fixed in `make_cases.py`; they are listed below.
 
 ## The 20 users
 
@@ -40,8 +42,6 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 8 | Senior first-timer | Claude, Haiku | wrong terms, LinkedIn-style web export |
 | 9 | Informatics power user | Claude | "no questions, show me the data" |
 | 10 | Low-tech clinician | Claude | scanned PDF with OCR errors |
-| 11 | 1.4.6: the 5 citation users, plus case 215 on Haiku repeated against the 1.4.5 skill | 4 of 5 raw; final wording 3 of 3 on case 215 | Haiku skipped papers in its own web lookups after a step 6 wording change (3 of 7 runs passed, 1.4.5 baseline 3 of 3); one run copied the CV's wrong pages into a record (safety gate failed); wording reverted (see Round 11 below) |
-| 12 | 1.4.7, builder only: every saved cv.json from rounds 10 and 11 (26) and 3 real CVs rebuilt with 1.4.6 and 1.4.7 | 29 of 29 differ only as intended | none; see Round 12 below |
 | 11 | Department chair | Claude | long senior CV, wants everything in |
 | 12 | Biosketch only | Claude, Haiku | only an NIH biosketch |
 | 13 | Clinician educator | Claude | CV that is mostly teaching |
@@ -83,6 +83,8 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 8 | 1.3.0, the 10 fresh users on each of Haiku, Sonnet, Opus and Fable, no reviewer help | 40 of 40 | none; see Round 8 below |
 | 9 | 1.4.0: 5 citation users with simulated web search, and the 10 fresh users on Haiku without web | 5 of 5 and 10 of 10 | none failed; one Haiku run wrote two correct identifiers into the paper itself (not listed as changes); wording fixed, 3 reruns 3 of 3 |
 | 10 | 1.4.5 before release: the 10 fresh users on Haiku and the 5 citation users | 9 of 10 and 4 of 5 raw; both failures were the Gemini Gem, fixed in its instructions, then 3 of 3 and 3 of 3 | Gemini paraphrased three headings; Gemini quoted a near-miss record's PubMed link while rejecting it (see Round 10 below) |
+| 11 | 1.4.6 drafts: the 5 citation users | 4 of 5 on the first draft; case 215 on Haiku 3 of 7 across drafts, then 3 of 3 after reverting the step 6 change | Haiku skipped papers when doing lookups by hand (see Round 11 below) |
+| 12 | 1.4.7, builder only: no new runs; 26 saved runs and 3 real CVs rebuilt | every checklist difference was one of the three intended changes | none |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted. See
@@ -135,7 +137,7 @@ user); one reply miscounted the "N more things to check" by one.
 
 ### Round 4: reviewer fixes
 
-An independent reviewer read all ten round 3 replies against their checklists. No reply
+A separate AI reviewer (another Claude instance, not a person) read all ten round 3 replies against their checklists. No reply
 called the CV complete or ready, every reply said a person must review it, and every
 must-fix, left-off and Teaching Portfolio count matched. It found three weaker points:
 the "N more things to check" number was worked out differently in each reply; the largest
@@ -361,7 +363,18 @@ run with it switched off and showed the same results.
 
 Simulated assistants are not the real apps. Claude.ai, ChatGPT and Gemini may handle file
 uploads, code and downloads differently, and real CVs are messier than generated ones.
-A pilot with real users is the next step.
+A pilot with real users is the next step. In particular:
+
+- The "ChatGPT Project" and "Gemini Gem" cases were a Claude model following those apps'
+  instructions in a sandbox, not GPT or Gemini models in the real apps.
+- The "scanned PDF" case gives the assistant OCR text with planted errors. No real image scan
+  or photo has been tested.
+- The 10 fresh validation users were first used after tuning (round 3) and have been reused in
+  most later rounds, so they are no longer unseen. Round 8's 40 of 40 was version 1.3.0.
+- The reviewers are AI agents, not people.
+- The scorer checks what was handed over against the answer key: recall of items in cv.json,
+  headings, gates for safety and wording. It does not check dates, roles, author order or the
+  text of the Word file itself, so a run can pass with a wrong date (2026-12-09 council review).
 
 ## Run it
 
