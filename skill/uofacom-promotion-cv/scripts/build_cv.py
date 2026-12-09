@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.5"
+__version__ = "1.4.6"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -42,6 +42,8 @@ DEPT_NEW = "Department of Radiology and Imaging Sciences"
 DEPT_BARE = re.compile(r"(^|,\s*)Medical Imaging(?=\s*(?:,|$))")
 DEPT_BARE_IN = {"candidate"}
 # Employment at UA: the bare name is also renamed inside the job title and department fields.
+# a heading that holds only the candidate's own details; its entries have no item to count
+PERSONAL_HEADING = re.compile(r"^biographical( (information|data|details))?$|^personal (information|data|details)$|^contact( (information|details))?$|^demographics?$")
 UA_INST = re.compile(r"\bUniversity of Arizona\b|\bU of A\b|\bUArizona\b")
 DEPT_NEAR = re.compile(r"\bDepartment\s+of\s+Radiology\s+and\s+(?!Imaging\s+Sciences\b)(?:[A-Z][A-Za-z]*\s+){1,3}Sciences\b")
 DEPT_KEEP = {"title", "title_english", "journal", "book", "publisher", "meeting", "field", "check"}
@@ -618,6 +620,8 @@ class Builder:
             return
         for k, n in listed.items():
             got = placed.get(k, 0)
+            if PERSONAL_HEADING.match(re.sub(r"[^a-z ]", "", label[k].lower()).strip()):
+                continue  # name and contact go to the header, date of birth and citizenship are left off by rule
             if got < n:
                 self.rep.must_fix("Completeness", f"The original's {label[k]} section has {n} entries; {got} were placed. "
                                   f"Look for {n - got} missed item{'s' if n - got > 1 else ''}.")

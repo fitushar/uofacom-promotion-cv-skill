@@ -1,7 +1,7 @@
 # Review report: Jordan A. Rivera, MD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Clinical faculty: Clinical Scholar and Clinician Educator series)
-- **Generated:** 2026-12-06 by build_cv.py 1.4.5 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.4.6 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Associate Professor, Clinical Scholar Track, Department of Radiology and Imaging Sciences since 07/2020
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations include items from 07/2020 onward. Limited to time in current rank (Clinical Dossier Appendix B, for Service/Outreach and Presentations). No fixed number of years.

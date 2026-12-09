@@ -31,7 +31,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-__version__ = "1.4.5"
+__version__ = "1.4.6"
 
 # Records from these may correct a citation. Finders only help locate the work.
 AUTHORITATIVE = {"pubmed", "europe pmc", "europepmc", "crossref", "doi", "publisher", "journal website",
@@ -606,6 +606,19 @@ def save(cv, path):
     os.replace(tmp, path)
 
 
+def lookup_targets(cv):
+    """Items the online lookup checks: publications not merely submitted, then presentations that
+    were published as abstracts. The type only says where a talk prints (an oral abstract is
+    "submitted"), so a non-invited talk or poster is looked up when it has an author list, a
+    published_in or a DOI, whatever its type."""
+    todo = [(p, p.get("category") or "journal_article") for p in cv.get("publications", [])
+            if isinstance(p, dict) and p.get("title") and p.get("status") != "submitted"]
+    todo += [(p, "presentation") for p in cv.get("presentations", [])
+             if isinstance(p, dict) and p.get("title") and p.get("type") != "invited"
+             and (p.get("type") == "abstract" or p.get("authors") or p.get("published_in") or p.get("doi"))]
+    return todo
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Look up citations in cv.json (PubMed, Europe PMC, Crossref, OpenAlex).")
@@ -643,10 +656,7 @@ def _run(a, lock):
         return 3
     cand = cv.get("candidate") or {}
     variants = [v for v in (cand.get("name_variants") or []) if isinstance(v, str)] + [cand.get("full_name") or ""]
-    todo = [(p, p.get("category") or "journal_article") for p in cv.get("publications", [])
-            if p.get("title") and p.get("status") != "submitted"]
-    todo += [(p, "presentation") for p in cv.get("presentations", [])
-             if p.get("type") == "abstract" and p.get("title")]
+    todo = lookup_targets(cv)
     counts = {}
     def done(item):
         ch = item.get("check") if isinstance(item.get("check"), dict) else {}

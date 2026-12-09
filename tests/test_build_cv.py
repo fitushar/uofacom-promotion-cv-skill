@@ -176,6 +176,18 @@ class Department(unittest.TestCase):
         self.assertTrue(any("is not the department's current name" in m for sec, m in rep.check if sec == "Department name"))
 
 
+class PersonalHeading(unittest.TestCase):
+    def test_biographical_section_is_not_a_completeness_shortfall(self):
+        cv = load("rivera")
+        inv = cv.get("source_inventory") or []
+        cv["source_inventory"] = inv + [{"heading": "BIOGRAPHICAL DATA:", "entries": 5},
+                                        {"heading": "Awards and Honors Extra", "entries": 3}]
+        b, doc, rep = build(cv)
+        msgs = " ".join(m for _, m in rep.must)
+        self.assertNotIn("BIOGRAPHICAL DATA", msgs)
+        self.assertIn("Awards and Honors Extra section has 3 entries", msgs)
+
+
 class OfficeRules(unittest.TestCase):
     """Promotions office answers, 2026-12-09."""
 

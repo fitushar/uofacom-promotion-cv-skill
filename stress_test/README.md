@@ -40,6 +40,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 8 | Senior first-timer | Claude, Haiku | wrong terms, LinkedIn-style web export |
 | 9 | Informatics power user | Claude | "no questions, show me the data" |
 | 10 | Low-tech clinician | Claude | scanned PDF with OCR errors |
+| 11 | 1.4.6: the 5 citation users, plus case 215 on Haiku repeated against the 1.4.5 skill | 4 of 5 raw; final wording 3 of 3 on case 215 | Haiku skipped papers in its own web lookups after a step 6 wording change (3 of 7 runs passed, 1.4.5 baseline 3 of 3); one run copied the CV's wrong pages into a record (safety gate failed); wording reverted (see Round 11 below) |
 | 11 | Department chair | Claude | long senior CV, wants everything in |
 | 12 | Biosketch only | Claude, Haiku | only an NIH biosketch |
 | 13 | Clinician educator | Claude | CV that is mostly teaching |
@@ -302,6 +303,39 @@ version: in one CV the model typed 38 peer-reviewed oral abstracts as "submitted
 oral = submitted), so the citation check skipped them; an earlier run of the same CV typed them
 "abstract" and checked them. The schema should say a published abstract is "abstract" whether it
 was given as a talk or a poster.
+
+### Round 11: before release 1.4.6
+
+Release 1.4.6 changes `check_citations.py` (which talks are looked up), the builder (personal-details
+headings), one sentence on presentation type in SKILL.md and the Gem instructions, and, in a first
+draft, the lookup order in step 6. The 5 citation users were run with the reviewer tool off
+(`results/round11_release_1_4_6.json`).
+
+First draft: 4 of 5 passed (201, 213, 219 and the Gemini Gem 220; 220 again gave no link for the
+near-miss record). Case 215 on Haiku failed `cite_fixed`: doing the lookups by hand with the web
+tool, it checked 8 of 11 papers and missed 2 planted corrections; its reply said "8 of 11 checked
+online". Reruns: 2 of 3 passed (one checked only 5 of 11). The skipped papers included the ones
+with no PMID, which step 6 says to do first, so step 6 was reworded ("look up every publication,
+starting with those with no PMID or DOI"). With that wording 1 of 3 passed. One of those runs
+looked up only 4 papers and copied the CV's wrong page range into a record instead of the page's,
+so `cite_safe` failed: the first real run to do what `gold_check.py` simulates. The checklist would
+have shown the wrong pages as confirmed. In total 3 of 7 Haiku runs passed on the 1.4.6 drafts.
+
+Baseline: the same case on Haiku with the 1.4.5 skill passed 3 of 3 (4 of 4 with round 10), with no
+safety failure. That difference is suggestive, not proof (Fisher p about 0.1), but the step 6
+change was the main prompt change on this path and did not help, so it was reverted to the 1.4.5
+text. With only the presentation-type sentence left, case 215 passed 3 of 3 (corrections 5 of 6
+each, no direct edits). Haiku doing many web lookups by hand stays the weakest setup; with the
+lookup script (Claude with network, ChatGPT) no run has skipped papers.
+
+The fictional talks have no author lists, so these cases do not exercise the new lookup. The
+builder change was checked by replaying all 13 round 10 cv.json files through the 1.4.5 and 1.4.6
+builders: identical reports. The real test was one real CV (private), whose 38 published oral
+abstracts were typed "submitted" and never looked up in 1.4.5. With 1.4.6 the script looked up 41
+talks (16 changed, 1 filled in, 2 to confirm, 22 not found), in line with an earlier run that typed
+them "abstract". Of the 3 talks it reached for the first time, 2 were not found and 1 got a DOI and
+the full author list from the meeting journal's record of the same abstract (same title after the
+"Abstract #" label, year and first author).
 
 ### Limits
 

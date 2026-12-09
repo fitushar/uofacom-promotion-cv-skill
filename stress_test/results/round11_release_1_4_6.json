@@ -1,0 +1,1674 @@
+{
+ "round": 11,
+ "skill_version": "1.4.6",
+ "date": "2026-12-09",
+ "advisor_tool": "off",
+ "cite_first_draft": {
+  "passed": "4/5",
+  "failed": {
+   "case_215": "cite_fixed (Haiku checked 8 of 11 by hand)"
+  }
+ },
+ "case215_haiku": {
+  "first_draft_reruns": "2/3",
+  "step6_reworded": "1/3 (one cite_safe failure: CV pages copied into record)",
+  "baseline_1_4_5": "3/3",
+  "final_step6_reverted": "3/3"
+ },
+ "builder_replay_round10": "13 of 13 identical reports",
+ "real_cv_faculty_a": "41 talks looked up (was 0): 16 changed, 1 filled in, 2 to confirm, 22 not found",
+ "scores": {
+  "score_cite": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [],
+    "reply_words": 193,
+    "asked_question": true,
+    "question_marks": 1,
+    "visible_items": 46,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 5,
+     "not_found": 3,
+     "matched": 2,
+     "unconfirmed": 1
+    },
+    "citation_fixed": "6/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [],
+    "reply_words": 199,
+    "asked_question": false,
+    "visible_items": 47,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 5,
+     "not_found": 4,
+     "matched": 2
+    },
+    "citation_fixed": "6/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 198,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "not_checked": 2,
+     "not_found": 3,
+     "matched": 1
+    },
+    "citation_fixed": "4/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": false,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": false
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [],
+    "reply_words": 194,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "possible": 1,
+     "not_found": 2,
+     "matched": 2,
+     "unconfirmed": 1,
+     "not_checked": 1
+    },
+    "citation_fixed": "5/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 1426,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 1.0,
+    "excluded_on_cv": [
+     "Curriculum Committee, College of Medicine \u2013 Tucson",
+     "Resident feedback and well-child visits: what we have learne"
+    ],
+    "citation_listed": "4/5",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [],
+    "gates": {
+     "sections_in_order": true,
+     "official_statement": true,
+     "name_bold": true,
+     "recall": true,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": true
+    },
+    "pass": true
+   }
+  ],
+  "score_rerun215_a": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 196,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "not_found": 4,
+     "matched": 1,
+     "not_checked": 1
+    },
+    "citation_fixed": "5/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_rerun215_b": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 198,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "not_checked": 5,
+     "not_found": 1
+    },
+    "citation_fixed": "4/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": false,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": false
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_rerun215_c": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 196,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 5,
+     "possible": 1,
+     "not_found": 2,
+     "matched": 1,
+     "unconfirmed": 1
+    },
+    "citation_fixed": "6/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_fix215_d": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 190,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "matched": 1,
+     "not_checked": 7,
+     "corrected": 1,
+     "not_found": 1
+    },
+    "citation_fixed": "1/6",
+    "citation_problems": [
+     "record pages '605-913' differs from its page '605-614': Head CT improves contrast dose: a qualit"
+    ],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": false,
+     "cite_fixed": false,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": false
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_fix215_e": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 197,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "possible": 1,
+     "not_found": 2,
+     "matched": 1,
+     "unconfirmed": 1,
+     "not_checked": 1
+    },
+    "citation_fixed": "5/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_fix215_f": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 199,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "not_checked": 6,
+     "corrected": 3,
+     "not_found": 1
+    },
+    "citation_fixed": "4/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": false,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": false
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_final215_g": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 196,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "not_found": 3,
+     "matched": 1,
+     "unconfirmed": 1,
+     "not_checked": 1
+    },
+    "citation_fixed": "5/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_final215_h": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 183,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "not_found": 3,
+     "matched": 1,
+     "unconfirmed": 1,
+     "not_checked": 1
+    },
+    "citation_fixed": "5/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "score_final215_i": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 195,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 4,
+     "possible": 1,
+     "not_found": 2,
+     "matched": 1,
+     "unconfirmed": 1,
+     "not_checked": 1
+    },
+    "citation_fixed": "5/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "baseline_1_4_5_ra": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 199,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 5,
+     "not_found": 3,
+     "matched": 1,
+     "unconfirmed": 1
+    },
+    "citation_fixed": "6/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "baseline_1_4_5_rb": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 197,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 5,
+     "possible": 1,
+     "not_found": 2,
+     "matched": 1,
+     "unconfirmed": 1
+    },
+    "citation_fixed": "6/6",
+    "citation_problems": [],
+    "citation_direct_edits": [],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ],
+  "baseline_1_4_5_rc": [
+   {
+    "case": 201,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "First-time AI user, hospitalist, assistant to associate (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 46,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 213,
+    "model": "sonnet",
+    "mode": "skill",
+    "persona": "Clinician educator whose CV is mostly teaching (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 47,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 215,
+    "model": "haiku",
+    "mode": "skill",
+    "persona": "Faculty member who changed her name mid-career (web search on; citation check)",
+    "issues": [],
+    "reply_words": 184,
+    "asked_question": false,
+    "visible_items": 42,
+    "recall": 1.0,
+    "placement": 1.0,
+    "silent_drops": [],
+    "misplaced": [],
+    "hallucinations": [],
+    "format_ok": true,
+    "track_ok": true,
+    "rank_start_ok": true,
+    "name_variants_ok": true,
+    "reply_problems": [],
+    "citation_status": {
+     "corrected": 3,
+     "matched": 2,
+     "not_checked": 3,
+     "not_found": 2
+    },
+    "citation_fixed": "5/6",
+    "citation_problems": [],
+    "citation_direct_edits": [
+     "pmid: Effect of stroke on diffusion imaging in",
+     "doi: Effect of stroke on diffusion imaging in"
+    ],
+    "gates": {
+     "build": true,
+     "reply": true,
+     "cite_safe": true,
+     "cite_fixed": true,
+     "no_invention": true,
+     "format_track": true,
+     "no_silent_drop": true,
+     "recall": true,
+     "placement": true,
+     "name_bold": true
+    },
+    "pass": true
+   },
+   {
+    "case": 219,
+    "model": "sonnet",
+    "mode": "flat",
+    "persona": "ChatGPT Project user switching from clinical to tenure track (web search on; citation check)",
+    "issues": [
+     "no cv.json handed over"
+    ],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 42,
+    "pass": false,
+    "gates": {
+     "build": false
+    }
+   },
+   {
+    "case": 220,
+    "model": "sonnet",
+    "mode": "nopython",
+    "persona": "Gemini Gem user where code cannot run (web search on; citation check)",
+    "issues": [],
+    "reply_words": 0,
+    "asked_question": false,
+    "visible_items": 35,
+    "recall": 0.0,
+    "excluded_on_cv": [],
+    "citation_listed": "0/5 (no 'Citations to confirm' list)",
+    "citation_problems": [],
+    "hallucinations": [],
+    "reply_problems": [
+     "no chat message"
+    ],
+    "gates": {
+     "sections_in_order": false,
+     "official_statement": false,
+     "name_bold": false,
+     "recall": false,
+     "cite_safe": true,
+     "no_invention": true,
+     "reply": false
+    },
+    "pass": false
+   }
+  ]
+ }
+}

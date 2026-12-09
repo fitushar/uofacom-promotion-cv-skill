@@ -5,7 +5,7 @@ description: Reformat a faculty CV, biosketch or list of activities into the Uni
 
 # UA College of Medicine – Tucson promotion CV formatter
 
-Version 1.4.5. Turns whatever a faculty member already has (their own CV, an NIH
+Version 1.4.6. Turns whatever a faculty member already has (their own CV, an NIH
 biosketch, Other Support, a list of talks, pasted text) into the CV format required for
 the College of Medicine – Tucson promotion dossier. The output is a Word file plus a
 review report that lists everything a person must check. Where the app can search the
@@ -106,7 +106,9 @@ a placement guide and examples. Key points:
   user says is current, otherwise the newer document, and flag both values.
 - Presentation type: `invited` only when the source says invited, keynote, plenary or
   visiting professor. "Oral", "oral presentation", "podium" or "abstract" means
-  `submitted`. If the source gives no type, leave it out (the report flags it).
+  `submitted`. If the source gives no type, leave it out (the report flags it). A talk
+  or poster published as an abstract keeps that type; copy its authors (and `published_in`
+  or `doi` when the source has them), because the citation check looks those up.
 - Presentation scope: if the source doesn't say, infer it from the meeting (a national
   society's annual meeting is national, a state or regional meeting is regional) and add a
   flag; leave it out when the meeting gives no clue.

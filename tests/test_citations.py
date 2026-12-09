@@ -204,6 +204,21 @@ class Matching(unittest.TestCase):
         self.assertEqual(r["new"]["meeting"], "Radiological Society of North America Annual Meeting")
         self.assertEqual(r["new"]["doi"], "10.0000/rsna.2023.123")
 
+    def test_lookup_includes_published_talks_whatever_their_type(self):
+        cv = {"publications": [{"title": "Paper", "category": "journal_article"},
+                               {"title": "Under review", "status": "submitted"}],
+              "presentations": [
+                  {"type": "submitted", "title": "Oral abstract", "authors": ["Rivera JA"]},
+                  {"type": "submitted", "title": "Talk in a supplement", "published_in": "Radiology 2023;309(S1)"},
+                  {"title": "Poster with a DOI", "doi": "10.0000/x"},
+                  {"type": "abstract", "title": "Abstract without authors"},
+                  {"type": "submitted", "title": "Plain talk"},
+                  {"type": "invited", "title": "Invited talk", "authors": ["Rivera JA"]}]}
+        titles = [(it["title"], kind) for it, kind in cc.lookup_targets(cv)]
+        self.assertEqual(titles, [("Paper", "journal_article"), ("Oral abstract", "presentation"),
+                                  ("Talk in a supplement", "presentation"), ("Poster with a DOI", "presentation"),
+                                  ("Abstract without authors", "presentation")])
+
     def test_names(self):
         self.assertEqual(cc.to_nlm("Jordan A. Rivera"), "Rivera JA")
         self.assertEqual(cc.to_nlm("Rivera, Jordan A."), "Rivera JA")

@@ -105,7 +105,8 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     "scope": "international | national | regional",   // if not stated, infer from the meeting and flag it
     "date": "2025-11", "title": "...", "meeting": "Radiological Society of North America Annual Meeting",
     "location": "Chicago, Illinois", "role": "Invited refresher course",
-    // published peer-reviewed abstracts may also have:
+    // a talk or poster published as an abstract (any type but invited) may also have these;
+    // with authors, published_in or doi it is looked up by the citation check:
     "authors": ["Rivera JA", "Gomez T"], "published_in": "Radiology 2023;309(S1):S112", "doi": "10.xxxx/...",
     "check": { "searched": ["meeting website"], "record": { "source": "meeting website", "url": "...",
                "type": "meeting abstract", "title": "...", "meeting": "...", "date": "2025-11", "location": "...",

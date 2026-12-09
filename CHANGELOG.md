@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.6 (2026-12-09)
+
+- The citation check now looks up every talk or poster that was published as an abstract (it has
+  an author list, a journal or a DOI), whatever its type. Before, it looked up only items typed
+  "abstract", but the skill types an oral abstract "submitted", so in a real CV 38 published oral
+  abstracts were never checked. Invited talks are still not looked up. The type still decides
+  only where a talk prints.
+- A section of the original that holds only personal details ("Biographical Data", "Personal
+  Information", "Contact Information") no longer gives a false "Look for N missed items" must-fix:
+  the name and contact details go to the header, and date of birth and citizenship are left off by
+  rule. It came up on one of the three real CVs with every model tried.
+
 ## 1.4.5 (2026-12-09)
 
 - Promotions office answers (2026-12-09): clinical trials get their own "Clinical Trials"
