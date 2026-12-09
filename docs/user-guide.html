@@ -148,6 +148,17 @@ footer p{max-width:none;margin:0}
 .btn:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid light-dark(#0071e3,#2997ff);outline-offset:2px}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr);align-items:start}.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stage .chev{display:none}.stage figure:last-child{grid-column:1/-1;max-width:460px;justify-self:center;width:100%}.steps>li{grid-template-columns:36px minmax(0,1fr)}.steps>li .mini{grid-column:2}.builder,.doc,.finish{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
 @media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr);border-radius:20px}.old{transform:none}.steps,.faq,.card{padding-inline:18px}dl{padding-inline:18px}.term{grid-template-columns:minmax(0,1fr);gap:2px}.chk{right:0;width:72%}}
+.getfiles{background:var(--cell);border-radius:20px;padding:6px 26px;margin:0 0 22px}
+.gf{display:grid;grid-template-columns:160px 220px minmax(0,1fr);gap:18px;align-items:center;padding:20px 0;border-top:1px solid var(--sep)}
+.gf:first-child{border-top:0}
+.gf .app{font-weight:600;font-size:19px}.gf .app small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.gf .dl{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.gf .dl a.btn{font-size:15px;padding:8px 16px;min-height:38px}
+.gf .dl a.sm{font-size:14px}
+.gf .then{color:var(--ink2);font-size:15px;line-height:1.5}.gf .then b{color:var(--ink)}
+.help{background:var(--group)}
+.help details>div{padding-bottom:18px}
+@media(max-width:760px){.gf{grid-template-columns:minmax(0,1fr);gap:10px}.getfiles{padding-inline:18px}}
 </style>
 </head>
 <body>
@@ -164,7 +175,7 @@ footer p{max-width:none;margin:0}
 <div class="fact"><b>2 files</b><span>back each time, the CV and its checklist</span></div>
 </div>
 </div>
-<div class="go"><a class="btn" href="#ask">Write your message</a><a class="btn plain" href="#setup">First time? Set it up &#8250;</a></div>
+<div class="go"><a class="btn" href="#ask">Write your message</a><a class="btn plain" href="#setup">First time? Get the files &#8250;</a></div>
 
 <div class="stage" role="group" aria-label="How it works: your CV goes into a chat app, which returns a formatted Word CV and a checklist">
 <figure>
@@ -216,7 +227,7 @@ footer p{max-width:none;margin:0}
 <div class="wrap">
 <h2>What to type.</h2>
 <p class="sub">Fill in what you know and the message writes itself. Leave a box empty if you're not sure; the app will ask.</p>
-<p class="hint" style="margin:-8px 0 22px">First time here? <a href="#setup">Set it up once below</a> (about 15 minutes), then attach the CV and paste this message.</p>
+<p class="hint" style="margin:-8px 0 22px">First time here? <a href="#setup">Get the files below</a> and do the one-time step (about 10 minutes), then attach the CV and paste this message.</p>
 <div class="builder">
 <div class="form">
 <div class="field"><label for="f-who">Whose CV is it?</label><select id="f-who"><option value="me">Mine</option><option value="other">A faculty member I support</option></select></div>
@@ -243,15 +254,27 @@ footer p{max-width:none;margin:0}
 
 <section class="band" id="setup">
 <div class="wrap">
-<h2>Set it up once.</h2>
-<p class="sub">Choose the app you use. If your university gave you an approved AI account, use that one.</p>
-<div class="faq" style="margin-bottom:22px;background:var(--group)"><details><summary>New to AI chat apps? Five things worth knowing</summary><ol class="list" style="margin:0 0 18px">
+<h2>Get the files.</h2>
+<p class="sub">Pick the app you use, download, and do the one-time step next to it. If your university gave you an approved AI account, use that one.</p>
+<div class="getfiles">
+<div class="gf"><div class="app">Claude<small>Recommended; works on the free plan</small></div>
+<div class="dl"><a class="btn" href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/uofacom-promotion-cv.zip">Skill zip</a></div>
+<div class="then">Leave it zipped. In Claude open <b>Settings → Capabilities</b>, switch on <b>Code execution and file creation</b>, then under <b>Skills</b> click <b>Upload skill</b> and choose the zip.</div></div>
+<div class="gf"><div class="app">ChatGPT<small>Free, Plus or a work plan</small></div>
+<div class="dl"><a class="btn" href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">Chat-app files</a></div>
+<div class="then">Open the zip. Make a <b>New project</b>, paste all of <b>PROJECT_INSTRUCTIONS.txt</b> into its Instructions and add the other files. On a work plan you can upload the skill zip under <b>Skills</b> instead.</div></div>
+<div class="gf"><div class="app">Gemini<small>Writes the CV as text</small></div>
+<div class="dl"><a class="btn" href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/dist/chat-app-files.zip">Chat-app files</a><a class="sm" href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_Clinical.docx">Blank Word file, clinical</a><a class="sm" href="https://github.com/fitushar/uofacom-promotion-cv-skill/raw/main/templates/COM-Tucson_CV_Template_NonClinical.docx">Blank Word file, non-clinical</a></div>
+<div class="then">Make a <b>New Gem</b>, paste all of <b>PROJECT_INSTRUCTIONS.txt</b> into its instructions and add the other files under Knowledge. Copy the CV it writes into the blank Word file.</div></div>
+</div>
+<div class="faq help"><details><summary>New to AI chat apps? Five things worth knowing</summary><ol class="list" style="margin:0 0 18px">
 <li><div>A chat app is a website where you type a request and it answers. Go to <b>claude.ai</b>, <b>chatgpt.com</b> or <b>gemini.google.com</b> and sign in. Your university may give you an account.</div></li>
 <li><div>To give it a file, click the paperclip or <b>+</b> next to the message box and choose your CV.</div></li>
 <li><div>It may ask a few short questions in one message. Answer in plain words, as you would a colleague.</div></li>
 <li><div>Files it makes appear in the chat as boxes you click to download.</div></li>
 <li><div>You can keep talking. "Here is the missing date" works; there is no need to start over.</div></li>
-</ol></details></div>
+</ol></details>
+<details><summary>Step-by-step help, with pictures</summary><div>
 <div class="seg" id="seg" role="group" aria-label="Choose your app">
 <button id="b-claude" data-app="claude" aria-pressed="true">Claude</button>
 <button id="b-chatgpt" data-app="chatgpt" aria-pressed="false">ChatGPT</button>
@@ -300,6 +323,7 @@ footer p{max-width:none;margin:0}
 </ol>
 </div>
 <p class="small">The small drawings are sketches, so your screen may look a little different. Examples use invented people and papers. The Claude setup has been tested most; the ChatGPT and Gemini setups were tested in simulation, so tell your coordinator if a step doesn't match.</p>
+</div></details></div>
 <div class="privacy"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><p><b>Privacy.</b> A CV holds personal information. Use an account your university approves for it, and upload a colleague's CV only with their permission. The CV goes only to the chat app you choose. To check citations, the app searches the web for publication titles, DOIs, author surnames, journal names and years; nothing else from the CV is sent.</p></div>
 </div>
 </section>
