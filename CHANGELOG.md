@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.7 (2026-12-09)
+
+Three fixes from the real-CV test (builder only; SKILL.md and the chat-app instructions are unchanged).
+- Jobs held during training (ended before the last degree, residency or fellowship, and before the
+  current rank) that do not say whether they were paid now get one checklist question listing them,
+  so a coordinator can mark the unpaid ones and they come off under the office rule. On one real
+  CV this listed 5 laboratory and assistant jobs that had stayed on without comment.
+- A clinical trial no longer gets a must-fix for missing effort; trials often carry no salary
+  effort. The checklist asks for it instead. Sponsor, role and dates are still required.
+- Talks with no regional, national or international scope are listed in one checklist item,
+  grouped by meeting with counts (for example "Society Annual Meeting (19)"), so the scope can be
+  given once per meeting instead of once per talk.
+
 ## 1.4.6 (2026-12-09)
 
 - The citation check now looks up every talk or poster that was published as an abstract (it has

@@ -176,6 +176,61 @@ class Department(unittest.TestCase):
         self.assertTrue(any("is not the department's current name" in m for sec, m in rep.check if sec == "Department name"))
 
 
+class PolishV147(unittest.TestCase):
+    """Real-CV findings, 2026-12-09."""
+
+    def _text(self, doc):
+        with tempfile.TemporaryDirectory() as d:
+            return docx_text(doc.save(os.path.join(d, "x.docx")))[0]
+
+    def test_job_during_training_with_unknown_pay_is_asked_about(self):
+        cv = load("rivera")
+        cv["employment"] += [
+            {"start": "2006-06", "end": "2006-08", "title": "Summer Laboratory Assistant", "institution": "Example Lab"},
+            {"start": "2006-09", "end": "2007-05", "title": "Paid Tutor", "institution": "Example School", "paid": True}]
+        b, doc, rep = build(cv)
+        msgs = [m for _, m in rep.check if "held during training" in m]
+        self.assertEqual(len(msgs), 1)
+        self.assertIn("Summer Laboratory Assistant (2006)", msgs[0])
+        self.assertNotIn("Paid Tutor", msgs[0])
+        self.assertIn("Summer Laboratory Assistant", self._text(doc), "the job stays until someone says it was unpaid")
+
+    def test_faculty_job_after_training_is_not_asked_about(self):
+        b, doc, rep = build(load("rivera"))
+        self.assertFalse(any("held during training" in m for _, m in rep.check))
+
+    def test_trial_without_effort_is_a_check_not_a_must_fix(self):
+        cv = load("rivera")
+        cv["grants"].append({"status": "awarded", "clinical_trial": True, "identifier": "NCT09999998",
+                             "title": "Device registry trial", "agency": "Example Device Company",
+                             "role": "Site Principal Investigator", "co_pis": "none", "start": "2022-01", "end": "2025-12"})
+        b, doc, rep = build(cv)
+        self.assertFalse(any("Device registry" in m for _, m in rep.must))
+        self.assertTrue(any("no effort stated" in m and "Device registry" in m for _, m in rep.check))
+        trial = self._text(doc).split("NCT09999998")[1].split("\n\n")[0]
+        self.assertNotIn("MISSING: % effort", trial)
+
+    def test_trial_still_needs_role_and_dates(self):
+        cv = load("rivera")
+        cv["grants"].append({"status": "awarded", "clinical_trial": True, "identifier": "NCT09999997",
+                             "title": "Registry two", "agency": "Example Device Company", "co_pis": "none"})
+        b, doc, rep = build(cv)
+        self.assertTrue(any("Registry two" in m and "role" in m and "start" in m for _, m in rep.must))
+
+    def test_talks_without_scope_are_grouped_by_meeting(self):
+        cv = load("rivera")
+        for i in range(3):
+            cv["presentations"].append({"type": "submitted", "date": f"2024-0{i + 3}", "title": f"Scope test talk {i}",
+                                        "meeting": "Example Society Annual Meeting", "location": "Denver, Colorado"})
+        b, doc, rep = build(cv)
+        msgs = [m for _, m in rep.check if "no regional, national or international scope" in m]
+        self.assertEqual(len(msgs), 1)
+        self.assertIn("Example Society Annual Meeting (3)", msgs[0])
+        cv["presentations"] = cv["presentations"][:-2]
+        b, doc, rep = build(cv)
+        self.assertTrue(any("1 talk has no regional" in m and "so it is under" in m for _, m in rep.check))
+
+
 class PersonalHeading(unittest.TestCase):
     def test_biographical_section_is_not_a_completeness_shortfall(self):
         cv = load("rivera")

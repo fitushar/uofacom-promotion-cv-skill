@@ -1,0 +1,15 @@
+{
+ "round": 12,
+ "skill_version": "1.4.7",
+ "date": "2026-12-09",
+ "method": "builder replay 1.4.6 vs 1.4.7",
+ "replayed": 29,
+ "differing": 17,
+ "differences": {
+  "scope_item_grouped_by_meeting": 16,
+  "trial_effort_check_instead_of_must_fix": 1,
+  "training_jobs_unknown_pay_question": 1
+ },
+ "unexpected": 0,
+ "unit_tests": 83
+}

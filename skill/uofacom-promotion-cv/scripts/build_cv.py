@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.6"
+__version__ = "1.4.7"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -660,7 +660,15 @@ class Builder:
 
     def employment(self):
         self.heading("employment")
-        rows = []
+        rows, pay_unknown = [], []
+        train_end = None  # end of the last degree, residency or fellowship
+        for ed in self.cv.get("education", []):
+            try:
+                d = parse_date(ed.get("end"))
+            except ValueError:
+                d = None
+            if d and (train_end is None or d.idx(12) > train_end.idx(12)):
+                train_end = d
         for e in self.cv.get("employment", []):
             s, en = self._date(e.get("start"), "Employment"), self._date(e.get("end"), "Employment")
             # Office rule (2026-12-09): paid jobs stay; an unpaid one that ended before the current rank may go.
@@ -668,10 +676,19 @@ class Builder:
                 self.rep.excluded.append(("Employment", f"{e.get('title', '')}, {e.get('institution', '')} "
                                                         "(unpaid; ended before the current rank started)"))
                 continue
+            if e.get("paid") is None and en and train_end and self.rank_start and \
+                    en.idx(12) <= train_end.idx(12) and en.idx(12) < self.rank_start.idx():
+                pay_unknown.append(short(f"{e.get('title', '')} ({en.y})", 60))
             if not s:
                 self.rep.must_fix("Employment", f"Start date missing: {short(e.get('title', ''))}")
             self.check_range(s, en, "Employment", e.get("title", ""))
             rows.append((s.idx() if s else 0, s, en, e))
+        if pay_unknown:
+            n = len(pay_unknown)
+            self.rep.please_check("Employment", f"{n} job{'s' if n > 1 else ''} held during training "
+                                  f"{'do' if n > 1 else 'does'} not say whether {'they were' if n > 1 else 'it was'} paid. "
+                                  "Unpaid jobs from before the current rank come off the CV (promotions office); "
+                                  "say which were unpaid: " + "; ".join(pay_unknown))
         rows.sort(key=lambda r: r[0])
         if not rows:
             self.na()
@@ -917,7 +934,7 @@ class Builder:
         sec = self.sections["presentations"]
         self.heading("presentations")
         scopes = sec.get("scope_order", ["international", "national", "regional"])
-        kept, untyped = [], []
+        kept, untyped, no_scope = [], [], {}
         for it in self.cv.get("presentations", []):
             s = self._date(it.get("date"), "Presentations")
             label = f"{it.get('title', '')} – {it.get('meeting', '')}"
@@ -949,7 +966,9 @@ class Builder:
                     continue
                 self.doc.heading(scope.capitalize() if scope else "Scope not specified", 3)
                 if scope is None:
-                    self.rep.please_check("Presentations", f"{len(sg)} presentation(s) have no regional/national/international scope.")
+                    for _, _, it in sg:
+                        m = str(it.get("meeting") or "meeting not named").strip()
+                        no_scope[m] = no_scope.get(m, 0) + 1
                 for _, s, it in sg:
                     runs = []
                     if has(it, "authors") and isinstance(it["authors"], list):
@@ -969,6 +988,13 @@ class Builder:
                     if has(it, "doi"):
                         runs.append(f" doi:{cc.doi_norm(it['doi'])}.")
                     self.dated(s.my() if s else "", runs)
+        if no_scope:
+            n = sum(no_scope.values())
+            parts = [f"{m} ({c})" for m, c in sorted(no_scope.items(), key=lambda x: (-x[1], x[0]))]
+            more = f"; and {len(parts) - 10} more meetings" if len(parts) > 10 else ""
+            self.rep.please_check("Presentations", f"{n} talk{'s have' if n > 1 else ' has'} no regional, national or "
+                                  f"international scope, so {'they are' if n > 1 else 'it is'} under \"Scope not specified\". Give the scope once "
+                                  "per meeting: " + "; ".join(parts[:10]) + more)
 
     # ---- grants -------------------------------------------------------------
     def grant_entry(self, g, section):
@@ -988,11 +1014,15 @@ class Builder:
             runs.append(f"\nPrincipal Investigator: {g['pi']}")
         runs.append("\nRole: ")
         runs.append(g["role"] if has(g, "role") else self.missing("role"))
-        runs.append("   Effort: ")
+        has_effort = has(g, "percent_effort") or has(g, "person_months")
+        if has_effort or not g.get("clinical_trial"):
+            runs.append("   Effort: ")
         if has(g, "percent_effort"):
             runs.append(effort(g["percent_effort"]))
         elif has(g, "person_months"):
             runs.append(f"{g['person_months']} person months")
+        elif g.get("clinical_trial"):  # trials often carry no salary effort
+            self.rep.please_check(section, f"Clinical trial with no effort stated; add it if the trial pays salary: {short(label)}")
         else:
             runs.append(self.missing("% effort or person months"))
         runs.append("\nCo-PIs: ")
@@ -1029,7 +1059,7 @@ class Builder:
                 runs.append(f"   Submitted: {sd.my() if sd else g['submitted_date']}")
         self.check_range(s, en, section, label, future_ok=True)
         skip = {"category"} | ({"start", "end"} if section == "Submitted Grants" else set()) | \
-            (set(money_fields) if unfunded_trial else set())
+            (set(money_fields) if unfunded_trial else set()) | ({"effort"} if g.get("clinical_trial") else set())
         present = lambda f: has(g, "percent_effort") or has(g, "person_months") if f == "effort" else has(g, f)
         miss = [f.replace("_", " ") for f in required if f not in skip and not present(f)]
         rec = [f.replace("_", " ") for f in self.fmt.get("grant_recommended_fields", [])

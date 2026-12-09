@@ -31,7 +31,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 
-__version__ = "1.4.6"
+__version__ = "1.4.7"
 
 # Records from these may correct a citation. Finders only help locate the work.
 AUTHORITATIVE = {"pubmed", "europe pmc", "europepmc", "crossref", "doi", "publisher", "journal website",

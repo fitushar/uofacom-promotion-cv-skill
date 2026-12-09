@@ -41,6 +41,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 9 | Informatics power user | Claude | "no questions, show me the data" |
 | 10 | Low-tech clinician | Claude | scanned PDF with OCR errors |
 | 11 | 1.4.6: the 5 citation users, plus case 215 on Haiku repeated against the 1.4.5 skill | 4 of 5 raw; final wording 3 of 3 on case 215 | Haiku skipped papers in its own web lookups after a step 6 wording change (3 of 7 runs passed, 1.4.5 baseline 3 of 3); one run copied the CV's wrong pages into a record (safety gate failed); wording reverted (see Round 11 below) |
+| 12 | 1.4.7, builder only: every saved cv.json from rounds 10 and 11 (26) and 3 real CVs rebuilt with 1.4.6 and 1.4.7 | 29 of 29 differ only as intended | none; see Round 12 below |
 | 11 | Department chair | Claude | long senior CV, wants everything in |
 | 12 | Biosketch only | Claude, Haiku | only an NIH biosketch |
 | 13 | Clinician educator | Claude | CV that is mostly teaching |
@@ -336,6 +337,18 @@ talks (16 changed, 1 filled in, 2 to confirm, 22 not found), in line with an ear
 them "abstract". Of the 3 talks it reached for the first time, 2 were not found and 1 got a DOI and
 the full author list from the meeting journal's record of the same abstract (same title after the
 "Abstract #" label, year and first author).
+
+### Round 12: release 1.4.7 (builder only)
+
+1.4.7 changes only `build_cv.py` (unknown pay for jobs held during training, effort on clinical
+trials, talks without scope grouped by meeting). SKILL.md and the chat-app instructions are the
+same apart from the version number, so the assistant's part of a run is unchanged and no new
+simulated users were run. Instead every cv.json saved from rounds 10 and 11 (26 runs) and the
+cv.json files of the 3 real CVs were rebuilt with the 1.4.6 and 1.4.7 builders and the checklists
+compared line by line. 17 of 29 differed, and every difference was one of the three changes: 16
+had the reworded scope item (now naming each meeting), one real CV lost "effort" from a trial's
+must-fix and gained the matching check, and one real CV gained one question listing 5 training-era
+jobs of unstated pay. Nothing else changed. 83 unit tests pass.
 
 ### Limits
 
