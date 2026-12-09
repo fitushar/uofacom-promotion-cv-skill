@@ -101,5 +101,7 @@
       "tenure": "Sections 4 and 5 are true and accurate statements of my activities and accomplishments. I understand that misrepresentation in securing tenure and promotion may lead to dismissal or suspension under ABOR Policy 6-201 J."
     },
     "confirm_note": "Copied word for word from the UA CV headings document. The 2026-27 career-track guide says the attestation is specific to the candidate's track but gives no other wording. Check the template your department sends you."
-  }
+  },
+  "case_reports_subsection": false,
+  "case_reports_note": "Set to true to list case reports (publications with case_report: true) under their own 'Case Reports' heading after Refereed Journal Articles. Off until the College of Medicine confirms its preference (promotions office leans toward a sub-heading, 2026-12-09)."
 }

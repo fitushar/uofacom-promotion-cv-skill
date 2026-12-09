@@ -96,5 +96,7 @@
       "clinical": "Sections 3 and 4 are true and accurate statements of my activities and accomplishments. I understand that misrepresentation in securing promotion and tenure may lead to dismissal or suspension under ABOR Policy 6-201 J."
     },
     "confirm_note": "Copied word for word from the 2020/2021 clinical dossier (Section 4 page). Appendix B of the same document says \"tenure and promotion\" instead of \"promotion and tenure\". Check the template your department sends you."
-  }
+  },
+  "case_reports_subsection": false,
+  "case_reports_note": "Set to true to list case reports (publications with case_report: true) under their own 'Case Reports' heading after Refereed Journal Articles. Off until the College of Medicine confirms its preference (promotions office leans toward a sub-heading, 2026-12-09)."
 }

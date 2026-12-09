@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 from docx_writer import Document  # noqa: E402
 import check_citations as cc  # noqa: E402
 
-__version__ = "1.4.4"
+__version__ = "1.4.5"
 FORMATS_DIR = os.path.join(os.path.dirname(HERE), "formats")
 LIST_SECTIONS = ("education", "certifications", "employment", "honors", "service", "publications",
                  "work_in_progress", "media", "presentations", "grants", "advisors", "collaborators",
@@ -41,6 +41,8 @@ DEPT_NEW = "Department of Radiology and Imaging Sciences"
 # "Assistant Professor, Medical Imaging, Interventional Radiology": the bare name between commas
 DEPT_BARE = re.compile(r"(^|,\s*)Medical Imaging(?=\s*(?:,|$))")
 DEPT_BARE_IN = {"candidate"}
+# Employment at UA: the bare name is also renamed inside the job title and department fields.
+UA_INST = re.compile(r"\bUniversity of Arizona\b|\bU of A\b|\bUArizona\b")
 DEPT_NEAR = re.compile(r"\bDepartment\s+of\s+Radiology\s+and\s+(?!Imaging\s+Sciences\b)(?:[A-Z][A-Za-z]*\s+){1,3}Sciences\b")
 DEPT_KEEP = {"title", "title_english", "journal", "book", "publisher", "meeting", "field", "check"}
 MONTHS = {m: i + 1 for i, m in enumerate(
@@ -273,6 +275,17 @@ class Builder:
                 return new
             return v
 
+        for e in self.cv.get("employment", []):
+            if not isinstance(e, dict) or not UA_INST.search(" ".join(str(e.get(f) or "") for f in
+                                                                       ("institution", "department", "title"))):
+                continue
+            for f in ("title", "department"):
+                v = e.get(f)
+                if isinstance(v, str):
+                    new = DEPT_BARE.sub(lambda m: m.group(1) + "Radiology and Imaging Sciences", DEPT_OLD.sub(DEPT_NEW, v))
+                    if new != v:
+                        e[f] = new
+                        where.append("employment")
         for k in list(self.cv):
             if k not in ("flags", "not_on_cv"):
                 self.cv[k] = fix(self.cv[k], k, k)
@@ -321,13 +334,25 @@ class Builder:
         def count(rows, *sts):
             return sum(1 for _, r in rows if r["status"] in sts)
 
+        def blank(old):
+            return old in ("", None, "(none)")
+
+        def changed(r):  # the CV said something different; otherwise the record only filled in blanks
+            return r["status"] == "corrected" and any(not blank(old) for _, old, _ in r["changes"])
+
+        def filled(r):
+            return r["status"] == "corrected" and not changed(r)
+
+        def tally(rows):
+            n_ch, n_fi = sum(1 for _, r in rows if changed(r)), sum(1 for _, r in rows if filled(r))
+            return (f"{n_ch} changed, {n_fi} filled in, {count(rows, 'possible', 'unconfirmed')} to confirm, "
+                    f"{count(rows, 'not_found')} not found")
+
         checked = count(pubs, "matched", "corrected", "possible", "unconfirmed", "not_found")
-        glance = (f"; citations: {checked} of {len(pubs)} checked online ({count(pubs, 'corrected')} corrected, "
-                  f"{count(pubs, 'possible', 'unconfirmed')} to confirm, {count(pubs, 'not_found')} not found)")
+        glance = f"; citations: {checked} of {len(pubs)} checked online ({tally(pubs)})"
         pres_checked = count(pres, "matched", "corrected", "possible", "unconfirmed", "not_found")
         if pres_checked:
-            glance += (f"; abstracts: {pres_checked} checked online ({count(pres, 'corrected')} corrected, "
-                       f"{count(pres, 'possible', 'unconfirmed')} to confirm, {count(pres, 'not_found')} not found)")
+            glance += f"; abstracts: {pres_checked} checked online ({tally(pres)})"
         if checked or pres:
             intro = ("Citations were compared with the official record of the same work (PubMed, Europe PMC, "
                      "Crossref, or the journal's or meeting's own page). A citation was changed only when the title, "
@@ -349,9 +374,12 @@ class Builder:
             return f"{f} {old} → {new}"
 
         rows = pubs + pres
-        corrected = [(t, r) for t, r in rows if r["status"] == "corrected"]
-        L += [f"**Corrected from the official record ({len(corrected)})**", ""]
-        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in corrected] or ["None."]
+        ch_rows = [(t, r) for t, r in rows if changed(r)]
+        L += [f"**Changed: the CV differed from the official record ({len(ch_rows)})**", ""]
+        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in ch_rows] or ["None."]
+        fi_rows = [(t, r) for t, r in rows if filled(r)]
+        L += ["", f"**Filled in: details the CV did not have, such as a PMID or DOI ({len(fi_rows)})**", ""]
+        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in fi_rows] or ["None."]
         possible = [(t, r) for t, r in rows if r["status"] in ("possible", "unconfirmed")]
         L += ["", f"**To confirm: a likely match was found but nothing was changed ({len(possible)})**", ""]
         L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(r["notes"]) + ". If it is the same work, correct the "
@@ -373,7 +401,7 @@ class Builder:
                 L += ["", f"Presentations and abstracts: none looked up online ({n_pres_total} on the CV). " + tail]
             else:
                 L += ["", f"Presentations and abstracts: {count(pres, 'matched', 'corrected')} confirmed online "
-                      f"({count(pres, 'corrected')} corrected, listed above), {count(pres, 'not_found')} not found "
+                      f"({count(pres, 'corrected')} changed or filled in, listed above), {count(pres, 'not_found')} not found "
                       f"online, {n_pres_total - len(pres)} not looked up. " + tail]
         if any(r["status"] == "corrected" and "authors" in r["new"] for _, r in pubs):
             self.rep.info.append("Some author lists were corrected from the official record; the collaborator table "
@@ -631,6 +659,11 @@ class Builder:
         rows = []
         for e in self.cv.get("employment", []):
             s, en = self._date(e.get("start"), "Employment"), self._date(e.get("end"), "Employment")
+            # Office rule (2026-12-09): paid jobs stay; an unpaid one that ended before the current rank may go.
+            if e.get("paid") is False and en and self.rank_start and en.idx(12) < self.rank_start.idx():
+                self.rep.excluded.append(("Employment", f"{e.get('title', '')}, {e.get('institution', '')} "
+                                                        "(unpaid; ended before the current rank started)"))
+                continue
             if not s:
                 self.rep.must_fix("Employment", f"Start date missing: {short(e.get('title', ''))}")
             self.check_range(s, en, "Employment", e.get("title", ""))
@@ -794,9 +827,8 @@ class Builder:
             runs.append(f" doi:{p['doi']}.")
         if has(p, "pmid"):
             runs.append(f" PMID: {p['pmid']}.")
-        elif cat == "journal_article" and not accepted:
-            runs += [" ", ("[PMID not provided – add, or delete this note if not indexed in PubMed]", MISSING)]
-            self.rep.please_check("Publications", f"PMID missing (required if indexed in PubMed): {label}")
+        # No PMID: print nothing and raise no check (owner decision 2026-12-09). The citation
+        # check adds PMIDs it finds; a paper without one is usually not indexed in PubMed.
         if not y and not accepted:
             self.rep.must_fix("Publications", f"Year missing: {label}")
         return runs
@@ -825,8 +857,19 @@ class Builder:
             self.doc.note("Key: " + "; ".join(marks) + ".")
         if any(p.get("open_access") for p in pubs) and not self.fmt.get("mark_open_access"):
             self.rep.info.append("Open access flags were read but this format does not ask for the # mark, so it is not shown.")
-        for sub in sec["subsections"]:
-            items = [p for p in pubs if p["category"] == sub["key"]]
+        subs = list(sec["subsections"])
+        split_cases = bool(self.fmt.get("case_reports_subsection"))
+        if split_cases:
+            at = next((i for i, x in enumerate(subs) if x["key"] == "journal_article"), len(subs) - 1) + 1
+            subs.insert(at, {"key": "case_report", "title": "Case Reports", "optional": True})
+
+        def group_of(p):
+            if split_cases and p["category"] == "journal_article" and p.get("case_report"):
+                return "case_report"
+            return p["category"]
+
+        for sub in subs:
+            items = [p for p in pubs if group_of(p) == sub["key"]]
             if not items and sub.get("optional"):
                 continue
             self.doc.heading(sub["title"], 2)
@@ -841,7 +884,7 @@ class Builder:
                 group.sort(key=lambda p: (_int(p.get("year"), 9999), _int(p.get("month"), 0)))
                 for p in group:
                     n += 1
-                    runs = self.citation(p, sub["key"])
+                    runs = self.citation(p, "journal_article" if sub["key"] == "case_report" else sub["key"])
                     if self.fmt.get("number_publications", True):
                         self.doc.numbered_entry(n, runs)
                     else:
@@ -957,13 +1000,18 @@ class Builder:
         else:  # left out, null or [] all mean the source did not say
             runs.append(self.missing("co-PIs, or 'None'"))
             self.rep.must_fix(section, f"Co-PIs not stated (list them, or write None): {short(label)}")
-        runs.append("\nTotal award: ")
-        runs.append(money(g.get("total_amount")) or self.missing("total amount"))
-        runs.append(" (Direct: ")
-        runs.append(money(g.get("direct_amount")) or self.missing("direct"))
-        runs.append("; Indirect: ")
-        runs.append(money(g.get("indirect_amount")) or self.missing("indirect"))
-        runs.append(")")
+        money_fields = ("total_amount", "direct_amount", "indirect_amount")
+        unfunded_trial = g.get("clinical_trial") and not any(has(g, f) for f in money_fields)
+        if unfunded_trial:  # a trial without a budget in the source: no amount line, a check instead
+            self.rep.please_check(section, f"Clinical trial with no budget stated; add the amount if there is one: {short(label)}")
+        else:
+            runs.append("\nTotal award: ")
+            runs.append(money(g.get("total_amount")) or self.missing("total amount"))
+            runs.append(" (Direct: ")
+            runs.append(money(g.get("direct_amount")) or self.missing("direct"))
+            runs.append("; Indirect: ")
+            runs.append(money(g.get("indirect_amount")) or self.missing("indirect"))
+            runs.append(")")
         if has(g, "ua_amount") or has(g, "department_amount"):
             runs.append("\nTo University of Arizona: ")
             runs.append(money(g.get("ua_amount")) or self.missing("UA amount"))
@@ -976,10 +1024,12 @@ class Builder:
                 sd = self._date(g["submitted_date"], section)
                 runs.append(f"   Submitted: {sd.my() if sd else g['submitted_date']}")
         self.check_range(s, en, section, label, future_ok=True)
-        skip = {"category"} | ({"start", "end"} if section == "Submitted Grants" else set())
+        skip = {"category"} | ({"start", "end"} if section == "Submitted Grants" else set()) | \
+            (set(money_fields) if unfunded_trial else set())
         present = lambda f: has(g, "percent_effort") or has(g, "person_months") if f == "effort" else has(g, f)
         miss = [f.replace("_", " ") for f in required if f not in skip and not present(f)]
-        rec = [f.replace("_", " ") for f in self.fmt.get("grant_recommended_fields", []) if not has(g, f)]
+        rec = [f.replace("_", " ") for f in self.fmt.get("grant_recommended_fields", [])
+               if not has(g, f) and not (unfunded_trial and f in money_fields)]
         if rec:
             self.rep.please_check(section, f"Add if known: {', '.join(rec)}: {short(label)}")
         if section == "Submitted Grants" and not (has(g, "start") and has(g, "end")):
@@ -1009,16 +1059,20 @@ class Builder:
             label = f"{g.get('identifier', '')} {g.get('title', '')}".strip()
             if not self.in_window(ref, en, section, label, key):
                 continue
-            if g.get("category") not in cat_keys:
+            if g.get("category") not in cat_keys and not g.get("clinical_trial"):
                 self.rep.must_fix(section, "Category (Federal/State/Industry/Private Foundation) missing; internal UA "
                                   f"funding has no official category, so ask Faculty Affairs: {short(label)}")
             kept.append((ref.idx() if ref else 0, g))
         if not kept:
             self.na()
             return
-        for c in cats + [{"key": None, "title": "Category not specified"}]:
-            group = sorted([r for r in kept if (r[1].get("category") if r[1].get("category") in cat_keys else None) == c["key"]],
-                           key=lambda r: r[0])
+        def group_of(g):  # trials get their own sub-heading whatever the funding (office rule 2026-12-09)
+            if g.get("clinical_trial"):
+                return "clinical_trial"
+            return g.get("category") if g.get("category") in cat_keys else None
+
+        for c in cats + [{"key": "clinical_trial", "title": "Clinical Trials"}, {"key": None, "title": "Category not specified"}]:
+            group = sorted([r for r in kept if group_of(r[1]) == c["key"]], key=lambda r: r[0])
             if not group:
                 continue
             self.doc.heading(c["title"], 2)

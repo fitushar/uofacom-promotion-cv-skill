@@ -237,7 +237,7 @@ class Build(unittest.TestCase):
             self.assertIn("## Citation check", rep)
             self.assertIn("pages 1-2 → " + right["pages"], rep)
             self.assertIn("Not found in the sources searched (1)", rep)
-            self.assertRegex(rep, r"citations: 2 of \d+ checked online \(1 corrected, 0 to confirm, 1 not found\)")
+            self.assertRegex(rep, r"citations: 2 of \d+ checked online \(1 changed, 0 filled in, 0 to confirm, 1 not found\)")
 
     def test_no_checks_says_so(self):
         with tempfile.TemporaryDirectory() as d:
@@ -251,7 +251,7 @@ class Build(unittest.TestCase):
             res = run_build(load("rivera"), d)
             self.assertEqual(res.returncode, 0, res.stderr)
             rep = read(os.path.join(d, "Rivera_CV_review_report.md"))
-            self.assertIn("Corrected from the official record (1)", rep)
+            self.assertIn("Filled in: details the CV did not have, such as a PMID or DOI (1)", rep)
             self.assertIn("Matched with no change needed: 1", rep)
 
     def test_accepted_paper_not_found_says_why(self):

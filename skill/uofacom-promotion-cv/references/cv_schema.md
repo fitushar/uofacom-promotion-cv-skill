@@ -55,6 +55,8 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
                    "department": "Department of Radiology", "institution": "University of New Mexico",
                    "location": "Albuquerque, New Mexico", "note": "joint appointment" }],
   // Location only when the source gives it.
+  // "paid": false ONLY when the source says the job was unpaid or volunteer. Such a job that ended
+  // before the current rank is left off and listed in the checklist. Leave "paid" out otherwise.
 
   "honors": [{ "date": "2021", "title": "Fellow", "organization": "American Society of Neuroradiology" }],
   // "date" may be a year range such as "2020-2021" (also in media and work_in_progress).
@@ -78,6 +80,7 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     "year": 2025, "month": 3, "volume": "314", "issue": "2", "pages": "e241122",
     "doi": "10.xxxx/...", "pmid": "12345678",
     "open_access": true,                         // only if the source says so -> # mark (non-clinical)
+    "case_report": true,                         // journal_article that is a case report (title or source says so)
     "grad_student_work": false,                  // true -> asterisk (work done as a graduate student)
     "mentee_authors": ["Ruiz M"],                // advisees/mentees -> superscript o
     // chapters: "editors": [...], "book_title", "edition", "publisher", "publisher_location", "pages"
@@ -121,7 +124,10 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
                                                  // otherwise leave out ([] also counts as unknown)
     "start": "2021-09", "end": "2026-08", "submitted_date": "2026-04",
     "total_amount": 3100000, "direct_amount": 2000000, "indirect_amount": 1100000,
-    "ua_amount": 3100000, "department_amount": 2500000   // only if the source gives them
+    "ua_amount": 3100000, "department_amount": 2500000,  // only if the source gives them
+    "clinical_trial": true   // a clinical trial (registry number such as NCT01234567 in "identifier",
+                             // or the source calls it a trial). Listed under "Clinical Trials" in grants,
+                             // funded or not; leave amounts out when the source gives no budget
   }],
   // Only compute indirect = total - direct when BOTH numbers are in the source; say so in flags.
 
@@ -193,6 +199,7 @@ and the source is official. Everything else goes to the checklist for a person.
 | Leaves of absence, military service | `education` (official headings put them in the education chronology) |
 | Awards, Fellow (FACR, FASNR...), visiting professorships, named lectureships, patents, teaching awards, AOA | `honors` |
 | Grants of any kind (even ones called "award" or "scholar grant"), contracts, clinical trial agreements | `grants` |
+| Clinical trials (site PI, sub-investigator, with or without funding) | `grants` with `"clinical_trial": true`, status awarded (active or completed) |
 | Department/college/university committees | `service` with that category |
 | Society committees, national boards, society memberships (role "Member") | `service` national_international (or local_state for local and state groups) |
 | Editorial boards, study sections, ad hoc reviewing | `service` other |
@@ -206,6 +213,7 @@ and the source is official. Everything else goes to the checklist for a person.
 | Peer-reviewed abstracts and posters | `presentations` abstract |
 | Software, websites, videos, TV, radio, podcasts, press quotes, patient education material | `media` |
 | Courses, lectures to trainees, curricula, mentoring, advising, learner evaluations | `not_on_cv`, Teaching Portfolio |
+| Teaching roles listed as service, such as case conference facilitator or board exam remediation counselor | `not_on_cv`, Teaching Portfolio |
 | RVUs, case volumes, clinical quality metrics, privileges | `not_on_cv`, clinical portfolio (not CV) |
 | Date of birth, age, citizenship, visa status, marital status, photo, ID numbers other than licences | `not_on_cv`, category "Personal details", destination "Not part of the dossier CV" |
 | Home address, phone, personal email | keep in `candidate.contact` as given (name and contact have no set format) |

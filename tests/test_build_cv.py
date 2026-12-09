@@ -152,12 +152,70 @@ class Department(unittest.TestCase):
         self.assertIn("Assistant Professor, Radiology and Imaging Sciences, Interventional Radiology", text)
         self.assertEqual(text.count(cv["candidate"]["full_name"] + "\n"), 1, "name printed once at the top")
 
+    def test_bare_name_in_ua_job_title_and_department_is_renamed(self):
+        cv = load("natarajan")
+        cv["employment"] = [
+            {"start": "2019-07", "title": "Assistant Professor, Medical Imaging, Interventional Radiology",
+             "institution": "University of Arizona", "location": "Tucson, Arizona"},
+            {"start": "2016-07", "end": "2019-06", "title": "Instructor", "department": "Medical Imaging, Neuroradiology",
+             "institution": "University of Arizona"},
+            {"start": "2012-07", "end": "2016-06", "title": "Research Fellow, Medical Imaging",
+             "institution": "University of Toronto"}]
+        b, doc, rep = build(cv)
+        jobs = b.cv["employment"]
+        self.assertEqual(jobs[0]["title"], "Assistant Professor, Radiology and Imaging Sciences, Interventional Radiology")
+        self.assertEqual(jobs[1]["department"], "Radiology and Imaging Sciences, Neuroradiology")
+        self.assertEqual(jobs[2]["title"], "Research Fellow, Medical Imaging", "other universities keep their names")
+        self.assertTrue(any("employment" in m for sec, m in rep.check if sec == "Department name"))
+
     def test_near_miss_department_name_is_flagged_not_changed(self):
         cv = load("natarajan")
         cv["candidate"]["contact"] = ["Department of Radiology and Medical Sciences"]
         b, doc, rep = build(cv)
         self.assertIn("Department of Radiology and Medical Sciences", json.dumps(b.cv))
         self.assertTrue(any("is not the department's current name" in m for sec, m in rep.check if sec == "Department name"))
+
+
+class OfficeRules(unittest.TestCase):
+    """Promotions office answers, 2026-12-09."""
+
+    def _text(self, doc):
+        with tempfile.TemporaryDirectory() as d:
+            return docx_text(doc.save(os.path.join(d, "x.docx")))[0]
+
+    def test_clinical_trials_get_their_own_heading_and_no_amount_demand(self):
+        cv = load("rivera")
+        cv["grants"].append({"status": "awarded", "clinical_trial": True, "identifier": "NCT09999999",
+                             "title": "Thrombectomy imaging selection trial", "agency": "Example Device Company",
+                             "role": "Site Principal Investigator", "percent_effort": 5, "co_pis": "none",
+                             "start": "2022-01", "end": "2025-12"})
+        b, doc, rep = build(cv)
+        text = self._text(doc)
+        self.assertRegex(text, r"Clinical Trials\n[^\n]*NCT09999999")
+        self.assertNotIn("Total award: [MISSING", text.split("Clinical Trials")[1].split("Pending Grants")[0])
+        self.assertFalse(any("Thrombectomy" in m for _, m in rep.must), "no must-fix for a trial without a budget")
+        self.assertTrue(any("Clinical trial with no budget stated" in m for _, m in rep.check))
+
+    def test_unpaid_job_before_rank_is_left_off_and_listed_paid_job_stays(self):
+        cv = load("rivera")
+        cv["employment"] += [
+            {"start": "2005-06", "end": "2006-08", "title": "Volunteer Research Assistant", "institution": "Example Lab", "paid": False},
+            {"start": "2006-09", "end": "2007-05", "title": "Paid Research Assistant", "institution": "Example Lab"}]
+        b, doc, rep = build(cv)
+        text = self._text(doc)
+        self.assertNotIn("Volunteer Research Assistant", text)
+        self.assertIn("Paid Research Assistant", text)
+        self.assertTrue(any("Volunteer Research Assistant" in l and "unpaid" in l for _, l in rep.excluded))
+
+    def test_case_reports_heading_only_when_switched_on(self):
+        cv = load("rivera")
+        art = next(p for p in cv["publications"] if p.get("category") == "journal_article")
+        art["case_report"] = True
+        self.assertNotIn("Case Reports", self._text(build(cv)[1]))
+        f = fmt("clinical"); f["case_reports_subsection"] = True
+        b = build_cv.Builder(copy.deepcopy(cv), f)
+        doc, rep = b.build()
+        self.assertIn("Case Reports", self._text(doc))
 
 
 class PresentationText(unittest.TestCase):
@@ -185,6 +243,18 @@ class Examples(unittest.TestCase):
         self.assertEqual(len(rep.excluded), 2)
         self.assertIn('<w:b/></w:rPr><w:t xml:space="preserve">Rivera JA</w:t>', xml_text)
         self.assertNotIn("Other Scholarship", text)
+
+    def test_missing_pmid_is_neither_marked_nor_flagged(self):
+        cv = load("rivera")
+        arts = [p for p in cv["publications"] if p.get("category") == "journal_article" and p.get("pmid")]
+        self.assertTrue(arts)
+        for p in arts:
+            p.pop("pmid")
+        b, doc, rep = build(cv)
+        with tempfile.TemporaryDirectory() as d:
+            text, _ = docx_text(doc.save(os.path.join(d, "x.docx")))
+        self.assertNotIn("PMID not provided", text)
+        self.assertFalse(any("PMID" in m for _, m in rep.check + rep.must))
 
     def test_natarajan_non_clinical(self):
         b, doc, rep = build(load("natarajan"))

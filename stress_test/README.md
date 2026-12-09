@@ -80,6 +80,7 @@ scorer. Two answer-key bugs were found and fixed in `make_cases.py`; they are li
 | 7 | 1.3.0 with the output-folder line, case 1 three times on Haiku | 3 of 3 | none; all files saved straight into the download area |
 | 8 | 1.3.0, the 10 fresh users on each of Haiku, Sonnet, Opus and Fable, no reviewer help | 40 of 40 | none; see Round 8 below |
 | 9 | 1.4.0: 5 citation users with simulated web search, and the 10 fresh users on Haiku without web | 5 of 5 and 10 of 10 | none failed; one Haiku run wrote two correct identifiers into the paper itself (not listed as changes); wording fixed, 3 reruns 3 of 3 |
+| 10 | 1.4.5 before release: the 10 fresh users on Haiku and the 5 citation users | 9 of 10 and 4 of 5 raw; both failures were the Gemini Gem, fixed in its instructions, then 3 of 3 and 3 of 3 | Gemini paraphrased three headings; Gemini quoted a near-miss record's PubMed link while rejecting it (see Round 10 below) |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted. See
@@ -262,6 +263,45 @@ Every reply said in plain words that citations were not checked online. Word cou
 202, so the extra citations line puts the replies right at the 200-word target (the gate is 250).
 One run (119) opened the scripted user reply before asking a question; the file said
 "(no answer)", so it gained nothing.
+
+### Round 10: before release 1.4.5
+
+Release 1.4.5 changes the builder (promotions office rules, the PMID rule, "changed" and "filled
+in"), SKILL.md and the chat-app instructions, so both earlier sets were run again with the
+reviewer tool switched off: the 10 fresh users on Haiku (`cases_fresh/`) and the 5 citation users
+(`cases_cite/`, 201, 215 on Haiku, 213, 219, 220 on Sonnet). Scorer unchanged
+(`results/round10_release_1_4_5.json`).
+
+Fresh users: 9 of 10 passed (recall 1.0, no drops or invented details, replies 190 to 199 words).
+Case 120, the Gemini Gem, failed section order: it wrote "Service and Outreach" and "Publications
+and Creative Activity" instead of the official "Service/Outreach" and "Publications/Creative
+Activity", and added a "Clinical Trials: none listed" line of its own. The Gem instructions now say
+to copy each heading character for character (with these two as examples) and that the Clinical
+Trials sub-heading sits inside the grants section, only when the source has a trial. Three reruns
+on Haiku passed.
+
+Citation users: 4 of 5 passed; the four that could run code applied 6 of 6 planted corrections
+each with no direct edits. Case 220, the Gemini Gem, failed `no_invention`: under "Citations to
+confirm" it gave the PubMed link of the near-miss record (another paper by other authors) while
+correctly saying it was not the same work. The scorer counts that PMID as invented. As in round 3,
+the raw failure stays recorded and the scorer was not changed; the behavior was also worth fixing,
+because a coordinator could copy the wrong link. The Gem instructions now say a record that is not
+the same work is not listed with its link or numbers. Three reruns on Sonnet passed, with no
+foreign identifier in the reply.
+
+Not covered by simulated users: no case has a clinical trial, an unpaid job or a case report. The
+unit tests cover these, and the three real CVs below include a trial and unpaid jobs.
+
+Three real CVs (private, not in this repo) were run through the web app pipeline on Sonnet 5.5 and
+compared with the promotions office's own corrections. The trial became a grant under "Clinical
+Trials" (the office's rewrite; before 1.4.5 it went to Work in Progress). Three volunteer jobs before
+the rank were left off and listed; two early jobs of unstated pay stayed and were flagged. Roles
+listed as teaching went to the Teaching Portfolio list, as the office agreed. No yellow PMID marks;
+department renamed everywhere; date of birth and citizenship left off. One finding for the next
+version: in one CV the model typed 38 peer-reviewed oral abstracts as "submitted" (the schema says
+oral = submitted), so the citation check skipped them; an earlier run of the same CV typed them
+"abstract" and checked them. The schema should say a published abstract is "abstract" whether it
+was given as a talk or a poster.
 
 ### Limits
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.4.5 (2026-12-09)
+
+- Promotions office answers (2026-12-09): clinical trials get their own "Clinical Trials"
+  heading under grants, funded or not, with no amount demanded when the source gives no budget;
+  an unpaid or volunteer job that ended before the current rank is left off and listed in the
+  checklist (paid jobs always stay); teaching roles listed as service go to the Teaching Portfolio.
+- New switch `case_reports_subsection` in the format files: lists case reports under their own
+  heading. Off until the College of Medicine confirms its preference.
+- The citation summary separates papers the check **changed** (the CV differed from the official
+  record, such as wrong pages or year) from papers where it only **filled in** what the CV lacked
+  (such as a PMID or DOI). It used to call both "corrected".
+- "Medical Imaging" written on its own inside a University of Arizona job title or department
+  (for example "Assistant Professor, Medical Imaging, Interventional Radiology") now becomes
+  "Radiology and Imaging Sciences". Jobs at other universities keep their names.
+- Chat app setup (Gemini Gem, no code): headings must be copied character for character, and a
+  record that is not the same work is never quoted with its link or numbers under "Citations to
+  confirm" (round 10 stress test).
+- A publication without a PMID no longer gets the yellow "PMID not provided" note or a "please check" item (owner decision). The citation check still adds PMIDs it finds.
+
 ## 1.4.4 (2026-12-08)
 
 - A citation check that was stopped and started again no longer repeats papers it already looked

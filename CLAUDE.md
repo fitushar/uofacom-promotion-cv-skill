@@ -40,6 +40,8 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
 ## Rules to keep
 - **Never invent data.** Missing fields render as yellow `[MISSING: …]` and go in the report. Do not
   add code that guesses dates, amounts, PMIDs, names or institutions.
+- Exception (owner decision 2026-12-09): a publication without a PMID prints nothing and raises no
+  check. The citation check still adds PMIDs it finds in an official record.
 - Nothing is dropped silently: time-limit exclusions → report; teaching/mentoring → `not_on_cv`.
 - `SKILL.md` frontmatter `description` must stay **≤ 200 characters** (Claude.ai limit);
   `package_skill.py` checks it. `name` = folder name = `uofacom-promotion-cv`.
@@ -75,6 +77,13 @@ soffice --headless --convert-to pdf --outdir out/ examples/output/*.docx
 - Whether the # open access and mentee marks apply to clinical dossiers (currently: mentee yes, # no).
 - Whether career-track faculty use the same signed statement as tenure-track (the CV headings document
   gives one sentence for all non-clinical tracks; that is what we use).
+
+Settled 2026-12-09 (promotions office answers to the admin comparison): journal names in full, one
+style per CV; clinical trials under a "Clinical Trials" sub-heading in grants, funded or not; paid jobs
+stay in the chronology, an unpaid job (`"paid": false`) that ended before the current rank is left off
+and listed; teaching roles listed as service go to the Teaching Portfolio; date of birth and
+citizenship come off. Still open: case reports as their own sub-heading (office leans yes, checking
+with the College); switch `case_reports_subsection` in formats/*.json, off for now.
 
 Settled 2026-12-06: signed statement wording (official text found); publications are numbered (COM
 annotations: "numbered, in chronological order from earliest publication").

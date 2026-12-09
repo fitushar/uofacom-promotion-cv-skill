@@ -1,11 +1,11 @@
 # Review report: Jordan A. Rivera, MD
 
 - **Format:** UA College of Medicine – Tucson Promotion Dossier CV (Clinical faculty: Clinical Scholar and Clinician Educator series)
-- **Generated:** 2026-12-06 by build_cv.py 1.4.4 (rules checked 2026-12-06)
+- **Generated:** 2026-12-06 by build_cv.py 1.4.5 (rules checked 2026-12-06)
 - **Submission month used:** 02/2027
 - **Current rank:** Associate Professor, Clinical Scholar Track, Department of Radiology and Imaging Sciences since 07/2020
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations include items from 07/2020 onward. Limited to time in current rank (Clinical Dossier Appendix B, for Service/Outreach and Presentations). No fixed number of years.
-- **At a glance:** 7 must fix; 23 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV; citations: 3 of 7 checked online (1 corrected, 0 to confirm, 1 not found)
+- **At a glance:** 7 must fix; 23 to check (flagged plus please check); 2 left off for the time limit; 2 moved off the CV; citations: 3 of 7 checked online (0 changed, 1 filled in, 0 to confirm, 1 not found)
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
@@ -34,7 +34,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 
 ## Please check (13)
 
-- **Department name:** 'Department of Medical Imaging' is now written as the department's current name, 'Department of Radiology and Imaging Sciences', in 4 places (candidate, employment, service). Change it back in the Word file if an entry should keep the old name.
+- **Department name:** 'Department of Medical Imaging' is now written as the department's current name, 'Department of Radiology and Imaging Sciences', in 4 places (employment, candidate, service). Change it back in the Word file if an entry should keep the old name.
 - **Education:** Month missing (Month/Year required): Bachelor of Science (BS), University of Texas at Austin
 - **Education:** Month missing (Month/Year required): Transitional Internship, St. Joseph Mercy Hospital
 - **Education/Employment:** Gap of about 37 months before St. Joseph Mercy Hospital (guidelines ask for no gaps; add leave, training, etc.).
@@ -52,7 +52,11 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 
 Citations were compared with the official record of the same work (PubMed, Europe PMC, Crossref, or the journal's or meeting's own page). A citation was changed only when the title, first author, year and the candidate's name all matched. Every change is listed here, old value then new, so it can be undone in the Word file.
 
-**Corrected from the official record (1)**
+**Changed: the CV differed from the official record (0)**
+
+None.
+
+**Filled in: details the CV did not have, such as a PMID or DOI (1)**
 
 - Reducing gadolinium use in routine follow-up of meningioma (PubMed: https://pubmed.ncbi.nlm.nih.gov/99100003/): DOI added: 10.0000/ex.jacr.2023.3; PMID added: 99100003
 
