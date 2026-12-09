@@ -105,7 +105,7 @@ both become `"2015-03"`. "Spring 2019" becomes `"2019"` plus a flag.
     "type": "invited | submitted | abstract",    // invited ONLY if the source says invited, keynote, plenary or
                                                  // visiting professor; labelled "abstract" or "poster" = abstract;
                                                  // oral, podium or contributed talk with no published abstract =
-                                                 // submitted; unknown = leave out
+                                                 // submitted; unknown = list the talk without "type"
     "scope": "international | national | regional",   // if not stated, infer from the meeting and flag it
     "date": "2025-11", "title": "...", "meeting": "Radiological Society of North America Annual Meeting",
     "location": "Chicago, Illinois", "role": "Invited refresher course",

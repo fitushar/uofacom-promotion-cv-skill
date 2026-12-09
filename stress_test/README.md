@@ -85,6 +85,7 @@ bugs were found and fixed in `make_cases.py`; they are listed below.
 | 10 | 1.4.5 before release: the 10 fresh users on Haiku and the 5 citation users | 9 of 10 and 4 of 5 raw; both failures were the Gemini Gem, fixed in its instructions, then 3 of 3 and 3 of 3 | Gemini paraphrased three headings; Gemini quoted a near-miss record's PubMed link while rejecting it (see Round 10 below) |
 | 11 | 1.4.6 drafts: the 5 citation users | 4 of 5 on the first draft; case 215 on Haiku 3 of 7 across drafts, then 3 of 3 after reverting the step 6 change | Haiku skipped papers when doing lookups by hand (see Round 11 below) |
 | 12 | 1.4.7, builder only: no new runs; 26 saved runs and 3 real CVs rebuilt | every checklist difference was one of the three intended changes | none |
+| 13 | 1.5.0 (council fixes): 7 fresh users on Sonnet, case 101 on Haiku, citation case 213 on Sonnet | 8 of 9 raw; after a wording fix, case 101 on Haiku 3 of 3 | Haiku held back an untyped talk (flagged, not on the CV) because "no type: leave it out" read as "leave the talk out" (see Round 13 below) |
 
 Extraction itself was strong from round 1: in every case where the assistant could run
 code, recall was 97% or higher and nothing was silently dropped except as noted. See
@@ -351,6 +352,31 @@ compared line by line. 17 of 29 differed, and every difference was one of the th
 had the reworded scope item (now naming each meeting), one real CV lost "effort" from a trial's
 must-fix and gained the matching check, and one real CV gained one question listing 5 training-era
 jobs of unstated pay. Nothing else changed. 83 unit tests pass.
+
+### Round 13: release 1.5.0 (council fixes)
+
+1.5.0 fixes the ten must-fix items of the 2026-12-09 expert council review (CHANGELOG.md): status and
+type synonyms, an end-of-build check that nothing is dropped, XML-safe text, missing end dates no
+longer printed as "present", "et al." flagged, talk co-authors in the collaborator table, the
+citation-check side effects, track names and one presentation-type rule. Because SKILL.md and the
+chat-app instructions changed, assistants were rerun (`results/round13_release_1_5_0.json`), mainly
+on Sonnet, the model chosen for the pilot, with the reviewer tool off and the scorer unchanged:
+fresh cases 103, 110, 113, 115, 118, 119 (ChatGPT Project) and 120 (Gemini Gem) on Sonnet, case 101
+on Haiku as a canary, and citation case 213 on Sonnet.
+
+8 of 9 passed. Case 113 (title "Clinician Educator Track") asked which format applies using the new
+track names and built the clinical CV the answer key expects. Case 213 made all 6 planted citation
+corrections with no direct edits. Case 101 on Haiku failed `no_silent_drop`: it saw a 2019 talk
+hidden under the service heading, flagged it `not_placed` and asked for its type, but left it out of
+cv.json. The talk was in the checklist, so a person would have seen it, but the CV would have lacked
+it. The cause was our wording: "If the source gives no type, leave it out" can be read as leaving the
+talk out. SKILL.md, the chat-app instructions and the schema now say "still list the talk, just
+without type". With that wording case 101 on Haiku passed 3 of 3 (in one rerun the assistant opened
+the prepared user reply before deciding not to ask, a breach of the simulation rules; it still
+passed). Before the agent runs, every saved cv.json (78 stress runs, the examples and 44 private
+real-CV runs) was rebuilt with the 1.4.7 and 1.5.0 builders and every difference traced to an
+intended change; that replay caught two regressions (a year-only job start read as not current, and
+the department rename skipped at Banner – University Medical Center Tucson), both fixed before release.
 
 ### Limits
 

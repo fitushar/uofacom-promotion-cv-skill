@@ -112,7 +112,7 @@ a placement guide and examples. Key points:
 - Presentation type: `invited` only when the source says invited, keynote, plenary or
   visiting professor. Anything the source labels "abstract" or "poster" is `abstract`. An
   oral, podium or contributed talk with no published abstract is `submitted`. If the
-  source gives no type, leave it out (the report flags it). A talk
+  source gives no type, still list the talk, just without `type` (the report asks). A talk
   or poster published as an abstract keeps that type; copy its authors (and `published_in`
   or `doi` when the source has them), because the citation check looks those up.
 - Presentation scope: if the source doesn't say, infer it from the meeting (a national

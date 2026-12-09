@@ -61,6 +61,9 @@ Docs
   is OCR text; 40 of 40 was version 1.3.0 on users seen before; reviewers are AI; the scorer was
   changed twice (both listed). Results table now includes rounds 11 to 13.
 
+Stress round 13: 8 of 9 raw (Sonnet mainly, one Haiku canary, one citation case); the Haiku miss led
+to clearer wording for untyped talks ("still list the talk, just without type"), then 3 of 3.
+
 Tests: 113 unit tests (30 new). Replay of every saved cv.json (78 stress runs, examples, 44 private
 real-CV runs) through the 1.4.7 and 1.5.0 builders: every difference traced to an intended change.
 
