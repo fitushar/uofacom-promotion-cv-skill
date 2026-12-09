@@ -5,7 +5,7 @@
 - **Submission month used:** 02/2027
 - **Current rank:** Research Associate Professor, Department of Radiology and Imaging Sciences since 08/2018
 - **Time limit:** Service/Outreach, Conferences/Scholarly Presentations, Awarded Grants and Contracts, Submitted Grants and Contracts include items from 08/2018 onward. Limited to time in current rank, up to 10 years (2026-27 career-track guide; 2024-25 tenure and continuing status guide).
-- **At a glance:** 10 must fix; 30 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV; citations: 0 of 7 checked online (0 changed, 0 filled in, 0 to confirm, 0 not found)
+- **At a glance:** 10 must fix; 31 to check (flagged plus please check); 1 left off for the time limit; 2 moved off the CV; citations: 0 of 7 checked online (0 changed, 0 filled in, 0 to confirm, 0 not found)
 
 A person must review the CV before it is submitted. Yellow highlights in the Word file mark gaps to fill.
 
@@ -40,7 +40,7 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Service:** Before current rank (began 08/2018); likely should be removed. (Stanford Diversity Committee 2016–2018)
 - **Media:** Listed under Software in the original. The official headings have no software section; placed under Media (web-based material). Move it to Other Peer-Reviewed Publications if it was peer reviewed. (OpenDCE software)
 
-## Please check (15)
+## Please check (16)
 
 - **Department name:** 'Department of Medical Imaging' is now written as the department's current name, 'Department of Radiology and Imaging Sciences', in 4 places (employment, candidate, service). Change it back in the Word file if an entry should keep the old name.
 - **Education:** Month missing (Month/Year required): Bachelor of Technology (BTech), Indian Institute of Technology Madras
@@ -50,33 +50,18 @@ A person must review the CV before it is submitted. Yellow highlights in the Wor
 - **Service:** Acronym(s) STEM should be spelled out: Volunteer, Tucson Girls in STEM outreach day
 - **Service:** Acronym(s) STEM should be spelled out: Volunteer, Tucson Girls in STEM outreach day
 - **Service:** Ended in 2018, the year the time window starts; confirm it overlaps the current rank, otherwise delete: Member, Diversity Committee, Department of Radiology, Stanford University
-- **Awarded Grants:** Add if known: ua amount, department amount: U01 EB000002 Multi-site harmonization of quantitative MRI
-- **Awarded Grants:** Add if known: ua amount, department amount: R01 CA000001 AI-guided abbreviated breast MRI for supplemental screening
-- **Awarded Grants:** Add if known: ua amount, department amount: Breast MRI radiomics pilot
-- **Submitted Grants:** Add if known: ua amount, department amount: R21 Low-dose contrast MRI with diffusion priors
+- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department: U01 EB000002 Multi-site harmonization of quantitative MRI
+- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department: R01 CA000001 AI-guided abbreviated breast MRI for supplemental screening
+- **Awarded Grants:** Month missing (Month/Year – Month/Year required): Breast MRI radiomics pilot
+- **Awarded Grants:** Add if known: amount to the University of Arizona, amount to the department: Breast MRI radiomics pilot
+- **Submitted Grants:** Add if known: amount to the University of Arizona, amount to the department: R21 Low-dose contrast MRI with diffusion priors
 - **Submitted Grants:** Proposed project period not stated: R21 Low-dose contrast MRI with diffusion priors
-- **Submitted Grants:** Add if known: ua amount, department amount: Research Scholar Grant Equitable AI for dense-breast screening
+- **Submitted Grants:** Add if known: amount to the University of Arizona, amount to the department: Research Scholar Grant Equitable AI for dense-breast screening
 - **Submitted Grants:** Proposed project period not stated: Research Scholar Grant Equitable AI for dense-breast screening
 
 ## Citation check
 
 No citation was checked online this time (the app had no web access, or the check was not run). Compare each citation with PubMed or the journal's page, or ask the app to check them.
-
-**Changed: the CV differed from the official record (0)**
-
-None.
-
-**Filled in: details the CV did not have, such as a PMID or DOI (0)**
-
-None.
-
-**To confirm: a likely match was found but nothing was changed (0)**
-
-None.
-
-**Not found in the sources searched (0)**
-
-None.
 
 **Not checked online (7)**
 
@@ -121,5 +106,6 @@ Presentations and abstracts: none looked up online (6 on the CV). Most talks and
 - Publications are numbered once through all subsections, in the order the official headings list them, oldest to newest within each subsection. This is intended; do not renumber by hand.
 - Collaborator table: 7 people (3 derived automatically from publications/grants).
 - Signed statement: Copied word for word from the UA CV headings document. The 2026-27 career-track guide says the attestation is specific to the candidate's track but gives no other wording. Check the template your department sends you.
+- Before you submit: move the signed statement to the end of the Candidate Statement section of the dossier, delete the grey instruction line above it, and sign and date it.
 
 Rule sources: [Headings for the U of A Curriculum Vitae for Promotion Dossier](https://medicine.arizona.edu/sites/default/files/2023-12/cv_headings_for_the_u_of_a_curriculum_vitae.pdf); [CV Guidelines, College of Medicine annotated version (2016)](https://medicine.arizona.edu/sites/default/files/2023-12/cvguidelines-comannotations-032316_0.pdf); [2026-27 Guide to the Career-Track Promotion Process (Faculty Affairs), Section 4](https://facultyaffairs.arizona.edu/sites/default/files/2026-03/2026-27-Guide-to-the-Career-Track-Promotion-Process.pdf); [2024-25 Guide to the Promotion Process for Continuing Status and Tenure Track (Faculty Affairs)](https://facultyaffairs.arizona.edu/sites/default/files/2024-02/24-25%20Guide%20to%20the%20Promotion%20Process%20for%20CSP%20and%20PT.pdf); [COM Promotion and Tenure Process page](https://medicine.arizona.edu/internal-resources/faculty-affairs/promotions-reviews/promotion-and-tenure-process)

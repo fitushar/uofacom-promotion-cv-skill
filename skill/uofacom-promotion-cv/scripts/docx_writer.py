@@ -10,8 +10,18 @@ break and "\t" a tab.
 """
 import datetime
 import os
+import re
 import zipfile
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape as _xml_escape
+
+# Characters XML 1.0 does not allow (control characters, lone surrogates, U+FFFE/U+FFFF). Text copied
+# from PDFs and Word files can carry them; one of them makes Word refuse the whole file.
+_XML_BAD = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def escape(text):
+    """XML-escape text and drop characters XML 1.0 cannot hold."""
+    return _xml_escape(_XML_BAD.sub("", "" if text is None else str(text)))
 
 TWIP = 1440  # twips per inch
 
@@ -48,7 +58,9 @@ def _runs(runs):
     for run in runs:
         text, style = (run, None) if isinstance(run, str) else run
         rpr = _rpr(style)
-        lines = str(text).split("\n")
+        text = "" if text is None else str(text)
+        text = text.replace("\x0b", "\n").replace("\x0c", "\n")  # Word soft line break, PDF page break
+        lines = text.split("\n")
         for li, line in enumerate(lines):
             if li:
                 out.append(f"<w:r>{rpr}<w:br/></w:r>")

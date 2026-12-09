@@ -47,6 +47,42 @@ PERSONAL_HEADING = re.compile(r"^biographical( (information|data|details))?$|^pe
 UA_INST = re.compile(r"\bUniversity of Arizona\b|\bU of A\b|\bUArizona\b")
 DEPT_NEAR = re.compile(r"\bDepartment\s+of\s+Radiology\s+and\s+(?!Imaging\s+Sciences\b)(?:[A-Z][A-Za-z]*\s+){1,3}Sciences\b")
 DEPT_KEEP = {"title", "title_english", "journal", "book", "publisher", "meeting", "field", "check"}
+# "et al." in an author list: the CV needs every author, so it is flagged and never becomes a collaborator
+ETAL = re.compile(r"^\s*(?:and\s+)?et\.?\s*al\.?\s*$", re.I)
+ETAL_TAIL = re.compile(r",?\s+et\.?\s*al\.?\s*$", re.I)
+# Status and type words the AI may copy from a CV, mapped to the values the CV is built from.
+# Anything else is still shown (never dropped) and goes in the checklist.
+PUB_STATUS = {"published": "published", "epub": "published", "epub ahead of print": "published",
+              "online": "published", "online first": "published", "in print": "published",
+              "accepted": "accepted", "in press": "accepted", "inpress": "accepted", "forthcoming": "accepted",
+              "accepted for publication": "accepted", "submitted": "submitted", "under review": "submitted",
+              "in review": "submitted", "revise and resubmit": "submitted", "in revision": "submitted",
+              "in preparation": "submitted"}
+PRES_TYPE = {"invited": "invited", "invited talk": "invited", "invited lecture": "invited",
+             "invited speaker": "invited", "invited presentation": "invited", "keynote": "invited",
+             "keynote address": "invited", "keynote lecture": "invited", "plenary": "invited",
+             "plenary lecture": "invited", "visiting professor": "invited", "visiting professorship": "invited",
+             "submitted": "submitted", "oral": "submitted", "oral presentation": "submitted",
+             "podium": "submitted", "podium presentation": "submitted", "contributed": "submitted",
+             "contributed talk": "submitted", "selected oral": "submitted",
+             "abstract": "abstract", "meeting abstract": "abstract", "published abstract": "abstract",
+             "abstract presentation": "abstract", "scientific abstract": "abstract", "poster": "abstract",
+             "poster presentation": "abstract", "e poster": "abstract", "eposter": "abstract",
+             "electronic poster": "abstract"}
+GRANT_STATUS = {"awarded": "awarded", "active": "awarded", "funded": "awarded", "current": "awarded",
+                "ongoing": "awarded", "completed": "awarded", "complete": "awarded", "closed": "awarded",
+                "ended": "awarded", "finished": "awarded", "past": "awarded",
+                "pending": "pending", "under review": "pending", "in review": "pending", "scored": "pending",
+                "submitted": "submitted", "unawarded": "unawarded", "not funded": "unawarded",
+                "unfunded": "unawarded", "declined": "unawarded", "not awarded": "unawarded",
+                "rejected": "unawarded", "not selected": "unawarded"}
+
+
+def word_key(v):
+    """'In Press', 'in_press' and ' IN-PRESS ' all become 'in press'."""
+    return re.sub(r"\s+", " ", re.sub(r"[_\-]", " ", str(v))).strip().lower()
+
+
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 
@@ -107,10 +143,12 @@ def today():
     return datetime.date.today()
 
 
-def month_range(start, end, ongoing_label="present"):
-    """Date-column runs; a missing start date is shown as a yellow [?]."""
+def month_range(start, end, ongoing_label="present", end_missing=False):
+    """Date-column runs; a missing start date is shown as a yellow [?], an unknown end as [MISSING]."""
     if start and end and start.my() == end.my():
         return [start.my()]
+    if end_missing and not end:
+        return [(start.my() if start else "[?]") + " – ", ("[MISSING: end]", MISSING)]
     tail = f" – {end.my() if end else ongoing_label}"
     if start:
         return [start.my() + tail]
@@ -207,7 +245,9 @@ class Builder:
         self.rep = Report()
         self.warnings = []  # notes for the AI only, printed to the console
         self.window_seen = {}
+        self.accounted = set()  # id() of every item shown on the CV or reported as left off
         self.validate()
+        self.normalize()
         cand = cv.get("candidate") if isinstance(cv.get("candidate"), dict) else {}
         self.cand = cand
         name = cand.get("full_name") or "Candidate"
@@ -250,7 +290,7 @@ class Builder:
             self.window_start = None
             names = ", ".join(self.sections[k]["title"] for k in self.sections if k in self.limited)
             self.rep.must_fix("Candidate", "Start date of current rank is missing, so the time-in-rank limit "
-                              f"could not be applied ({names}). Add candidate.current_rank_start (YYYY-MM) and rebuild.")
+                              f"could not be applied ({names}). Give the month and year the current rank started.")
         self.collab_floor = sub_idx - fmt["collaborators"]["window_months"]
 
     window_seen = None
@@ -259,8 +299,18 @@ class Builder:
         """Write the department's current name in place of the former one and list where."""
         where, near = [], {}
 
+        def elsewhere(d):
+            """An entry at another named university or hospital keeps its own department names. Banner and
+            anything in Tucson count as home: the department's former name was used at Banner-UMC Tucson."""
+            place = " ".join(str(d.get(f) or "") for f in ("institution", "organization", "location"))
+            return bool(place.strip()) and not UA_INST.search(place) and \
+                not re.search(r"\bTucson\b|\bBanner\b", place, re.I) and \
+                bool(re.search(r"universit|college|hospital|institut|clinic|school", place, re.I))
+
         def fix(v, section, key):
             if isinstance(v, dict):
+                if elsewhere(v):
+                    return v
                 return {k: (x if k in DEPT_KEEP else fix(x, section, k)) for k, x in v.items()}
             if isinstance(v, list):
                 return [fix(x, section, key) for x in v]
@@ -316,6 +366,8 @@ class Builder:
                 if res["status"] == "not_found" and str(it.get("status", "")).lower() in ("accepted", "in press", "in_press"):
                     res["notes"] = res["notes"] + ["accepted, so it may not be indexed yet"]
                 if res["status"] == "corrected":
+                    if "authors" in res["new"]:
+                        it.pop("_etal", None)  # the official record gave the full list
                     for f, v in res["new"].items():
                         it[f] = v
                     if res["mentees"] is not None:
@@ -377,24 +429,29 @@ class Builder:
 
         rows = pubs + pres
         ch_rows = [(t, r) for t, r in rows if changed(r)]
-        L += [f"**Changed: the CV differed from the official record ({len(ch_rows)})**", ""]
-        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in ch_rows] or ["None."]
         fi_rows = [(t, r) for t, r in rows if filled(r)]
-        L += ["", f"**Filled in: details the CV did not have, such as a PMID or DOI ({len(fi_rows)})**", ""]
-        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in fi_rows] or ["None."]
         possible = [(t, r) for t, r in rows if r["status"] in ("possible", "unconfirmed")]
-        L += ["", f"**To confirm: a likely match was found but nothing was changed ({len(possible)})**", ""]
-        L += [f"- {short(t, 80)}{src(r)}: " + "; ".join(r["notes"]) + ". If it is the same work, correct the "
-              "citation by hand." for t, r in possible] or ["None."]
         nf = [(t, r) for t, r in pubs if r["status"] == "not_found"]
-        L += ["", f"**Not found in the sources searched ({len(nf)})**", ""]
-        L += [f"- {short(t, 80)}" + (f" ({'; '.join(r['notes'])})" if r["notes"] else "") for t, r in nf] or ["None."]
-        if nf:
-            L += ["", "Not every paper is indexed, especially older, non-English or non-medical ones. Check these "
-                  "against the journal's page or the PDF."]
         nc = [(t, r) for t, r in pubs if r["status"] == "not_checked"]
-        L += ["", f"**Not checked online ({len(nc)})**", ""]
-        L += [f"- {short(t, 80)}" for t, r in nc] or ["None."]
+        blocks = [  # empty blocks are left out
+            (f"**Changed: the CV differed from the official record ({len(ch_rows)})**",
+             [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in ch_rows]),
+            (f"**Filled in: details the CV did not have, such as a PMID or DOI ({len(fi_rows)})**",
+             [f"- {short(t, 80)}{src(r)}: " + "; ".join(fmt_change(c) for c in r["changes"]) for t, r in fi_rows]),
+            (f"**To confirm: a likely match was found but nothing was changed ({len(possible)})**",
+             [f"- {short(t, 80)}{src(r)}: " + "; ".join(r["notes"]) + ". If it is the same work, correct the "
+              "citation by hand." for t, r in possible]),
+            (f"**Not found in the sources searched ({len(nf)})**",
+             [f"- {short(t, 80)}" + (f" ({'; '.join(r['notes'])})" if r["notes"] else "") for t, r in nf]
+             + (["", "Not every paper is indexed, especially older, non-English or non-medical ones. Check these "
+                 "against the journal's page or the PDF."] if nf else [])),
+            (f"**Not checked online ({len(nc)})**", [f"- {short(t, 80)}" for t, r in nc]),
+        ]
+        first = True
+        for head, body in blocks:
+            if body:
+                L += ([] if first else [""]) + [head, ""] + body
+                first = False
         L += ["", f"Matched with no change needed: {count(pubs, 'matched')} publication(s)."]
         if pres or n_pres_total:
             tail = ("Most talks and posters are not indexed anywhere, so not finding them is normal; check their "
@@ -415,6 +472,8 @@ class Builder:
         for k in LIST_SECTIONS:
             v = self.cv.get(k)
             if v is None:
+                if k in self.cv:
+                    self.cv[k] = []
                 continue
             if not isinstance(v, list):
                 self.rep.must_fix("Data", f"'{k}' should be a list of entries but is {type(v).__name__}; it was ignored.")
@@ -429,6 +488,90 @@ class Builder:
             if k in self.cv and not isinstance(self.cv[k], dict):
                 self.rep.must_fix("Data", f"'{k}' should be an object; it was ignored.")
                 self.cv[k] = {}
+
+    def normalize(self):
+        """Make the AI's file safe to build: no nulls where text is expected, known status and type words,
+        author lists without "et al.". Nothing here guesses a fact; anything unclear goes in the checklist."""
+        for k in LIST_SECTIONS + ("candidate", "dossier"):
+            items = self.cv.get(k)
+            for it in (items if isinstance(items, list) else [items] if isinstance(items, dict) else []):
+                if not isinstance(it, dict):
+                    continue
+                for f in [f for f, v in it.items() if v is None and f != "end"]:
+                    del it[f]  # null means "not given", exactly like leaving the field out
+                for f in ("identifier", "volume", "issue", "pages", "number", "title", "name", "body", "journal",
+                          "meeting", "location", "agency", "role", "text", "institution", "first", "last"):
+                    if isinstance(it.get(f), (int, float)) and not isinstance(it.get(f), bool):
+                        it[f] = str(it[f])
+                if isinstance(it.get("pi"), list):
+                    it["pi"] = ", ".join(str(x) for x in it["pi"] if str(x).strip())
+        odd_status, untyped_words = [], []
+        for p in self.cv.get("publications", []):
+            if "status" in p:
+                k = word_key(p["status"])
+                if k in PUB_STATUS:
+                    p["status"] = PUB_STATUS[k]
+                else:
+                    odd_status.append(f"'{p['status']}' ({short(p.get('title', ''), 60)})")
+                    p["status"] = "published"
+        if odd_status:
+            self.rep.must_fix("Publications", f"Status not recognised, so listed under Published; correct any that "
+                              "are accepted or submitted: " + "; ".join(odd_status))
+        for t in self.cv.get("presentations", []):
+            if "type" in t:
+                k = word_key(t["type"])
+                if k in PRES_TYPE:
+                    t["type"] = PRES_TYPE[k]
+                else:
+                    untyped_words.append(str(t["type"]))
+                    del t["type"]  # listed under Submitted with the other untyped talks (see presentations())
+        if untyped_words:
+            self.rep.info.append("Talk types not recognised, treated as not stated: " + ", ".join(sorted(set(untyped_words))))
+        odd_grants = []
+        for g in self.cv.get("grants", []):
+            if "status" in g:
+                k = word_key(g["status"])
+                if k in GRANT_STATUS:
+                    g["status"] = GRANT_STATUS[k]
+                else:
+                    odd_grants.append(f"'{g['status']}' ({short(g.get('title', ''), 60)})")
+                    g["status"] = "pending"
+        if odd_grants:
+            self.rep.must_fix("Grants", "Status not recognised, so listed with the pending grants; say whether each "
+                              "was awarded, is pending or was not funded: " + "; ".join(odd_grants))
+        for key in ("publications", "presentations"):
+            for it in self.cv.get(key, []):
+                au = it.get("authors")
+                if isinstance(au, str) and au.strip():
+                    parts = [a.strip() for a in re.split(r";" if ";" in au else r",", au) if a.strip()]
+                    it["authors"] = parts
+                    self.rep.please_check("Publications" if key == "publications" else "Presentations",
+                                          f"Author list was one piece of text and was split at the "
+                                          f"{'semicolons' if ';' in au else 'commas'}; check it: {short(it.get('title', ''))}")
+                    au = parts
+                if not isinstance(au, list):
+                    continue
+                clean, etal = [], False
+                for a in au:
+                    if isinstance(a, str) and ETAL.match(a):
+                        etal = True
+                        continue
+                    if isinstance(a, str) and ETAL_TAIL.search(a):
+                        etal, a = True, ETAL_TAIL.sub("", a)
+                    clean.append(a)
+                if etal:
+                    it["authors"] = clean
+                    it["_etal"] = True
+
+    def end_of(self, e, section, current_ok):
+        """(end date, missing?) for education, employment and grants. "present" means ongoing; a blank or
+        null end means ongoing only for an entry that is plausibly current (current_ok), otherwise unknown."""
+        raw = e.get("end")
+        if isinstance(raw, str) and raw.strip().lower().rstrip(".") in ONGOING - {"", "-"}:
+            return None, False
+        if raw is None or (isinstance(raw, str) and raw.strip() in ("", "-")):
+            return None, not current_ok
+        return self._date(raw, section), False
 
     # ---- helpers ---------------------------------------------------------
     def _date(self, v, section, what=""):
@@ -514,7 +657,14 @@ class Builder:
         items = self.cv.get("education", [])
         rows = []
         for e in items:
-            s, en = self._date(e.get("start"), "Education"), self._date(e.get("end"), "Education")
+            s = self._date(e.get("start"), "Education")
+            # training still under way is rare at promotion time: a blank end counts as ongoing only if recent
+            recent = bool(s) and s.idx() >= self.submission.idx() - 36
+            en, end_missing = self.end_of(e, "Education", recent)
+            e["_end_missing"] = end_missing
+            if end_missing:
+                self.rep.must_fix("Education", f"End date missing (write \"present\" only if still in progress): "
+                                  f"{short(e.get('degree') or e.get('institution') or '')}")
             if not s:
                 self.rep.must_fix("Education", f"Start date missing: {short(e.get('degree') or e.get('institution') or '')}")
             self.check_range(s, en, "Education", e.get("degree") or e.get("institution") or "")
@@ -542,7 +692,7 @@ class Builder:
                 runs.append(f" (Advisor: {e['advisor']})" if has(e, "advisor") else "")
             elif has(e, "advisor"):
                 runs.append(f"\nAdvisor/Director: {e['advisor']}")
-            self.dated(month_range(s, en), runs)
+            self.dated(month_range(s, en, end_missing=e.get("_end_missing", False)), runs)
         self.check_gaps()
 
         self.heading("certifications", 2)
@@ -578,9 +728,14 @@ class Builder:
                 if s:
                     spans.append((s.idx(), en.idx(12) if en else self.submission.idx(),
                                   e.get("institution") or e.get("title") or ""))
-        spans.sort()
+                elif en:  # no start date: assume it filled the time before its end (a must-fix asks for it)
+                    spans.append((None, en.idx(12), e.get("institution") or e.get("title") or ""))
+        spans.sort(key=lambda x: x[0] if x[0] is not None else x[1])
         reach = None
         for a, b, label in spans:
+            if a is None:
+                reach = b if reach is None else max(reach, b)
+                continue
             if reach is not None and a - reach > 3:  # a summer between degrees is not a gap
                 self.rep.please_check("Education/Employment",
                                       f"Gap of about {a - reach} months before {short(label, 60)} "
@@ -669,12 +824,27 @@ class Builder:
                 d = None
             if d and (train_end is None or d.idx(12) > train_end.idx(12)):
                 train_end = d
+        starts = []
         for e in self.cv.get("employment", []):
-            s, en = self._date(e.get("start"), "Employment"), self._date(e.get("end"), "Employment")
+            try:
+                d = parse_date(e.get("start"))
+            except ValueError:
+                d = None
+            starts.append(d.idx(12) if d else -1)  # a year-only start counts as late as it could be
+        latest = max(starts) if starts else -1
+        for e, st in zip(self.cv.get("employment", []), starts):
+            s = self._date(e.get("start"), "Employment")
+            current = st == latest or (self.rank_start is not None and st >= self.rank_start.idx())
+            en, end_missing = self.end_of(e, "Employment", current)
+            e["_end_missing"] = end_missing
+            if end_missing:
+                self.rep.must_fix("Employment", f"End date missing (write \"present\" only if the job is current): "
+                                  f"{short(e.get('title', ''))}")
             # Office rule (2026-12-09): paid jobs stay; an unpaid one that ended before the current rank may go.
             if e.get("paid") is False and en and self.rank_start and en.idx(12) < self.rank_start.idx():
                 self.rep.excluded.append(("Employment", f"{e.get('title', '')}, {e.get('institution', '')} "
                                                         "(unpaid; ended before the current rank started)"))
+                self.accounted.add(id(e))
                 continue
             if e.get("paid") is None and en and train_end and self.rank_start and \
                     en.idx(12) <= train_end.idx(12) and en.idx(12) < self.rank_start.idx():
@@ -701,7 +871,8 @@ class Builder:
                 runs.append(f", {place}")
             if has(e, "note"):
                 runs.append(f" ({e['note']})")
-            self.dated(month_range(s, en), runs)
+            self.accounted.add(id(e))
+            self.dated(month_range(s, en, end_missing=e.get("_end_missing", False)), runs)
 
     def honors(self):
         self.heading("honors")
@@ -782,6 +953,10 @@ class Builder:
         label = short(p.get("title", ""))
         if authors:
             a_runs, found = self.author_runs(authors, p.get("mentee_authors"))
+            if p.get("_etal"):
+                a_runs += [", ", self.missing("all authors (the source says et al.)")]
+                self.rep.must_fix("Publications", f"Author list ends with 'et al.'; the CV needs every author in "
+                                  f"order: {label}")
             runs += a_runs + [". "]
             if found:
                 self.seen_candidate_in_pubs += 1
@@ -864,6 +1039,10 @@ class Builder:
         keys = [s["key"] for s in sec["subsections"]]
         n = 0
         for p in pubs:
+            if p.get("status") == "submitted":  # submitted work belongs under Work in Progress
+                self.rep.must_fix("Publications", "Submitted or under review, so not listed under Publications; add it "
+                                  f"to Work in Progress: {short(p.get('title', ''))}")
+                self.accounted.add(id(p))
             if p.get("category") not in keys:
                 self.rep.please_check("Publications", f"Unknown category '{p.get('category')}', placed under Other: {short(p.get('title', ''))}")
                 p["category"] = "other_peer_reviewed"
@@ -905,6 +1084,7 @@ class Builder:
                 group.sort(key=lambda p: (_int(p.get("year"), 9999), _int(p.get("month"), 0)))
                 for p in group:
                     n += 1
+                    self.accounted.add(id(p))
                     runs = self.citation(p, "journal_article" if sub["key"] == "case_report" else sub["key"])
                     if self.fmt.get("number_publications", True):
                         self.doc.numbered_entry(n, runs)
@@ -939,6 +1119,7 @@ class Builder:
             s = self._date(it.get("date"), "Presentations")
             label = f"{it.get('title', '')} – {it.get('meeting', '')}"
             if not self.in_window(s, s, "Presentations", label, "presentations"):
+                self.accounted.add(id(it))
                 continue
             for f in ("title", "meeting", "location"):
                 if not has(it, f):
@@ -970,16 +1151,25 @@ class Builder:
                         m = str(it.get("meeting") or "meeting not named").strip()
                         no_scope[m] = no_scope.get(m, 0) + 1
                 for _, s, it in sg:
+                    self.accounted.add(id(it))
                     runs = []
                     if has(it, "authors") and isinstance(it["authors"], list):
                         a_runs, _found = self.author_runs(it["authors"], it.get("mentee_authors"))
+                        if it.get("_etal"):
+                            a_runs += [", ", self.missing("all authors")]
+                            self.rep.please_check("Presentations", "Author list ends with 'et al.'; give all authors: "
+                                                  + short(it.get("title", "")))
                         runs += a_runs + [". "]
                     t = str(it.get("title", "")).strip().rstrip(".").strip()
-                    t += "" if t.endswith(("?", "!")) else "."
-                    runs.append((f"“{t}”", {"b": False}))
-                    runs.append(f" {it.get('meeting', '')}")
-                    if has(it, "location"):
-                        runs.append(f", {it['location']}")
+                    if t:
+                        t += "" if t.endswith(("?", "!")) else "."
+                        runs.append((f"“{t}”", {"b": False}))
+                    else:
+                        runs.append(self.missing("title"))
+                    runs.append(" ")
+                    runs.append(it["meeting"] if has(it, "meeting") else self.missing("meeting"))
+                    runs.append(", ")
+                    runs.append(it["location"] if has(it, "location") else self.missing("location"))
                     runs.append(".")
                     if has(it, "role"):
                         runs.append(f" {it['role']}.")
@@ -998,7 +1188,10 @@ class Builder:
 
     # ---- grants -------------------------------------------------------------
     def grant_entry(self, g, section):
-        s, en = self._date(g.get("start"), section), self._date(g.get("end"), section)
+        s = self._date(g.get("start"), section)
+        en, end_missing = self.end_of(g, section, False)
+        if section == "Submitted Grants":
+            end_missing = False
         label = f"{g.get('identifier', '')} {g.get('title', '')}".strip()
         required = self.fmt["grant_required_fields"]
         runs = []
@@ -1014,6 +1207,11 @@ class Builder:
             runs.append(f"\nPrincipal Investigator: {g['pi']}")
         runs.append("\nRole: ")
         runs.append(g["role"] if has(g, "role") else self.missing("role"))
+        role = str(g.get("role") or "").lower()
+        if role and not re.search(r"\b(pi|principal investigator|contact pi|mpi)\b", role) and not has(g, "pi"):
+            self.rep.please_check(section, f"Role is {g['role']}; add the principal investigator's name: {short(label)}")
+        if has(g, "percent_credit"):
+            runs.append(f"   Credit: {effort(g['percent_credit'])}")
         has_effort = has(g, "percent_effort") or has(g, "person_months")
         if has_effort or not g.get("clinical_trial"):
             runs.append("   Effort: ")
@@ -1041,18 +1239,20 @@ class Builder:
         else:
             runs.append("\nTotal award: ")
             runs.append(money(g.get("total_amount")) or self.missing("total amount"))
-            runs.append(" (Direct: ")
-            runs.append(money(g.get("direct_amount")) or self.missing("direct"))
-            runs.append("; Indirect: ")
-            runs.append(money(g.get("indirect_amount")) or self.missing("indirect"))
-            runs.append(")")
+            # the split is printed when the format requires it or the source gives it (clinical only recommends it)
+            if "direct_amount" in required or has(g, "direct_amount") or has(g, "indirect_amount"):
+                runs.append(" (Direct: ")
+                runs.append(money(g.get("direct_amount")) or self.missing("direct"))
+                runs.append("; Indirect: ")
+                runs.append(money(g.get("indirect_amount")) or self.missing("indirect"))
+                runs.append(")")
         if has(g, "ua_amount") or has(g, "department_amount"):
             runs.append("\nTo University of Arizona: ")
             runs.append(money(g.get("ua_amount")) or self.missing("UA amount"))
             runs.append("   To department: ")
             runs.append(money(g.get("department_amount")) or self.missing("department amount"))
         if section == "Submitted Grants":
-            st = (g.get("status") or "pending").capitalize()
+            st = {"unawarded": "Not funded"}.get(g.get("status") or "pending", (g.get("status") or "pending").capitalize())
             runs.append(f"\nStatus: {st}")
             if has(g, "submitted_date"):
                 sd = self._date(g["submitted_date"], section)
@@ -1061,8 +1261,17 @@ class Builder:
         skip = {"category"} | ({"start", "end"} if section == "Submitted Grants" else set()) | \
             (set(money_fields) if unfunded_trial else set()) | ({"effort"} if g.get("clinical_trial") else set())
         present = lambda f: has(g, "percent_effort") or has(g, "person_months") if f == "effort" else has(g, f)
-        miss = [f.replace("_", " ") for f in required if f not in skip and not present(f)]
-        rec = [f.replace("_", " ") for f in self.fmt.get("grant_recommended_fields", [])
+        miss = [{"total_amount": "total amount", "direct_amount": "direct amount",
+                 "indirect_amount": "indirect amount"}.get(f, f.replace("_", " "))
+                for f in required if f not in skip and not present(f)]
+        if end_missing and "end" not in miss:
+            miss.append("end date")
+        if section != "Submitted Grants" and ((s and not s.m) or (en and not en.m)):
+            self.rep.please_check(section, f"Month missing (Month/Year – Month/Year required): {short(label)}")
+        nice = {"ua_amount": "amount to the University of Arizona", "department_amount": "amount to the department",
+                "direct_amount": "direct amount", "indirect_amount": "indirect amount",
+                "percent_credit": "% credit", "total_amount": "total amount"}
+        rec = [nice.get(f, f.replace("_", " ")) for f in self.fmt.get("grant_recommended_fields", [])
                if not has(g, f) and not (unfunded_trial and f in money_fields)]
         if rec:
             self.rep.please_check(section, f"Add if known: {', '.join(rec)}: {short(label)}")
@@ -1074,7 +1283,8 @@ class Builder:
             sd = self._date(g.get("submitted_date"), section)
             date_txt = f"Submitted {sd.my()}" if sd else "Submitted"
         else:
-            date_txt = month_range(s, en, "present")
+            date_txt = month_range(s, en, "present", end_missing=end_missing)
+        self.accounted.add(id(g))
         self.dated(date_txt, runs)
 
     def grants(self, key, statuses, section):
@@ -1092,11 +1302,23 @@ class Builder:
                 en = ref
             label = f"{g.get('identifier', '')} {g.get('title', '')}".strip()
             if not self.in_window(ref, en, section, label, key):
+                self.accounted.add(id(g))
                 continue
             if g.get("category") not in cat_keys and not g.get("clinical_trial"):
                 self.rep.must_fix(section, "Category (Federal/State/Industry/Private Foundation) missing; internal UA "
                                   f"funding has no official category, so ask Faculty Affairs: {short(label)}")
             kept.append((ref.idx() if ref else 0, g))
+        if section == "Awarded Grants":
+            unstated = [short(g.get("title", ""), 60) for _, g in kept if not g.get("status")]
+            if unstated:
+                self.rep.please_check(section, f"{len(unstated)} grant{'s do' if len(unstated) > 1 else ' does'} not say "
+                                      "awarded or pending, so listed as awarded; correct any that were not: "
+                                      + "; ".join(unstated))
+        if section == "Submitted Grants" and "direct_amount" not in self.fmt["grant_required_fields"]:
+            nf = [short(g.get("title", ""), 60) for _, g in kept if g.get("status") == "unawarded"]
+            if nf:
+                self.rep.please_check(section, "The clinical heading is Pending Grants and Contracts; confirm the office "
+                                      "wants proposals that were not funded listed here: " + "; ".join(nf))
         if not kept:
             self.na()
             return
@@ -1116,7 +1338,7 @@ class Builder:
     # ---- collaborators ------------------------------------------------------
     @staticmethod
     def split_name(raw):
-        raw = raw.strip()
+        raw = str(raw or "").strip()
         if "," in raw:
             last, first = [x.strip() for x in raw.split(",", 1)]
             return last, first
@@ -1143,16 +1365,34 @@ class Builder:
             p["types"] = [t for t in p["types"] if not kind.startswith(t)] + [kind]
 
         for c in self.cv.get("collaborators", []):           # explicit, richest data
-            add(c.get("last", ""), c.get("first", ""), c.get("institution"), c.get("type") or "Collaborator")
+            add(str(c.get("last") or ""), str(c.get("first") or ""), c.get("institution"), c.get("type") or "Collaborator")
         for a in self.cv.get("advisors", []):
-            add(a.get("last", ""), a.get("first", ""), a.get("institution"), a.get("relationship") or "Advisor/Mentor")
+            add(str(a.get("last") or ""), str(a.get("first") or ""), a.get("institution"),
+                a.get("relationship") or "Advisor/Mentor")
         for p in self.cv.get("publications", []):
-            if not p.get("year"):
-                continue
-            if D(p["year"], p.get("month") or 12).idx() < self.collab_floor:
+            y = _int(p.get("year"), None)
+            if y is None or D(y, _int(p.get("month"), 12) or 12).idx() < self.collab_floor:
                 continue
             for a in p.get("authors") or []:
-                if norm_name(a) in self.variants:
+                if not isinstance(a, str) or not norm_name(a) or norm_name(a) in self.variants:
+                    continue
+                last, first = self.split_name(a)
+                add(last, first, None, "Co-author")
+            eds = [e for e in (p.get("editors") or []) if isinstance(e, str)]
+            if any(norm_name(e) in self.variants for e in eds):  # a book the candidate edited
+                for e in eds:
+                    if norm_name(e) and norm_name(e) not in self.variants:
+                        last, first = self.split_name(e)
+                        add(last, first, None, "Co-editor")
+        for t in self.cv.get("presentations", []):  # abstracts and talks with authors count too
+            try:
+                d = parse_date(t.get("date"))
+            except ValueError:
+                continue
+            if not d or d.idx(12) < self.collab_floor:
+                continue
+            for a in t.get("authors") or []:
+                if not isinstance(a, str) or not norm_name(a) or norm_name(a) in self.variants:
                     continue
                 last, first = self.split_name(a)
                 add(last, first, None, "Co-author")
@@ -1163,7 +1403,7 @@ class Builder:
                 continue
             if en.idx(12) < self.collab_floor:
                 continue
-            for name in co_pi_names(g.get("co_pis")) + ([g["pi"]] if g.get("pi") else []):
+            for name in co_pi_names(g.get("co_pis")) + ([str(g["pi"])] if g.get("pi") else []):
                 if norm_name(name) in self.variants:
                     continue
                 last, first = self.split_name(name)
@@ -1182,8 +1422,9 @@ class Builder:
                 self.rep.must_fix("Collaborators", "No collaborators were found. List co-authors and grant collaborators "
                                   "from the last 60 months, or confirm there were none.")
             return
-        self.doc.note(f"Co-authors and grant collaborators from the {self.fmt['collaborators']['window_months']} months "
-                      "before submission, plus lifetime advisors, mentors and sponsors. Alphabetical by last name.")
+        self.doc.note(f"Co-authors (papers, abstracts and talks), co-editors and grant collaborators from the "
+                      f"{self.fmt['collaborators']['window_months']} months before submission, plus lifetime advisors, "
+                      "mentors and sponsors. Alphabetical by last name.")
         self.doc.table(["Last Name", "First Name", "Institution/Organization", "Type of Collaboration"],
                        [[p["last"], p["first"], p["inst"] or "—", "; ".join(p["types"])] for p in rows],
                        [1.3, 1.1, 2.2, 1.9])
@@ -1202,7 +1443,7 @@ class Builder:
         ss = self.fmt["signed_statement"]
         track = self.cand.get("track") or next(iter(ss["text_by_track"]))
         text = ss["text_by_track"].get(track) or next(iter(ss["text_by_track"].values()))
-        self.doc.paragraph([(ss["location_note"], {"i": True, "color": "595959"})], keep_next=True)
+        self.doc.paragraph([(ss["location_note"], {"i": True, "color": "595959", "hl": "yellow"})], keep_next=True)
         self.doc.paragraph([text], space_after=24, keep_next=True)
         self.doc.paragraph(["Signature: ________________________________        Date: ________________"], keep_next=True)
         self.doc.paragraph([self.cand.get("full_name", "")])
@@ -1221,7 +1462,7 @@ class Builder:
         self.publications()
         for it in self.cv.get("other_scholarship", []):
             self.rep.must_fix("Other Scholarship", "'Other Scholarship' is not an official heading, so this item is not on "
-                              "the CV. Move it to the right place (see cv_schema.md) and rebuild: " + short(it.get("text", "")))
+                              "the CV. Say where it belongs (for example Work in Progress or Media): " + short(it.get("text", "")))
         self.simple_dated("work_in_progress", "Work in Progress")
         self.simple_dated("media", "Media")
         self.presentations()
@@ -1237,8 +1478,24 @@ class Builder:
                 ws = D(self.window_start // 12, self.window_start % 12 + 1)
                 self.rep.must_fix(section, f"All {n} items are dated before the time limit starts ({ws.my()}), so this "
                                   "section is empty. Check the current rank start date.")
+        # Nothing leaves the CV silently: every item is shown or listed in the checklist.
+        for key, section in (("publications", "Publications"), ("presentations", "Presentations"),
+                             ("grants", "Grants"), ("employment", "Employment")):
+            lost = [short(it.get("title") or it.get("meeting") or "", 70) for it in self.cv.get(key, [])
+                    if id(it) not in self.accounted]
+            if lost:
+                self.rep.must_fix(section, f"{len(lost)} item{'s are' if len(lost) > 1 else ' is'} not on the CV and "
+                                  "could not be placed; say where each belongs: " + "; ".join(lost))
+        self.rep.info.append("Before you submit: move the signed statement to the end of the Candidate Statement "
+                             "section of the dossier, delete the grey instruction line above it, and sign and date it.")
+        tl = self.fmt["time_limit"]
+        if not tl.get("max_years") and self.rank_start and self.submission.idx() - self.rank_start.idx() > 60:
+            self.rep.please_check("Time limit", "The current rank started more than five years before submission, "
+                                  "so this CV keeps every year in rank. Older guides capped it at five years and the 2026-27 "
+                                  "career-track guide at 10; the clinical dossier gives no number. Confirm with Faculty Affairs.")
         if self.cv.get("publications") and not self.seen_candidate_in_pubs:
-            self.rep.must_fix("Publications", "Candidate's name matched no author anywhere; add candidate.name_variants (e.g. 'Rivera JA').")
+            self.rep.must_fix("Publications", "The candidate's name was not found in any author list, so it is not bolded. Say how the name "
+                              "appears in author lists (for example 'Rivera JA').")
         return self.doc, self.rep
 
 

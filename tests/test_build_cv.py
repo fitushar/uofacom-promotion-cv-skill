@@ -231,6 +231,135 @@ class PolishV147(unittest.TestCase):
         self.assertTrue(any("1 talk has no regional" in m and "so it is under" in m for _, m in rep.check))
 
 
+class CouncilFixes150(unittest.TestCase):
+    """Council review 2026-12-09, P0 items."""
+
+    def _text(self, doc):
+        with tempfile.TemporaryDirectory() as d:
+            return docx_text(doc.save(os.path.join(d, "x.docx")))[0]
+
+    def test_status_synonyms_are_not_dropped(self):
+        cv = load("rivera")
+        cv["publications"].append({"category": "journal_article", "status": "In Press", "authors": ["Rivera J"],
+                                   "title": "A paper that is in press", "journal": "Radiology", "year": 2026})
+        cv["grants"].append({"status": "active", "category": "federal", "title": "An active grant", "agency": "NIH",
+                             "role": "Principal Investigator", "start": "2024-01", "end": "2028-12",
+                             "total_amount": 100000})
+        b, doc, rep = build(cv)
+        text = self._text(doc)
+        self.assertIn("A paper that is in press", text)
+        self.assertIn("An active grant", text)
+
+    def test_unknown_status_is_shown_and_must_fix(self):
+        cv = load("rivera")
+        cv["publications"].append({"category": "journal_article", "status": "zzz", "authors": ["Rivera J"],
+                                   "title": "Odd status paper", "journal": "Radiology", "year": 2026})
+        cv["grants"].append({"status": "zzz", "category": "federal", "title": "Odd status grant", "agency": "NIH",
+                             "role": "Principal Investigator", "start": "2024-01", "end": "2028-12",
+                             "total_amount": 1})
+        b, doc, rep = build(cv)
+        text = self._text(doc)
+        self.assertIn("Odd status paper", text)
+        self.assertIn("Odd status grant", text)
+        must = " ".join(m for _, m in rep.must)
+        self.assertIn("Odd status paper", must)
+        self.assertIn("Odd status grant", must)
+
+    def test_every_item_is_accounted_for_in_examples(self):
+        for name in ("rivera", "natarajan"):
+            b, doc, rep = build(load(name))
+            self.assertFalse(any("could not be placed" in m
+                                 for _, m in rep.must), name)
+
+    def test_control_characters_do_not_break_the_docx(self):
+        cv = load("rivera")
+        cv["publications"][0]["title"] += "\x0b with a vertical tab\x01"
+        with tempfile.TemporaryDirectory() as d:
+            r = run_build(cv, d)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            for f in os.listdir(d):
+                if f.endswith(".docx"):
+                    with zipfile.ZipFile(os.path.join(d, f)) as z:
+                        xml.dom.minidom.parseString(z.read("word/document.xml"))
+
+    def test_old_job_without_end_is_not_present(self):
+        cv = load("rivera")
+        cv["employment"][0]["end"] = None
+        b, doc, rep = build(cv)
+        text = self._text(doc)
+        self.assertIn("MISSING: end", text)
+        self.assertTrue(any("End date missing" in m for _, m in rep.must))
+        self.assertRegex(text, r"2020\s*[–-]\s*present", "the current job still reads present")
+
+    def test_old_education_without_end_is_flagged(self):
+        cv = load("rivera")
+        cv["education"].append({"start": "2008-07", "end": None, "degree": "Residency", "field": "Radiology",
+                                "institution": "Example Hospital", "location": "Houston, Texas"})
+        b, doc, rep = build(cv)
+        self.assertNotRegex(self._text(doc), r"2008\s*[–-]\s*present")
+        self.assertTrue(any("Residency" in m or "end" in m.lower() for _, m in rep.must))
+
+    def test_end_present_word_is_ongoing(self):
+        cv = load("rivera")
+        cv["employment"][1]["end"] = "present"
+        b, doc, rep = build(cv)
+        self.assertRegex(self._text(doc), r"2020\s*[–-]\s*present")
+        self.assertFalse(any("End date missing" in m for _, m in rep.must))
+
+    def test_et_al_is_flagged_not_printed_as_author(self):
+        cv = load("rivera")
+        cv["publications"].append({"category": "journal_article", "status": "published",
+                                   "authors": ["Rivera J", "Martinez D", "et al."],
+                                   "title": "Paper with truncated authors", "journal": "Radiology", "year": 2024})
+        b, doc, rep = build(cv)
+        text = self._text(doc)
+        self.assertNotIn("al, et", text)
+        self.assertIn("MISSING: all authors", text)
+        self.assertTrue(any("Paper with truncated authors" in m for _, m in rep.must))
+
+    def test_author_string_is_split(self):
+        cv = load("rivera")
+        cv["publications"].append({"category": "journal_article", "status": "published",
+                                   "authors": "Rivera J, Martinez D, Hughes P",
+                                   "title": "Paper with string authors", "journal": "Radiology", "year": 2024})
+        b, doc, rep = build(cv)
+        self.assertIn("Rivera J, Martinez D, Hughes P", self._text(doc))
+
+    def test_presentation_coauthors_are_collaborators(self):
+        cv = load("rivera")
+        cv["presentations"].append({"type": "abstract", "scope": "national", "date": "2025-05",
+                                    "authors": ["Rivera J", "Zylberstein Q"], "title": "Abstract talk",
+                                    "meeting": "Some Meeting", "location": "Denver, Colorado"})
+        b, doc, rep = build(cv)
+        self.assertIn("Zylberstein", self._text(doc))
+
+    def test_null_section_is_empty_list(self):
+        cv = load("rivera")
+        cv["media"] = None
+        b, doc, rep = build(cv)
+        self.assertFalse(any("should be a list" in m for _, m in rep.must))
+
+    def test_department_rename_home_vs_elsewhere(self):
+        cv = load("rivera")
+        cv["employment"].append({"start": "2010-07", "end": "2014-07", "title": "Fellow",
+                                 "department": "Department of Medical Imaging",
+                                 "institution": "Banner University Medical Center", "location": "Tucson, Arizona"})
+        cv["employment"].append({"start": "2009-07", "end": "2010-06", "title": "Visiting Fellow",
+                                 "department": "Department of Medical Imaging",
+                                 "institution": "Example University Hospital", "location": "Boston, Massachusetts"})
+        b, doc, rep = build(cv)
+        text = self._text(doc)
+        self.assertRegex(text, r"Fellow, Department of Radiology and Imaging Sciences, Banner")
+        self.assertRegex(text, r"Visiting Fellow, Department of Medical Imaging, Example University Hospital")
+
+    def test_numeric_fields_become_text(self):
+        cv = load("rivera")
+        cv["publications"][0]["volume"] = 38
+        cv["publications"][0]["pmid"] = 99100005
+        b, doc, rep = build(cv)
+        self.assertIn("38", self._text(doc))
+
+
 class PersonalHeading(unittest.TestCase):
     def test_biographical_section_is_not_a_completeness_shortfall(self):
         cv = load("rivera")
